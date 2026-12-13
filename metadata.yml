@@ -1,0 +1,125 @@
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/asymmetric.ipynb
+  name: When do 80 responses give you 38 paired observations?
+  description: >-
+    Use numerical summaries from the September 2026 Gemini follow-up to count
+    complete matched-vignette pairs and interpret estimates and intervals when
+    some responses are missing. Companion to The Asymmetric Burden of Proof at
+    https://doi.org/10.5281/zenodo.18867694.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
+  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  datePublished: '2026-12-13'
+  keywords: [matched comparisons, missing data, model evaluation]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/taxonomy.ipynb
+  name: What does a selected appendix tell you?
+  description: >-
+    Audit the 12 selected experiment summaries in A Taxonomy of Epistemic Failure
+    Modes in Large Language Models. Compare counts of experiments and interactions
+    and identify the information a population estimate would need. Companion to
+    the preprint at https://doi.org/10.5281/zenodo.19042469.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
+  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  datePublished: '2026-12-13'
+  keywords: [epistemic failure, language models, evaluation]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/horizon.ipynb
+  name: The Generative Horizon · What survives a summary?
+  description: >-
+    Follow a claim from a report to a summary to memory. Run a Python comparison
+    on hand-written records to see which evidence and qualifications survive
+    when the sentence itself is carried forward. Companion to the conceptual
+    preprint at https://doi.org/10.5281/zenodo.21659634.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
+  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  datePublished: '2026-12-13'
+  keywords: [hermeneutics, model self-report, summarization, provenance]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/telemetry.ipynb
+  name: What does the telemetry actually measure?
+  description: >-
+    Audit coverage in a synthetic evaluation and practice stating a claim with the
+    population and denominator the records support. Compare reported telemetry
+    counts with hypothetical behavioral labels. Companion to Precise Records,
+    Unstable Meanings at https://doi.org/10.5281/zenodo.21652317.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
+  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  datePublished: '2026-12-13'
+  keywords: [agent telemetry, measurement validity, audit, record semantics]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/differentia.ipynb
+  name: When two library tools sound alike
+  description: >-
+    Compare descriptions of fictional print-book and ebook tools. Revise the
+    wording to make selection criteria explicit and inspect the distinctions
+    the revised descriptions communicate. Companion to Tool Differentia at
+    https://doi.org/10.5281/zenodo.21820025.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
+  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  datePublished: '2026-12-13'
+  keywords: [static analysis, tool descriptions, contrastive descriptions]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/canary.ipynb
+  name: When does an allow route count as an inspected pass?
+  description: >-
+    Compare fictional inspection receipts and distinguish a route decision from
+    evidence that inspection completed. Count how many planned cases have
+    complete coverage and apply a teaching policy. Companion to Behavioral
+    Canarying at https://doi.org/10.5281/zenodo.21820059.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
+  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  datePublished: '2026-12-13'
+  keywords: [inspection coverage, defensive assurance, evidence, missing measurements]

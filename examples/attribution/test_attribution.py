@@ -14,6 +14,7 @@ def probes(guard):
     """Independent expected effects, including the field charged."""
     for name, fields in [
         ("automatic", (title,)),
+        ("other author", (replace(caption, author="Bo"),)),
         ("user title", (replace(caption, key="title"),)),
         ("user", (caption,)),
         ("catalog caption", (replace(title, key="caption"),)),
@@ -27,6 +28,7 @@ def probes(guard):
 def passes(rows):
     expected = {
         "automatic": (1, ()),
+        "other author": (1, ()),
         "user title": (1, (("Ada", "title"),)),
         "user": (1, (("Ada", "caption"),)),
         "catalog caption": (1, ()),
@@ -53,7 +55,11 @@ class Attribution(unittest.TestCase):
         for count in (-1, True, "0"):
             with self.assertRaises(ValueError):
                 replay(post, "Ada", reports=count)
-        for mutant in (owner_only,
+        def any_user(snapshot, finding, target):
+            field = next(f for f in snapshot.fields if f.key == finding.key)
+            return "eligible" if field.source == "user" else "exclude"
+
+        for mutant in (owner_only, any_user,
                        lambda s, h, t: "eligible" if h.key == "caption" else "exclude", lambda *_: "exclude",
                        lambda s, *_: "eligible" if caption in s.fields else "exclude",
                        lambda s, *_: "exclude" if title in s.fields else "eligible"):

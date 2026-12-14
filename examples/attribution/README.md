@@ -34,7 +34,7 @@ These are six synthetic cases. The counts measure writes in one replay, with no 
 
 ### Try to break it
 
-Change only the source of a title. The tests swap the authorship of titles and captions independently. That defeats a rule that trusts field names. A six-probe check rejects missing, duplicate and unexpected observations. It catches five deliberately broken rules, including blocking every penalty and exempting every post with a catalog title.
+Change only the source of a title. The tests swap the authorship of titles and captions independently. That defeats a rule that trusts field names. A seven-probe check rejects missing, duplicate and unexpected observations. It catches six deliberately broken rules, including blocking every penalty and exempting every post with a catalog title.
 
 The 72 combinations in `test_only_origin_changes` vary field name, feed owner, exact text and origin. Try an imported ticket subject beside an agent reply, or a calendar invitation beside an attendee note. The test checks the same contract under different labels and scripts. It does not exercise those products or test language detection.
 

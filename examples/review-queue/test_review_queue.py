@@ -1,10 +1,18 @@
 """Check the notebook against an independent end-of-day queue calculation."""
 import unittest
 
-from review_queue import late_arrivals, plan_week
+from review_queue import headline, late_arrivals, plan_week
 
 
 class TestWeek(unittest.TestCase):
+    def test_adapted_schedule(self):
+        first = plan_week((2, 3, 7, 6, 2), 24, 6)
+        second = plan_week(late_arrivals(20, 20), 24, 6)
+        self.assertEqual((first["left"], second["left"]), (3, 0))
+        message = headline(first, second)
+        self.assertIn("steady week carries 3 tickets", message)
+        self.assertIn("late week carries 0 tickets", message)
+
     def test_friday_extension(self):
         week = (0, 0, 0, 0, 20)
         for minutes, expected in [(0, 120), (30, 90), (32, 88), (120, 0)]:

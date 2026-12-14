@@ -68,18 +68,7 @@ def _(daily_minutes, friday_share, minutes_each, starting_backlog):
     steady = plan_week((4, 4, 4, 4, 4), *_settings)
     late = plan_week(late_arrivals(WEEKLY_TICKETS, friday_share.value), *_settings)
 
-    if steady["slack"] < 0:
-        _headline = (
-            f"The week is {count(-steady['slack'], 'review')} short, "
-            "so tickets carry over however they arrive."
-        )
-    elif late["left"]:
-        _headline = (
-            "Both weeks have enough total capacity. "
-            f"The late week still carries {count(late['left'], 'ticket')} past Friday."
-        )
-    else:
-        _headline = "Both weeks finish with an empty queue."
+    _headline = headline(steady, late)
 
     mo.md(
         "\n\n".join(
@@ -134,8 +123,8 @@ def _():
     mo.md("""
     ## What sits outside this queue
 
-    All counts here are invented, and no model or detection runs. Little Canary's
-    structural checks can flag a ticket that only quotes an instruction, so a
+    All counts here are invented, and no model or detection runs. Our open-source prompt injection screener Little Canary has
+    structural checks that can flag a ticket that only quotes an instruction, so a
     flag still needs a reader. A screening error gives no result. Keep errors
     separate for retry, and add a ticket to this queue only if its retry is flagged.
 
@@ -195,6 +184,22 @@ def late_arrivals(total, friday_percent):
 @app.function
 def count(number, noun):
     return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
+
+
+@app.function
+def headline(steady, late):
+    if steady["slack"] < 0:
+        return (
+            f"The week is {count(-steady['slack'], 'review')} short, "
+            "so tickets carry over however they arrive."
+        )
+    if steady["left"] or late["left"]:
+        return (
+            "Both weeks have enough total capacity. "
+            f"The steady week carries {count(steady['left'], 'ticket')} past Friday "
+            f"and the late week carries {count(late['left'], 'ticket')}."
+        )
+    return "Both weeks finish with an empty queue."
 
 
 @app.function

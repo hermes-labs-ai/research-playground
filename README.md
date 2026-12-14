@@ -2,6 +2,8 @@
 
 Six short Python notebooks for teaching and research discussions about evidence in AI systems. Run the cells in order, then try the exercises that change one assumption or piece of evidence.
 
+**Applied exercise · [Who wrote the achievement?](examples/attribution)** Replay the Xbox / GTA VI failure class with synthetic reports. Change who supplied the words and inspect which penalties survive. [Run in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/canary.ipynb#scrollTo=attribution).
+
 | Lab | What you’ll check | Open in Colab |
 | --- | --- | --- |
 | [Asymmetric Burden of Proof](notebooks/asymmetric.ipynb) | Count complete matched-vignette pairs from the published Gemini follow-up and inspect how each stimulus affects the summary. | [Run notebook](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/asymmetric.ipynb) |

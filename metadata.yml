@@ -112,7 +112,9 @@
   description: >-
     Compare fictional inspection receipts and distinguish a route decision from
     evidence that inspection completed. Count how many planned cases have
-    complete coverage and apply a teaching policy. Companion to Behavioral
+    complete coverage and apply a teaching policy. An optional exercise uses
+    synthetic Xbox and GTA VI achievement reports to test whether a moderation
+    decision charges the author of the flagged text. Companion to Behavioral
     Canarying at https://doi.org/10.5281/zenodo.21820059.
   creator:
     - type: Organization
@@ -123,4 +125,4 @@
   learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
   educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
   datePublished: '2026-12-13'
-  keywords: [inspection coverage, defensive assurance, evidence, missing measurements]
+  keywords: [inspection coverage, defensive assurance, evidence, missing measurements, moderation, authorship, provenance]

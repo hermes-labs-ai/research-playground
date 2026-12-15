@@ -2,7 +2,21 @@
 
 Six short Python notebooks for teaching and research discussions about evidence in AI systems. Run the cells in order, then try the exercises that change one assumption or piece of evidence.
 
-**Classroom exercise · [Same score, different answers](https://github.com/hermes-labs-ai/eval-coverage-check/tree/main/examples/classroom)** Two runs both scored 50%. Can you tell which cases changed? Use the slide and answer key, then trade an edited comparison with a partner in a browser. The linked guide and checker use the [MIT license](https://github.com/hermes-labs-ai/eval-coverage-check/blob/main/LICENSE).
+## Try one question in your browser
+
+Use the built-in examples. You can run them without an account or an API key.
+
+| Question | Try it | Check your reasoning |
+| --- | --- | --- |
+| Can three wrong answers pass a coverage check? | [Run the three cases](https://huggingface.co/spaces/hermes-labs-ai/eval-coverage-check), then choose **Score all three as wrong**. | Coverage is complete even at 0% accuracy. Which two cases lacked scores before the change? [Teach the ten-minute comparison](https://github.com/hermes-labs-ai/eval-coverage-check/tree/main/examples/classroom) with a slide and answer key ([MIT](https://github.com/hermes-labs-ai/eval-coverage-check/blob/main/LICENSE)). |
+| Can 25 review slots leave 15 of 20 tickets waiting? | [Change the shift in marimo](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/review-queue/review_queue.py/wasm). Move Friday’s share from 100% to 80%. | The backlog falls to 11. Explain where the other four reviews fit, then [try your own week](examples/review-queue). |
+| How much can one vignette move an estimate? | [Replay the Gemini results](https://huggingface.co/spaces/hermes-labs-ai/gemini-null-result-replay). Omit Compound QX-7. | Flash-Lite’s mean gap rises from 16.5 to 20 percentage points. This is an exploratory comparison. [Count the complete pairs](notebooks/asymmetric.ipynb) before interpreting the result. |
+| Would you know which tool to call? | [Run the LintLang scan](https://huggingface.co/spaces/hermes-labs-ai/lintlang-playground), load the example fix and scan again. | Identify the new selection criteria. [Try the library example](notebooks/differentia.ipynb) and explain why a clean scan alone cannot establish which tool a model will choose. |
+| Can a strict schema accept arbitrary keys? | [Select Dictionary](https://huggingface.co/spaces/hermes-labs-ai/strict-schema-check) and find the flagged field. | How would a list of key-value pairs change the data? Compare the [tool definitions and examples](https://huggingface.co/collections/hermes-labs-ai/hermes-labs-guide-to-ai-tool-definitions-6b1f2cfa643bcbb82658421e). |
+
+For more practice, [explore the evaluation datasets and replays](https://huggingface.co/collections/hermes-labs-ai/what-did-the-ai-evaluation-miss-6b1edd031c25be268675c641).
+
+## Explore the notebooks
 
 **Applied exercise · [Who wrote the achievement?](examples/attribution)** Replay the Xbox / GTA VI failure class with synthetic reports. Change who supplied the words and inspect which penalties survive. [Run in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/canary.ipynb#scrollTo=attribution).
 
@@ -14,8 +28,6 @@ Six short Python notebooks for teaching and research discussions about evidence 
 | [Precise Records, Unstable Meanings](notebooks/telemetry.ipynb) | Why does capping 3.66% of the gaps cut their summed duration by 83.68%? Change the cap on TraceLab data, then [trade a missing-score puzzle](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/telemetry.ipynb#scrollTo=coverage-exchange) and audit detector counts. | [Run notebook](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/telemetry.ipynb) |
 | [Tool Differentia](notebooks/differentia.ipynb) | Choose the print tool, then [test an omitted pickup branch against a null value](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/differentia.ipynb#scrollTo=branch-key). | [Run notebook](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/differentia.ipynb) |
 | [Behavioral Canarying](notebooks/canary.ipynb) | Compare allowed routes and completed checks, then [size a ticket queue after a retry](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/canary.ipynb#scrollTo=ticket-review). | [Run notebook](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/canary.ipynb) |
-
-**[Who waits on Friday?](examples/review-queue)** Change the review schedule in a browser and find out why 25 weekly slots can leave 15 of 20 support tickets waiting.
 
 Use **Runtime → Run all** in Colab. To work offline, clone or download this repository, open a notebook in Jupyter with Python 3.10 or later, and run the cells from top to bottom. The default activities use the Python standard library. Tool Differentia includes an optional comparison that uses LintLang 0.3.8.
 

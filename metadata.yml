@@ -153,3 +153,25 @@
   datePublished: '2026-12-14'
   dateModified: '2026-12-15'
   keywords: [model evaluation, paired comparisons, accuracy, missing data, evaluation coverage]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/review-queue
+  name: Who waits on Friday?
+  description: >-
+    Predict how many of 20 support tickets will still be waiting after 25
+    review slots. Change the arrival schedule in a marimo notebook and
+    compare the Friday backlog with the same workload spread over five days.
+    The browser exercise uses simulated tickets and includes instructions
+    for testing a schedule of your own.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-14'
+  keywords: [queueing, simulation, capacity planning, scheduling, marimo]

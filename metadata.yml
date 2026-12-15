@@ -68,10 +68,10 @@
   name: What does the telemetry actually measure?
   description: >-
     Vary the cap on 83,699 gaps before user messages in TraceLab. Compare the
-    median and total. Make a missing-score puzzle and test whether 64 missing
-    IFEval grades could change the pass rate. Check whether a detector count
-    establishes a failure rate. Companion to Precise Records,
-    Unstable Meanings at https://doi.org/10.5281/zenodo.21652317.
+    median and total, audit missing evaluation scores and make a puzzle for
+    a partner. Test whether 64 missing IFEval grades could change the pass
+    rate. Check whether a detector count establishes a failure rate.
+    Companion to Precise Records, Unstable Meanings at https://doi.org/10.5281/zenodo.21652317.
   creator:
     - type: Organization
       name: Hermes Labs

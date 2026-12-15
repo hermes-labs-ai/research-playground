@@ -1,8 +1,14 @@
-# Hermes Labs Research Replay Labs
+<a name="hermes-labs-research-replay-labs"></a>
 
-Six short Python notebooks for teaching and research discussions about evidence in AI systems. Run the cells in order, then try the exercises that change one assumption or piece of evidence.
+# Hermes Labs Research Playground
 
-## Try one question in your browser
+Can two runs get the same score and fail on different cases? [Try the experiment in Research Playground](https://hermes-labs.ai/research/playground). Change which answers are correct in a synthetic evaluation and compare the runs case by case.
+
+For a class or reading group, [open the six Python notebooks](#teaching-materials). Each pairs a paper with an exercise you can adapt.
+
+<a name="try-one-question-in-your-browser"></a>
+
+## Experiments
 
 Use the built-in examples. You can run them without an account or an API key.
 
@@ -16,7 +22,9 @@ Use the built-in examples. You can run them without an account or an API key.
 
 For more practice, [explore the evaluation datasets and replays](https://huggingface.co/collections/hermes-labs-ai/what-did-the-ai-evaluation-miss-6b1edd031c25be268675c641).
 
-## Explore the notebooks
+<a name="explore-the-notebooks"></a>
+
+## Teaching materials
 
 **Applied exercise · [Who wrote the achievement?](examples/attribution)** Replay the Xbox / GTA VI failure class with synthetic reports. Change who supplied the words and inspect which penalties survive. [Run in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/canary.ipynb#scrollTo=attribution).
 

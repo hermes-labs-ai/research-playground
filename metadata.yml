@@ -14,8 +14,8 @@
       id: https://hermes-labs.ai/
   license: https://creativecommons.org/licenses/by/4.0/
   inLanguage: [en]
-  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
-  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-13'
   keywords: [matched comparisons, missing data, model evaluation]
 
@@ -35,8 +35,8 @@
       id: https://hermes-labs.ai/
   license: https://creativecommons.org/licenses/by/4.0/
   inLanguage: [en]
-  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
-  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-13'
   keywords: [epistemic failure, language models, evaluation]
 
@@ -56,8 +56,8 @@
       id: https://hermes-labs.ai/
   license: https://creativecommons.org/licenses/by/4.0/
   inLanguage: [en]
-  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
-  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-13'
   keywords: [hermeneutics, model self-report, summarization, provenance]
 
@@ -78,8 +78,8 @@
       id: https://hermes-labs.ai/
   license: https://creativecommons.org/licenses/by/4.0/
   inLanguage: [en]
-  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
-  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-13'
   dateModified: '2026-12-15'
   keywords: [agent telemetry, measurement validity, audit, record semantics, TraceLab, sensitivity analysis, evaluation coverage, IFEval, missing scores]
@@ -101,8 +101,8 @@
       id: https://hermes-labs.ai/
   license: https://creativecommons.org/licenses/by/4.0/
   inLanguage: [en]
-  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
-  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-13'
   keywords: [static analysis, tool descriptions, contrastive descriptions, nullable fields]
 
@@ -125,7 +125,31 @@
       id: https://hermes-labs.ai/
   license: https://creativecommons.org/licenses/by/4.0/
   inLanguage: [en]
-  learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
-  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-13'
   keywords: [inspection coverage, defensive assurance, evidence, missing measurements, moderation, authorship, provenance, ticket triage]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/eval-coverage-check/tree/main/examples/classroom
+  name: Same score, different answers
+  description: >-
+    What can change when two model evaluations both report 50% accuracy?
+    Predict the outcome, compare paired results and find a case missing
+    from both runs. This ten-minute classroom exercise includes a slide,
+    discussion prompts and an answer key. In an optional browser activity,
+    students edit synthetic counts and trade links to reconstruct each
+    other's results. No account or programming experience is needed.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://opensource.org/license/mit
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-14'
+  dateModified: '2026-12-15'
+  keywords: [model evaluation, paired comparisons, accuracy, missing data, evaluation coverage]

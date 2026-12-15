@@ -68,8 +68,9 @@
   name: What does the telemetry actually measure?
   description: >-
     Vary the cap on 83,699 gaps before user messages in TraceLab. Compare the
-    median and total, audit missing evaluation scores, and check whether a
-    detector count establishes a failure rate. Companion to Precise Records,
+    median and total. Make a missing-score puzzle and test whether 64 missing
+    IFEval grades could change the pass rate. Check whether a detector count
+    establishes a failure rate. Companion to Precise Records,
     Unstable Meanings at https://doi.org/10.5281/zenodo.21652317.
   creator:
     - type: Organization
@@ -80,8 +81,8 @@
   learningResourceType: [https://w3id.org/kim/hcrt/drill_and_practice]
   educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
   datePublished: '2026-12-13'
-  dateModified: '2026-12-14'
-  keywords: [agent telemetry, measurement validity, audit, record semantics, TraceLab, sensitivity analysis]
+  dateModified: '2026-12-15'
+  keywords: [agent telemetry, measurement validity, audit, record semantics, TraceLab, sensitivity analysis, evaluation coverage, IFEval, missing scores]
 
 - '@context': https://schema.org/
   type: LearningResource

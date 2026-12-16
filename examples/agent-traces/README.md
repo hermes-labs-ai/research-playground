@@ -59,6 +59,12 @@ Two moves can target the same queue at different times. These records establish 
 
 Write one sentence for the support lead using only the original export. Write another after the last receipt. Underline the words that changed and identify the record that earned each change.
 
+## Change the receipt
+
+[Try the interactive exercise in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/agent-traces/receipt.py/wasm). Start with the receipt for P3. Change one field so the service confirms the move for P4, then hide the final check. Which answer changes each time?
+
+To run [the same experiment](receipt.py) locally, use `uvx marimo@0.26.1 run --sandbox receipt.py` from this folder with [uv](https://docs.astral.sh/uv/) installed. The first run downloads marimo. Run the tests with `uv run --no-project --with marimo==0.26.1 python -m unittest -v`.
+
 ## Try a second reader
 
 The [nine-case Python comparison](https://gist.github.com/roli-lpci/8f01c81aa89cb20cf28a305171af7ff6) lets you score two readers independently. Those exports lack a positive service receipt. Use step 3 here to check that a reader can recognize a confirmed move as well as withhold a claim.

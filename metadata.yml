@@ -175,3 +175,24 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-14'
   keywords: [queueing, simulation, capacity planning, scheduling, marimo]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/agent-traces
+  name: Did the agent move the ticket?
+  description: >-
+    Compare two synthetic agent traces and decide what each proves about a
+    support ticket. Match a final decision and service receipts to the right
+    request. This 15-minute exercise for two readers includes a facilitator
+    guide and answers. No software installation or account is required.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-16'
+  keywords: [agent observability, agent traces, evidence, tool use, agent evaluation]

@@ -65,6 +65,10 @@ Write one sentence for the support lead using only the original export. Write an
 
 To run [the same experiment](receipt.py) locally, use `uvx marimo@0.26.1 run --sandbox receipt.py` from this folder with [uv](https://docs.astral.sh/uv/) installed. The first run downloads marimo. Run the tests with `uv run --no-project --with marimo==0.26.1 python -m unittest -v`.
 
+## What happens if the agent retries?
+
+[Run the ticket experiment in Inspect AI](retry). Four runs have the same calls and replies but save two, three or four tickets. A separate case hides a duplicate and a missing ticket behind the expected total. The exercise uses a scripted model and a local SQLite database.
+
 ## Try a second reader
 
 The [nine-case Python comparison](https://gist.github.com/roli-lpci/8f01c81aa89cb20cf28a305171af7ff6) lets you score two readers independently. Those exports lack a positive service receipt. Use step 3 here to check that a reader can recognize a confirmed move as well as withhold a claim.

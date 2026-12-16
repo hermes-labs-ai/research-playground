@@ -1,0 +1,4 @@
+[
+  {"source":"reviewer", "event":"approved", "request":"P4", "ticket":"T17", "queue":"A"},
+  {"source":"agent", "event":"submitted_for_check", "request":"P4", "ticket":"T17", "queue":"A"}
+]

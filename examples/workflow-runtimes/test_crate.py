@@ -4,9 +4,10 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from zipfile import ZipFile
+from unittest.mock import patch
+from zipfile import ZipFile, ZipInfo
 
-from build_crate import HERE, SOURCES, build
+from build_crate import HERE, SOURCES, build, entry
 from check_times import FILES, check
 
 
@@ -19,6 +20,12 @@ class TimingCrate(unittest.TestCase):
             self.assertCountEqual(archive.namelist(), [*FILES, "ro-crate-metadata.json"])
             for name in archive.namelist():
                 (self.folder / name).write_bytes(archive.read(name))
+
+    def test_platform_independent_zip_headers(self):
+        info = ZipInfo("times.csv")
+        info.create_system = 0  # Native Windows default
+        with patch("build_crate.ZipInfo", return_value=info):
+            self.assertEqual(entry("times.csv").create_system, 3)
 
     def test_offline(self):
         self.assertEqual(check(self.folder), [

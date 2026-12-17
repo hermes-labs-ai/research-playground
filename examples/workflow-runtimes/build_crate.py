@@ -26,6 +26,12 @@ def ref(identifier):
     return {"@id": identifier}
 
 
+def entry(name):
+    info = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+    info.create_system = 3  # Keep the ZIP header identical on Unix and Windows.
+    return info
+
+
 def build(folder, target):
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
@@ -80,9 +86,9 @@ def build(folder, target):
             graph.append({**ref(path), "@type": "File", "name": title, "encodingFormat": mime,
                           "description": descriptions[path], "contentSize": str(len(data)),
                           "sha256": hashlib.sha256(data).hexdigest()})
-            archive.writestr(ZipInfo(path), data)
+            archive.writestr(entry(path), data)
         metadata = {"@context": PROFILE + "/context", "@graph": graph}
-        archive.writestr(ZipInfo("ro-crate-metadata.json"), json.dumps(metadata, indent=2) + "\n")
+        archive.writestr(entry("ro-crate-metadata.json"), json.dumps(metadata, indent=2) + "\n")
 
 
 def preview(results, sources):

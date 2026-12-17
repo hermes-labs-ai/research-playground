@@ -9,6 +9,8 @@ A team comparing two workflow runs sees two runtime rows in each export. Both sh
 
 Only the second input records a runtime for b. The first leaves its duration unknown. Both inputs and both outputs passed the WfCommons validator. The two exported JSON objects were equal. Even knowing the total time and the number of planned tasks cannot recover which input was used.
 
+[Try the same question on published workflow records](published.md). All 44,230 planned tasks in the two selected application folders have runtime rows. Four runs contain explicit zeros. Remove one row from each copy and compare the two exports.
+
 ## Check a conversion
 
 Keep the original execution rows alongside the export. Compare the same workflow before and after conversion with Python 3.10 or later. The checker reads two local WfFormat 1.6 JSON documents with execution sections and uses only the standard library.

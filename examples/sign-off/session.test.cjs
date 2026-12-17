@@ -23,7 +23,13 @@ function launch(overrides = {}, fail = "", popup = false) {
     LMSFinish() { log.push("finish"); return fail !== "finish"; },
   };
   const window = { parent: { API }, addEventListener(_, callback) { close = callback; } };
-  if (popup) {
+  if (popup === "intermediate") {
+    window.top = window.parent;
+    window.parent = {
+      get API() { throw new Error("different origin"); },
+      parent: window.top,
+    };
+  } else if (popup) {
     window.parent = window.top = { opener: { API } };
     window.top.parent = window.top;
     window.opener = null;
@@ -108,4 +114,9 @@ test("a framed player can find the API through the popup opener", () => {
   session.report(60);
   assert.deepEqual(log.filter(row => row[0] === "cmi.core.score.raw"),
                    [["cmi.core.score.raw", "60"]]);
+});
+
+test("a different-origin player can sit below a same-origin course platform", () => {
+  const { session } = launch({}, "", "intermediate");
+  assert.ok(session.graded());
 });

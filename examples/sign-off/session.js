@@ -4,6 +4,8 @@ function startSession() {
     for (let i = 0; win && i < 12; i++) {
       try {
         if (typeof win.API?.LMSInitialize === "function") return win.API;
+      } catch { /* An intermediate player may have a different origin. */ }
+      try {
         if (win.parent === win) break;
         win = win.parent;
       } catch { break; }

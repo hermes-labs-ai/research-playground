@@ -290,9 +290,9 @@
   name: Did the second task actually take zero seconds?
   description: >-
     Two workflow exports show the same total runtime and the same zero
-    for one task. Compare the original records to find which task went
-    unmeasured. Use a Python checker to distinguish a missing runtime from
-    a recorded zero in WfFormat 1.6 data.
+    for one task. Compare the original records to find which run lacks a
+    recorded time for that task. Use a Python checker to distinguish a
+    missing runtime from a recorded zero in WfFormat 1.6 data.
   creator:
     - type: Organization
       name: Hermes Labs

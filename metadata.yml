@@ -237,3 +237,27 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-17'
   keywords: [model evaluation, regression testing, tool calling, date handling, marimo]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://hermes-labs.ai/research/the-generative-horizon/lesson
+  name: Same Words, Different Evidence
+  description: >-
+    Which of two identical statements justifies announcing a completed migration?
+    Compare a partial scan with a verified receipt, repair a fictional handoff
+    and design a test of competing explanations. This 15-minute philosophy and
+    computer science lesson includes a printable worksheet and instructor guide.
+    No coding required. Hermes Labs used AI to draft this adaptation of Rolando
+    Bosch’s conceptual preprint The Generative Horizon,
+    https://doi.org/10.5281/zenodo.21659634.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-16'
+  keywords: [philosophy of AI, hermeneutics, evidence, provenance, AI agents, epistemology]

@@ -81,3 +81,10 @@ often real workflows fail.
 
 Hermes Labs created this synthetic exercise with AI assistance.
 [Reuse with attribution under CC BY 4.0](../../../LICENSE).
+
+## Which attempt wrote the ticket?
+
+[Compare Goose and Inspect AI](writer). Two requests time out in the same
+way. The retry writes the ticket in one run. In the other, the first
+attempt had already written it. Use a standard-library reader to find
+the single field that distinguishes the two runs.

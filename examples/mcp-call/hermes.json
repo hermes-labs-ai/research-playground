@@ -1,0 +1,12 @@
+{
+  "server": "hermes-evidence-review",
+  "tool": "assess_evidence_coverage",
+  "arguments": {
+    "expected_cases": 40, "observed_cases": 31, "observed_passes": 28,
+    "independent_source_available": true, "failures_inspected": true
+  },
+  "fields": {
+    "missing_cases": 9, "pass_rate_bounds": {"minimum": 0.7, "maximum": 0.925}
+  },
+  "answer": "missing=9 low=70% high=92.5%"
+}

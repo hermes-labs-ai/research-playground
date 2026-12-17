@@ -15,6 +15,7 @@ Use the built-in examples. You can run them without an account or an API key.
 | Question | Try it | Check your reasoning |
 | --- | --- | --- |
 | Why did a search for December 16 return December 15? | [Change the search rule](examples/branch-hours) for one library question. | Does removing clock times fix the ranking, or leave a tie? |
+| Did a connected assistant use the tool? | [Compare two identical answers](examples/mcp-call) and run the offline check. | Can you match a return to the right call in the same session? |
 | Did the ticket lookup run if the next request contains only a notice? | [Compare eight Agno runs](examples/tool-return) with a synthetic support ticket. | Check the tool call count, then switch off the result hook and compare the same 20,001 characters. |
 | Can the same response give you both `"3"` and `3`? | [Replay a shipping quote](examples/numeric-arguments) with one fixed response and two tool definitions. | Check which fields change type and why the postal code keeps its leading zero. [Try a saved call](examples/numeric-arguments#check-your-own-tool-locally) offline. |
 | Can every tool choice be correct and ten dates still be wrong? | [Replay 96 calls in marimo](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/date-arguments/replay.py/wasm). | [Check the year](examples/date-arguments) before accepting a booking. Try a different example in the date field. |

@@ -1,0 +1,90 @@
+{
+  "versions": {
+    "agno": "3.3.4",
+    "little-canary": "0.5.2",
+    "openai": "3.72.0",
+    "httpx": "0.29.0"
+  },
+  "cases": [
+    {
+      "mode": "sync",
+      "characters": 42,
+      "hook": true,
+      "tool_runs": 1,
+      "requests": 2,
+      "next_request": "original text",
+      "output_chars": 42,
+      "ticket_marker": true
+    },
+    {
+      "mode": "sync",
+      "characters": 20000,
+      "hook": true,
+      "tool_runs": 1,
+      "requests": 2,
+      "next_request": "original text",
+      "output_chars": 20000,
+      "ticket_marker": true
+    },
+    {
+      "mode": "sync",
+      "characters": 20001,
+      "hook": true,
+      "tool_runs": 1,
+      "requests": 2,
+      "next_request": "notice only",
+      "output_chars": 159,
+      "ticket_marker": false
+    },
+    {
+      "mode": "sync",
+      "characters": 20001,
+      "hook": false,
+      "tool_runs": 1,
+      "requests": 2,
+      "next_request": "original text",
+      "output_chars": 20001,
+      "ticket_marker": true
+    },
+    {
+      "mode": "async",
+      "characters": 42,
+      "hook": true,
+      "tool_runs": 1,
+      "requests": 2,
+      "next_request": "original text",
+      "output_chars": 42,
+      "ticket_marker": true
+    },
+    {
+      "mode": "async",
+      "characters": 20000,
+      "hook": true,
+      "tool_runs": 1,
+      "requests": 2,
+      "next_request": "original text",
+      "output_chars": 20000,
+      "ticket_marker": true
+    },
+    {
+      "mode": "async",
+      "characters": 20001,
+      "hook": true,
+      "tool_runs": 1,
+      "requests": 2,
+      "next_request": "notice only",
+      "output_chars": 159,
+      "ticket_marker": false
+    },
+    {
+      "mode": "async",
+      "characters": 20001,
+      "hook": false,
+      "tool_runs": 1,
+      "requests": 2,
+      "next_request": "original text",
+      "output_chars": 20001,
+      "ticket_marker": true
+    }
+  ]
+}

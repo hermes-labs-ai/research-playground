@@ -3,7 +3,9 @@
 import csv
 import hashlib
 import json
+import math
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 from statistics import median
 
@@ -11,8 +13,10 @@ FILES = {"times.csv", "check_times.py", "worksheet.html"}
 
 
 def describe(name, values, elapsed):
+    if any(not math.isfinite(value) or value < 0 for value in values):
+        raise ValueError("expected finite, nonnegative task runtimes")
     positive = [value for value in values if value > 0]
-    return (name, len(values), len(values) - len(positive), median(values),
+    return (name, len(values), values.count(0), median(values),
             len(positive), median(positive), elapsed)
 
 
@@ -32,8 +36,8 @@ def check(folder):
                 ("ViralRecon", 203, 60, 1, 143, 1, 4309)]
     results = []
     for name, *_ in expected:
-        times = [float(row["runtimeInSeconds"]) for row in rows if row["run"] == name]
-        elapsed, = {float(row["makespanInSeconds"]) for row in rows if row["run"] == name}
+        times = [Decimal(row["runtimeInSeconds"]) for row in rows if row["run"] == name]
+        elapsed, = {Decimal(row["makespanInSeconds"]) for row in rows if row["run"] == name}
         results.append(describe(name, times, elapsed))
     if results != expected or len(rows) != sum(row[1] for row in expected):
         raise ValueError("the timing comparison changed")

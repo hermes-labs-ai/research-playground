@@ -261,3 +261,45 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-16'
   keywords: [philosophy of AI, hermeneutics, evidence, provenance, AI agents, epistemology]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/numeric-arguments
+  name: Is the parcel count a number?
+  description: >-
+    Compare two tool definitions using the same shipping quote. Why do the
+    parcel count and weight change from text to numbers while the postal code
+    keeps its leading zero? Inspect the saved calls, check a local example
+    with Python or reproduce the parser output in Go without running a model.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-17'
+  keywords: [tool calling, JSON Schema, argument types, Ollama, Python]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/workflow-runtimes
+  name: Did the second task actually take zero seconds?
+  description: >-
+    Two workflow exports show the same total runtime and the same zero
+    for one task. Compare the original records to find which run lacks a
+    recorded time for that task. Use a Python checker to distinguish a
+    missing runtime from a recorded zero in WfFormat 1.6 data.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-17'
+  keywords: [missing data, workflow execution, runtime measurement, WfCommons, Python]

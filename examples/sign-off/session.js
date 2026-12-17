@@ -15,6 +15,7 @@ function startSession() {
   const yes = value => String(value).toLowerCase() === "true";
   let active = false;
   let writable = false;
+  const set = (field, value) => yes(api.LMSSetValue("cmi.core." + field, value));
   const local = "Practice only. No score will be sent.";
   const uncertain = "The learning platform did not confirm this result. Check your gradebook before retrying.";
 
@@ -34,9 +35,21 @@ function startSession() {
     try {
       active = yes(api.LMSInitialize(""));
       if (active) {
-        window.addEventListener("pagehide", finish, { once:true });
-        writable = read("lesson_mode") === "normal" && read("credit") === "credit"
-          && ["not attempted", "incomplete"].includes(read("lesson_status"));
+        window.addEventListener("pagehide", () => {
+          if (writable) {
+            // A cached page may return with its UI intact, but the session is over.
+            writable = false;
+            mode.textContent = "The graded session ended. Reopen the lesson from your course to restart. " + local;
+            document.querySelector("#check").textContent = "Check answer";
+          }
+          finish();
+        }, { once:true });
+        const prior = read("lesson_status");
+        if (read("lesson_mode") === "normal" && read("credit") === "credit") {
+          // Some platforms complete an untouched attempt on LMSFinish.
+          writable = prior === "incomplete" || (prior === "not attempted"
+            && set("lesson_status", "incomplete") && yes(api.LMSCommit("")));
+        }
         if (writable) {
           mode.textContent = "Graded attempt. Checking the fifth answer submits your score and completion to the platform.";
         } else {
@@ -46,6 +59,7 @@ function startSession() {
         mode.textContent = "Could not start a graded session. " + local;
       }
     } catch {
+      writable = false;
       mode.textContent = "Could not verify a graded session. " + local;
       finish();
     }
@@ -58,7 +72,6 @@ function startSession() {
       return;
     }
     writable = false;
-    const set = (field, value) => yes(api.LMSSetValue("cmi.core." + field, value));
     let confirmed = false;
     try {
       confirmed = set("score.raw", String(points)) && set("lesson_status", "completed")

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Would you sign off? · Hermes Labs</title>
+  <link rel="stylesheet" href="lesson.css">
+  <script defer src="session.js"></script>
+  <script defer src="course.js"></script>
+</head>
+<body>
+  <header><strong>HERMES LABS</strong><span>Research Playground</span></header>
+  <main>
+    <h1>Would you sign&nbsp;off?</h1>
+    <p id="intro">Check five records from AI workflows. Choose the answer you can defend in each case.</p>
+    <p id="mode" role="status"></p>
+    <noscript>Enable JavaScript and reopen this page to take the exercise.</noscript>
+    <section id="quiz" hidden>
+      <div class="progress"><span id="step"></span><progress max="5" value="1" aria-label="Case number"></progress></div>
+      <h2 id="case" tabindex="-1"></h2>
+      <dl></dl>
+      <form>
+        <fieldset><legend></legend><div id="options"></div></fieldset>
+        <button type="submit" id="check">Check answer</button>
+      </form>
+      <div id="feedback" tabindex="-1" hidden><strong id="verdict"></strong><p id="reason"></p></div>
+      <button type="button" id="next" hidden>Next case</button>
+    </section>
+    <section id="summary" hidden>
+      <h2 tabindex="-1" id="score"></h2>
+      <p>For your next review, write down the claim and the one record that would prove it.</p>
+      <ol></ol>
+      <button type="button" id="again">Practice again</button>
+    </section>
+  </main>
+  <footer>Hermes Labs · Fictional cases · CC BY 4.0</footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 Can two runs get the same score and fail on different cases? [Try the experiment in Research Playground](https://hermes-labs.ai/research/playground). Change which answers are correct in a synthetic evaluation and compare the runs case by case.
 
-For a class or reading group, [open the six Python notebooks](#teaching-materials). Each pairs a paper with an exercise you can adapt.
+For a class or reading group, [open the six Python notebooks](#teaching-materials). Each pairs a paper with an exercise you can adapt. For a five-minute exercise on checking AI work, [try **Would you sign off?** offline or import it into a SCORM 1.2 course](examples/sign-off).
 
 <a name="try-one-question-in-your-browser"></a>
 

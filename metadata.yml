@@ -323,3 +323,24 @@
   learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   keywords: [Agent Skills, YAML, GitSkills, portability, sampling]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/sign-off
+  name: Would you sign off? Five checks on AI work
+  description: >-
+    Review five fictional records from AI workflows. Check a pickup date,
+    shipping fields, a withheld tool result, a ticket receipt and a missing
+    payment status. Each decision includes feedback. Run the exercise
+    offline or import the SCORM 1.2 package into a learning platform.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-17'
+  keywords: [AI evaluation, SCORM, tool calling, evidence, quality assurance]

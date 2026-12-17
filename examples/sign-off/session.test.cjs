@@ -1,0 +1,77 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
+const source = fs.readFileSync(path.join(__dirname, "session.js"), "utf8");
+
+function launch(overrides = {}, fail = "") {
+  const fields = { credit: "credit", lesson_mode: "normal", lesson_status: "not attempted", ...overrides };
+  const log = [];
+  const mode = {};
+  let close;
+  const API = {
+    LMSInitialize: () => fail !== "init",
+    LMSGetValue: field => fields[field.split(".").pop()],
+    LMSGetLastError: () => fail === "read" ? "401" : "0",
+    LMSSetValue(field, value) {
+      log.push([field, value]);
+      return field === fail ? "false" : "true";
+    },
+    LMSCommit() { log.push("commit"); return fail !== "commit"; },
+    LMSFinish() { log.push("finish"); return fail !== "finish"; },
+  };
+  const window = { parent: { API }, addEventListener(_, callback) { close = callback; } };
+  const session = vm.runInNewContext(source + "\nstartSession()", {
+    window, document: { querySelector: () => mode },
+  });
+  return { session, log, mode, close };
+}
+
+test("only the first round can set score and completion", () => {
+  const { session, log, mode, close } = launch();
+  assert.ok(session.graded());
+  session.report(80);
+  session.report(100);
+  close();
+  assert.match(mode.textContent, /acknowledged/);
+  assert.deepEqual(log, [["cmi.core.score.raw","80"], ["cmi.core.lesson_status","completed"], "commit", "finish"]);
+});
+
+test("prior results, preview modes and unknown access never write", () => {
+  for (const changes of [
+    { credit:"no-credit" }, { lesson_mode:"review" }, { lesson_mode:"browse" },
+    ...["passed","completed","failed","browsed",""].map(lesson_status => ({ lesson_status })),
+  ]) {
+    const { session, log } = launch(changes);
+    assert.equal(session.graded(), false);
+    session.report(100);
+    assert.deepEqual(log, ["finish"]);
+  }
+  for (const fail of ["init","read"]) {
+    const { session, log } = launch({}, fail);
+    session.report(80);
+    assert.deepEqual(log, fail === "init" ? [] : ["finish"]);
+  }
+});
+
+test("an incomplete round may restart, early exit never posts a score", () => {
+  const { session, log, close } = launch({ lesson_status:"incomplete" });
+  assert.ok(session.graded());
+  close();
+  session.report(40);
+  assert.deepEqual(log, ["finish"]);
+});
+
+test("do not acknowledge partial writes or retry after an error", () => {
+  for (const fail of ["cmi.core.score.raw","cmi.core.lesson_status","commit","finish"]) {
+    const { session, log, mode } = launch({}, fail);
+    session.report(0);
+    assert.match(mode.textContent, /did not confirm/);
+    const before = log.slice();
+    session.report(100);
+    assert.deepEqual(log, before);
+    assert.equal(log.at(-1), "finish");
+    if (fail === "cmi.core.score.raw") assert.equal(log.length, 2);
+  }
+});

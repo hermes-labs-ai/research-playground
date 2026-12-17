@@ -1,0 +1,229 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "inspect"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "name": "approval",
+              "spanId": "0000000000000001",
+              "traceId": "11111111111111111111111111111111",
+              "startTimeUnixNano": "1800000000000001000",
+              "endTimeUnixNano": "1800000000000001500",
+              "attributes": [
+                {
+                  "key": "action.id",
+                  "value": {
+                    "stringValue": "Q8"
+                  }
+                },
+                {
+                  "key": "attempt.id",
+                  "value": {
+                    "stringValue": "A1"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "approve"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "inspect"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "name": "attempt",
+              "spanId": "0000000000000002",
+              "traceId": "11111111111111111111111111111111",
+              "startTimeUnixNano": "1800000000000002000",
+              "endTimeUnixNano": "1800000000000002500",
+              "attributes": [
+                {
+                  "key": "action.id",
+                  "value": {
+                    "stringValue": "Q8"
+                  }
+                },
+                {
+                  "key": "attempt.id",
+                  "value": {
+                    "stringValue": "A1"
+                  }
+                },
+                {
+                  "key": "reply",
+                  "value": {
+                    "stringValue": "Timeout"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "inspect"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "name": "approval",
+              "spanId": "0000000000000003",
+              "traceId": "11111111111111111111111111111111",
+              "startTimeUnixNano": "1800000000000003000",
+              "endTimeUnixNano": "1800000000000003500",
+              "attributes": [
+                {
+                  "key": "action.id",
+                  "value": {
+                    "stringValue": "Q8"
+                  }
+                },
+                {
+                  "key": "attempt.id",
+                  "value": {
+                    "stringValue": "A2"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "approve"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "inspect"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "name": "attempt",
+              "spanId": "0000000000000004",
+              "traceId": "11111111111111111111111111111111",
+              "startTimeUnixNano": "1800000000000004000",
+              "endTimeUnixNano": "1800000000000004500",
+              "attributes": [
+                {
+                  "key": "action.id",
+                  "value": {
+                    "stringValue": "Q8"
+                  }
+                },
+                {
+                  "key": "attempt.id",
+                  "value": {
+                    "stringValue": "A2"
+                  }
+                },
+                {
+                  "key": "reply",
+                  "value": {
+                    "stringValue": "Acknowledged"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "sqlite-service"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "name": "create.receipt",
+              "spanId": "0000000000000005",
+              "traceId": "11111111111111111111111111111111",
+              "startTimeUnixNano": "1800000000000005000",
+              "endTimeUnixNano": "1800000000000005500",
+              "attributes": [
+                {
+                  "key": "action.id",
+                  "value": {
+                    "stringValue": "Q8"
+                  }
+                },
+                {
+                  "key": "creator.attempt",
+                  "value": {
+                    "stringValue": "A1"
+                  }
+                },
+                {
+                  "key": "ticket.id",
+                  "value": {
+                    "stringValue": "T52"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

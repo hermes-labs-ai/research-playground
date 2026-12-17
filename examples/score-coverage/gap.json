@@ -1,0 +1,53 @@
+{
+  "schema_version": "v1",
+  "action_metadata": {},
+  "results": [
+    {
+      "script_path": "experiment.py",
+      "script_name": "experiment.py",
+      "runtime": "python",
+      "duration_ms": 0,
+      "status": "passed",
+      "langfuse_experiment_url": null,
+      "error": null,
+      "experiment_result": {
+        "item_results": [
+          {
+            "item": {
+              "id": "A"
+            },
+            "evaluations": [
+              {
+                "name": "exact_match",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "item": {
+              "id": "B"
+            },
+            "evaluations": [
+              {
+                "name": "exact_match",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "item": {
+              "id": "C"
+            },
+            "evaluations": []
+          }
+        ],
+        "run_evaluations": [
+          {
+            "name": "avg_accuracy",
+            "value": 1
+          }
+        ]
+      }
+    }
+  ]
+}

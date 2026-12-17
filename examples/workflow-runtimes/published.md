@@ -28,6 +28,8 @@ On the unchanged originals, both revisions preserved every runtime by task ID. O
 
 Only the controlled edits introduced missing rows. These results cannot estimate how often partial executions occur elsewhere. We compared task IDs and numeric runtimes, not complete file contents, workflow outcomes or the accuracy of the timers.
 
+[Why does the same file give medians of 0 and 30 seconds?](medians.md) Compare all 318 unedited files and see when a filter changes the answer.
+
 ## Reproduce
 
 From this directory, fetch just the two application folders with Git. Allow about 85 MB for the JSON files. Counting requires only Python 3.10 or later. No workflow runs.

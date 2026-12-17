@@ -196,3 +196,24 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-16'
   keywords: [agent observability, agent traces, evidence, tool use, agent evaluation]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/donor-updates
+  name: Would you ship 44 out of 48?
+  description: >-
+    Compare 48 paired answers to fictional fundraising questions. Reverse the
+    order of two records, find newly wrong answers behind a higher score and
+    simulate a rule that withholds an update when payment status is missing.
+    Includes saved local model outputs and a ten-minute classroom exercise.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-16'
+  keywords: [model evaluation, regression testing, paired comparisons, data quality, marimo]

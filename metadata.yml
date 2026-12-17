@@ -364,3 +364,23 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-17'
   keywords: [information retrieval, citations, AI evaluation, library services]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/page-evidence
+  name: Two passes, different sites
+  description: >-
+    Compare two batch exports from four simulated agent websites. Count
+    which sites passed and which pages received a verdict. Remove a row
+    to test the comparison against a fixed list.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-17'
+  keywords: [evaluation, missing results, agentic web, test coverage]

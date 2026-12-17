@@ -1,0 +1,4 @@
+https://site.example/harbor Harbor
+https://review.example/ Review
+https://fail.example/ Failing
+https://site.example/ferries Ferries

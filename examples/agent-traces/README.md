@@ -73,4 +73,6 @@ To run [the same experiment](receipt.py) locally, use `uvx marimo@0.26.1 run --s
 
 The [nine-case Python comparison](https://gist.github.com/roli-lpci/8f01c81aa89cb20cf28a305171af7ff6) lets you score two readers independently. Those exports lack a positive service receipt. Use step 3 here to check that a reader can recognize a confirmed move as well as withhold a claim.
 
+[Check which record changed an answer](citations). Two rejections in the synthetic payment examples share a trace ID, a span ID and a verdict. Can your reader cite the right export for each?
+
 Hermes Labs created these fictional ticket records with AI assistance. The comparison draws on [AAkhtanin’s Radiolaria experiment](https://github.com/AAkhtanin/radiolaria-experiments/tree/6a87887a23b47ba27f937325e99b38a7de74459c/experiments/p4-approval-binding) and [the discussion of evidence in agent traces](https://github.com/aaif/wg-observability-and-traceability/issues/82). This is an independent teaching exercise. [Reuse with attribution under CC BY 4.0](../../LICENSE).

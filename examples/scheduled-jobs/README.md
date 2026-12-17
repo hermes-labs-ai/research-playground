@@ -17,7 +17,7 @@ Use Python 3.10 or later in this folder. No network, account or packages are nee
 python3 reconcile.py
 ```
 
-The report shows distinct attempts, the subset marked complete, and distinct destination records by the deadline. A dash means no matching entry was observed. The last column lists records first seen after the deadline.
+The report shows distinct attempts, the subset marked complete, and distinct destination records by the deadline. A dash means no matching entry was observed. The last column lists records created after the deadline.
 
 <details>
 <summary>Why do the two jobs get different answers?</summary>
@@ -32,7 +32,7 @@ The report shows distinct attempts, the subset marked complete, and distinct des
 
 - **S2 and S3** both retried after a timeout. S2 has two copies of R2, one distinct record. S3 has R3 and R4. Two distinct IDs already disprove exactly one, even in a partial export.
 - **S5** has no recorded attempt. Starting with the runner log would omit this job. A record for X9 has no slot on the supplied schedule and stays separate.
-- **S6** missed the 09:55 deadline. R5 arrived at 09:58. Check for late records before considering a retry. **S8** is still pending at the 10:12 snapshot because the deadline is 10:15.
+- **S6** missed the 09:55 deadline. The destination created R5 at 09:58. Check for late records before considering a retry. **S8** is still pending at the 10:12 snapshot because the deadline is 10:15.
 
 ## Check a local fixture
 

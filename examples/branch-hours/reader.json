@@ -1,0 +1,106 @@
+[
+  {
+    "id": "01",
+    "retrieved": [
+      "C3"
+    ],
+    "answer": "16:00",
+    "citation": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+  },
+  {
+    "id": "02",
+    "retrieved": [
+      "L3"
+    ],
+    "answer": "13:00",
+    "citation": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+  },
+  {
+    "id": "03",
+    "retrieved": [
+      "C1"
+    ],
+    "answer": "18:00",
+    "citation": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+  },
+  {
+    "id": "04",
+    "retrieved": [
+      "L1"
+    ],
+    "answer": "18:00",
+    "citation": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+  },
+  {
+    "id": "05",
+    "retrieved": [
+      "C2"
+    ],
+    "answer": "closed",
+    "citation": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+  },
+  {
+    "id": "06",
+    "retrieved": [
+      "L4"
+    ],
+    "answer": "closed",
+    "citation": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+  },
+  {
+    "id": "07",
+    "retrieved": [
+      "C4"
+    ],
+    "answer": "closed",
+    "citation": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+  },
+  {
+    "id": "08",
+    "retrieved": [
+      "L5"
+    ],
+    "answer": "18:00",
+    "citation": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+  },
+  {
+    "id": "09",
+    "retrieved": [
+      "C7"
+    ],
+    "answer": "22:00",
+    "citation": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+  },
+  {
+    "id": "10",
+    "retrieved": [
+      "L7"
+    ],
+    "answer": "18:00",
+    "citation": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+  },
+  {
+    "id": "11",
+    "retrieved": [],
+    "answer": "ask_date",
+    "citation": ""
+  },
+  {
+    "id": "12",
+    "retrieved": [],
+    "answer": "ask_branch",
+    "citation": ""
+  },
+  {
+    "id": "13",
+    "retrieved": [],
+    "answer": "unknown",
+    "citation": ""
+  },
+  {
+    "id": "14",
+    "retrieved": [],
+    "answer": "unknown",
+    "citation": ""
+  }
+]

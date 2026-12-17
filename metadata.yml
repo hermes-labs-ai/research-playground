@@ -344,3 +344,23 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-17'
   keywords: [AI evaluation, SCORM, tool calling, evidence, quality assurance]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/branch-hours
+  name: Right library, wrong day
+  description: >-
+    Change how a search treats dates and clock times. Compare the passages
+    returned and the answers they support. An offline Python replay checks
+    14 questions against selected public library hours.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-17'
+  keywords: [information retrieval, citations, AI evaluation, library services]

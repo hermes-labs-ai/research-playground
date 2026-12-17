@@ -1,0 +1,15 @@
+id,branch,from,to,weekdays,close,source
+C1,Camberwell,2026-12-14,2026-12-22,12345,18:00,https://arts.ac.libanswers.com/servicehours/faq/269445
+C2,Camberwell,2026-12-14,2026-12-22,67,closed,https://arts.ac.libanswers.com/servicehours/faq/269445
+C3,Camberwell,2026-12-15,2026-12-15,2,16:00,https://arts.ac.libanswers.com/servicehours/faq/269445
+C4,Camberwell,2026-12-23,2027-01-03,1234567,closed,https://arts.ac.libanswers.com/servicehours/faq/269445
+C5,Camberwell,2027-01-04,2027-01-10,12345,18:00,https://arts.ac.libanswers.com/servicehours/faq/269445
+C6,Camberwell,2027-01-04,2027-01-10,67,closed,https://arts.ac.libanswers.com/servicehours/faq/269445
+C7,Camberwell,2027-01-11,2027-03-19,12345,22:00,https://arts.ac.libanswers.com/servicehours/faq/269445
+L1,Lime Grove,2026-12-14,2026-12-22,12345,18:00,https://arts.ac.libanswers.com/servicehours/faq/270044
+L2,Lime Grove,2026-12-14,2026-12-22,67,closed,https://arts.ac.libanswers.com/servicehours/faq/270044
+L3,Lime Grove,2026-12-15,2026-12-15,2,13:00,https://arts.ac.libanswers.com/servicehours/faq/270044
+L4,Lime Grove,2026-12-23,2027-01-03,1234567,closed,https://arts.ac.libanswers.com/servicehours/faq/270044
+L5,Lime Grove,2027-01-04,2027-01-10,12345,18:00,https://arts.ac.libanswers.com/servicehours/faq/270044
+L6,Lime Grove,2027-01-04,2027-01-10,67,closed,https://arts.ac.libanswers.com/servicehours/faq/270044
+L7,Lime Grove,2027-01-11,2027-03-19,12345,18:00,https://arts.ac.libanswers.com/servicehours/faq/270044

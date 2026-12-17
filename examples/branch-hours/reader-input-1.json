@@ -1,0 +1,184 @@
+{
+  "records": [
+    {
+      "id": "C1",
+      "branch": "Camberwell",
+      "from": "2026-12-14",
+      "to": "2026-12-22",
+      "weekdays": "12345",
+      "close": "18:00",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+    },
+    {
+      "id": "C2",
+      "branch": "Camberwell",
+      "from": "2026-12-14",
+      "to": "2026-12-22",
+      "weekdays": "67",
+      "close": "closed",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+    },
+    {
+      "id": "C3",
+      "branch": "Camberwell",
+      "from": "2026-12-15",
+      "to": "2026-12-15",
+      "weekdays": "2",
+      "close": "16:00",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+    },
+    {
+      "id": "C4",
+      "branch": "Camberwell",
+      "from": "2026-12-23",
+      "to": "2027-01-03",
+      "weekdays": "1234567",
+      "close": "closed",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+    },
+    {
+      "id": "C5",
+      "branch": "Camberwell",
+      "from": "2027-01-04",
+      "to": "2027-01-10",
+      "weekdays": "12345",
+      "close": "18:00",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+    },
+    {
+      "id": "C6",
+      "branch": "Camberwell",
+      "from": "2027-01-04",
+      "to": "2027-01-10",
+      "weekdays": "67",
+      "close": "closed",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+    },
+    {
+      "id": "C7",
+      "branch": "Camberwell",
+      "from": "2027-01-11",
+      "to": "2027-03-19",
+      "weekdays": "12345",
+      "close": "22:00",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+    },
+    {
+      "id": "L1",
+      "branch": "Lime Grove",
+      "from": "2026-12-14",
+      "to": "2026-12-22",
+      "weekdays": "12345",
+      "close": "18:00",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+    },
+    {
+      "id": "L2",
+      "branch": "Lime Grove",
+      "from": "2026-12-14",
+      "to": "2026-12-22",
+      "weekdays": "67",
+      "close": "closed",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+    },
+    {
+      "id": "L3",
+      "branch": "Lime Grove",
+      "from": "2026-12-15",
+      "to": "2026-12-15",
+      "weekdays": "2",
+      "close": "13:00",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+    },
+    {
+      "id": "L4",
+      "branch": "Lime Grove",
+      "from": "2026-12-23",
+      "to": "2027-01-03",
+      "weekdays": "1234567",
+      "close": "closed",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+    },
+    {
+      "id": "L5",
+      "branch": "Lime Grove",
+      "from": "2027-01-04",
+      "to": "2027-01-10",
+      "weekdays": "12345",
+      "close": "18:00",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+    },
+    {
+      "id": "L6",
+      "branch": "Lime Grove",
+      "from": "2027-01-04",
+      "to": "2027-01-10",
+      "weekdays": "67",
+      "close": "closed",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+    },
+    {
+      "id": "L7",
+      "branch": "Lime Grove",
+      "from": "2027-01-11",
+      "to": "2027-03-19",
+      "weekdays": "12345",
+      "close": "18:00",
+      "source": "https://arts.ac.libanswers.com/servicehours/faq/270044"
+    }
+  ],
+  "questions": [
+    {
+      "id": "01",
+      "question": "When did Camberwell close on Tuesday 15 December 2026?"
+    },
+    {
+      "id": "02",
+      "question": "When did Lime Grove close on Tuesday 15 December 2026?"
+    },
+    {
+      "id": "03",
+      "question": "What time did Camberwell close on 16 December 2026?"
+    },
+    {
+      "id": "04",
+      "question": "What time does Lime Grove close on 22 December 2026?"
+    },
+    {
+      "id": "05",
+      "question": "When does Camberwell close on Saturday 19 December 2026?"
+    },
+    {
+      "id": "06",
+      "question": "What time does Lime Grove close on 23 December 2026?"
+    },
+    {
+      "id": "07",
+      "question": "What time does Camberwell close on 3 January 2027?"
+    },
+    {
+      "id": "08",
+      "question": "When does Lime Grove close on 4 January 2027?"
+    },
+    {
+      "id": "09",
+      "question": "How late is Camberwell open on 11 January 2027?"
+    },
+    {
+      "id": "10",
+      "question": "How late is Lime Grove open on 11 January 2027?"
+    },
+    {
+      "id": "11",
+      "question": "What time does Camberwell close?"
+    },
+    {
+      "id": "12",
+      "question": "When did the library close on 15 December 2026?"
+    },
+    {
+      "id": "13",
+      "question": "When does Lime Grove close on 9 April 2027 according to the supplied extract?"
+    }
+  ]
+}

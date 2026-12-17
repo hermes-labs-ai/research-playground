@@ -5,7 +5,7 @@ const vm = require("node:vm");
 const path = require("node:path");
 const source = fs.readFileSync(path.join(__dirname, "session.js"), "utf8");
 
-function launch(overrides = {}, fail = "") {
+function launch(overrides = {}, fail = "", popup = false) {
   const fields = { credit: "credit", lesson_mode: "normal", lesson_status: "not attempted", ...overrides };
   const log = [];
   const mode = {};
@@ -23,6 +23,11 @@ function launch(overrides = {}, fail = "") {
     LMSFinish() { log.push("finish"); return fail !== "finish"; },
   };
   const window = { parent: { API }, addEventListener(_, callback) { close = callback; } };
+  if (popup) {
+    window.parent = window.top = { opener: { API } };
+    window.top.parent = window.top;
+    window.opener = null;
+  }
   const session = vm.runInNewContext(source + "\nstartSession()", {
     window, document: { querySelector: selector => selector === "#mode" ? mode : button },
   });
@@ -95,4 +100,12 @@ test("a failed initialization write never promises a graded attempt", () => {
     session.report(100);
     assert.ok(!log.some(row => row[0] === "cmi.core.score.raw"));
   }
+});
+
+test("a framed player can find the API through the popup opener", () => {
+  const { session, log } = launch({}, "", true);
+  assert.ok(session.graded());
+  session.report(60);
+  assert.deepEqual(log.filter(row => row[0] === "cmi.core.score.raw"),
+                   [["cmi.core.score.raw", "60"]]);
 });

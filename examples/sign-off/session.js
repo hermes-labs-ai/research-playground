@@ -10,7 +10,12 @@ function startSession() {
     }
   }
 
-  const api = findAPI(window) || findAPI(window.opener);
+  function fromOpener(win) {
+    try { return findAPI(win?.opener); } catch { return undefined; }
+  }
+
+  // A lesson inside a popup frame usually has no opener of its own.
+  const api = findAPI(window) || fromOpener(window) || fromOpener(window.top);
   const mode = document.querySelector("#mode");
   const yes = value => String(value).toLowerCase() === "true";
   let active = false;

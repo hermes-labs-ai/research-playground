@@ -1,0 +1,15 @@
+id,answer,evidence
+01,16:00,C3
+02,13:00,L3
+03,18:00,C1
+04,18:00,L1
+05,closed,C2
+06,closed,L4
+07,closed,C4
+08,18:00,L5
+09,22:00,C7
+10,18:00,L7
+11,ask_date,
+12,ask_branch,
+13,unknown,
+14,unknown,

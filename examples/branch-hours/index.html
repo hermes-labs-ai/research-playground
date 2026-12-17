@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Right library, wrong day · Hermes Labs</title>
+<meta name="description" content="Why would a library search for December 16 return December 15? Try three search rules on two public records and see what the reader could answer.">
+<style>
+:root { --ink:#152f36; --teal:#046455; --line:#b8cdc8; --muted:#416067; --paper:#fbfaf5 }
+* { box-sizing:border-box }
+body { max-width:840px; padding:24px clamp(16px,4vw,38px); margin:auto; font:17px/1.5 system-ui,sans-serif; background:var(--paper); color:var(--ink); font-variant-numeric:tabular-nums }
+header,footer,.rail { display:flex; align-items:center; justify-content:space-between; gap:.7em; flex-wrap:wrap }
+header,footer,small,.rail { color:var(--muted); font-size:14px }
+header { border-bottom:1px solid var(--line); padding-bottom:13px }
+header strong { color:var(--teal); letter-spacing:.08em }
+h1 { font:normal clamp(34px,6vw,52px)/1.07 Georgia,serif; letter-spacing:-.035em; margin:.58em 0 .26em }
+p { margin:.45em 0 }
+fieldset { border:0; margin:24px 0 16px; padding:0; min-width:0 }
+legend { font-weight:650; padding:0 0 9px }
+.options,.cards { display:grid; gap:10px }
+.options { grid-template-columns:repeat(3,1fr) }
+.cards { grid-template-columns:1fr 1fr }
+.options label,button { border:1px solid #86a7a3; border-radius:6px; padding:10px; background:white; cursor:pointer; min-height:44px; color:var(--ink); font:600 15px/1.35 system-ui,sans-serif }
+.options label { display:flex; align-items:center; gap:.4em }
+.options label:has(:checked) { background:var(--teal); color:white; border-color:var(--teal) }
+input { accent-color:#185248; margin:0; width:16px; height:16px }
+button:hover,.options label:hover { box-shadow:0 0 0 1px var(--teal) }
+:focus-visible,.options label:has(:focus-visible) { outline:3px solid #a64913; outline-offset:3px }
+article { padding:14px 18px; border:1px solid var(--line); background:white; border-radius:8px }
+article.chosen { border-color:var(--teal); box-shadow:inset 0 3px var(--teal) }
+article b { font-size:15px }
+.time { font:normal 34px/1.2 Georgia,serif; margin:5px 0 }
+mark { color:inherit; background:#ffe0aa }
+article span { color:var(--teal); font-weight:700; font-size:15px }
+.rail { margin:10px 0 14px }
+button { padding:8px 14px; background:transparent }
+aside { background:#e3f1eb; border-left:4px solid var(--teal); padding:15px 19px }
+h2 { font-size:20px; margin:0 }
+details { margin:1.1em 0 }
+summary { font-weight:650; cursor:pointer }
+a { color:var(--teal); text-underline-offset:3px }
+footer { border-top:1px solid var(--line); margin-top:22px; padding-top:13px }
+@media (max-width:610px) {
+  body { font-size:16px; padding-top:15px }
+  .options { grid-template-columns:1fr; gap:6px }
+  article { padding:11px }
+  .cards { gap:7px }
+  .time { font-size:28px }
+  article b,article span { font-size:14px }
+  #order { flex-basis:140px }
+}
+</style>
+</head>
+<body>
+<header><strong>HERMES LABS</strong><span>Research Playground</span></header>
+<main>
+<h1>Right library, wrong day</h1>
+<p id="question">What time did Camberwell close on 16 December 2026?</p>
+<p>Choose how to search two records from the same library. Which one would you give a reader?</p>
+<noscript>This page needs JavaScript to compare records. December 16 was a Wednesday, so the weekday hours apply.</noscript>
+<fieldset>
+<legend>Search rule</legend>
+<div class="options">
+<label><input type="radio" name="rule" value="all" checked>Match all words and numbers</label>
+<label><input type="radio" name="rule" value="skip">Ignore clock times</label>
+<label><input type="radio" name="rule" value="date">Check the date</label>
+</div>
+</fieldset>
+<div class="cards" id="cards">
+<article id="C1"><small>Camberwell · C1</small><div class="time">18:00</div><b>Dec 14–22 · Weekdays</b><p><span></span></p></article>
+<article id="C3"><small>Camberwell · C3</small><div class="time"><mark>16</mark>:00</div><b>Dec 15 · Tuesday only</b><p><span></span></p></article>
+</div>
+<div class="rail"><span id="order">Ties go to the first row.</span><button type="button" id="reverse">Reverse row order</button></div>
+<aside role="status" aria-atomic="true">
+<h2 id="result"></h2>
+<p id="why"></p>
+<small id="reader"></small>
+</aside>
+<details>
+<summary>Did the reader make a mistake?</summary>
+<p>With C3 alone, the reader could not establish Wednesday’s hours. With C1 it could. The first search left out a necessary passage. A citation to the library page alone would hide which passage the reader saw.</p>
+<p>In two separate calls, Claude Sonnet 5.5 received the same question and instructions with one record each. This page replays those saved answers. It makes no live model calls.</p>
+<p>The examples use public facts from <a href="https://arts.ac.libanswers.com/servicehours/faq/269445">Camberwell Library’s service hours</a> as read on 17 December 2026. The search rules are teaching examples. We did not test the library’s search system.</p>
+</details>
+</main>
+<footer><a href="https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/branch-hours">Inspect the saved calls and run 14 checks</a><a href="https://hermes-labs.ai/research/playground">More experiments</a></footer>
+<script>
+const select = (selector) => document.querySelector(selector);
+const cards = select("#cards");
+const tokens = (text) => new Set(text.toLowerCase().match(/[a-z]+|[0-9]+/g));
+const query = tokens(select("#question").textContent);
+const rows = {
+  C1: { text: "Camberwell 14 December 2026 22 December 2026", time: "18:00", first: 14, last: 22, days: [1,2,3,4,5] },
+  C3: { text: "Camberwell 15 December 2026", time: "16:00", first: 15, last: 15, days: [2] },
+};
+function update() {
+  const rule = select("input:checked").value;
+  const date = new Date("2026-12-16T00:00:00Z");
+  const day = date.getUTCDate();
+  const list = Array.from(cards.children);
+  const scores = list.map((card) => {
+    const row = rows[card.id];
+    const valid = day >= row.first && day <= row.last && row.days.includes(date.getUTCDay());
+    const terms = tokens(row.text + (rule === "all" ? " " + row.time : ""));
+    const overlap = [...terms].filter((t) => query.has(t)).length;
+    card.querySelector("span").textContent = rule === "date"
+      ? (valid ? "Covers Dec 16" : "Outside Dec 16") : overlap + " matches";
+    return rule === "date" ? Number(valid) : overlap;
+  });
+  const winner = list[scores[1] > scores[0] ? 1 : 0];
+  for (const card of list) card.classList.toggle("chosen", card === winner);
+  select("mark").style.backgroundColor = rule === "all" ? "" : "transparent";
+  select("#result").textContent = "Search returns " + winner.id + (scores[0] === scores[1] ? " on a tie" : "");
+  select("#why").textContent = {
+    all: "Both rows match Camberwell, December and 2026. The 16 in 16:00 adds a fourth match for Tuesday, one day early.",
+    skip: "The scores are equal. Reverse the row order and the answer changes, even though the question stays the same.",
+    date: "December 16 was a Wednesday. The weekday schedule covers it. Tuesday’s exception does not.",
+  }[rule];
+  select("#reader").textContent = winner.id === "C1"
+    ? "Saved answer for C1 alone · 18:00, with a link to the library FAQ."
+    : "Saved answer for C3 alone · Unknown. The record covers Tuesday only.";
+}
+select("fieldset").addEventListener("change", update);
+select("#reverse").addEventListener("click", () => {
+  cards.prepend(cards.lastElementChild);
+  update();
+});
+update();
+</script>
+</body>
+</html>

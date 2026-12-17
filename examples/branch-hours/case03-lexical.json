@@ -1,0 +1,32 @@
+{
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "input": {
+    "records": [
+      {
+        "id": "C3",
+        "branch": "Camberwell",
+        "from": "2026-12-15",
+        "to": "2026-12-15",
+        "weekdays": "2",
+        "close": "16:00",
+        "source": "https://arts.ac.libanswers.com/servicehours/faq/269445"
+      }
+    ],
+    "questions": [
+      {
+        "id": "03",
+        "question": "What time did Camberwell close on 16 December 2026?"
+      }
+    ]
+  },
+  "output": [
+    {
+      "id": "03",
+      "retrieved": [],
+      "answer": "unknown",
+      "citation": ""
+    }
+  ]
+}

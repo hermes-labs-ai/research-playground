@@ -30,8 +30,8 @@ class PageEvidence(unittest.TestCase):
         self.assertEqual(b['3'], ('FAIL', 'FAIL'))
         self.assertEqual(b['4'], ('FAIL', 'NOT RUN'))
         report = compare(ROOT / 'sites.txt', ROOT / 'files.csv', self.path)
-        self.assertIn('2 batch passes, 0 page verdicts, 0 passes with a page pass', report)
-        self.assertIn('2 batch passes, 3 page verdicts, 2 passes with a page pass', report)
+        self.assertIn('batch passes 2, page verdicts 0, passes with a page pass 0', report)
+        self.assertIn('batch passes 2, page verdicts 3, passes with a page pass 2', report)
         self.assertNotIn('https:', report)
 
     def test_order_and_extra_columns(self):
@@ -41,9 +41,13 @@ class PageEvidence(unittest.TestCase):
         self.rows.reverse()
         self.assertEqual(self.check()['3'], ('FAIL', 'FAIL'))
 
-    def test_unsettled_page(self):
-        self.rows[2][-2:] = ['INCOMPLETE', 'INCOMPLETE']
-        self.assertIn('2 page verdicts', counts(self.check()))
+    def test_pending_page(self):
+        self.rows[0][-2:] = ['PASS', 'PENDING']
+        self.assertEqual(counts(self.check()), 'batch passes 1, page verdicts 2, passes with a page pass 1')
+
+    def test_incomplete_page(self):
+        self.rows[0][-2:] = ['PASS', 'INCOMPLETE']
+        self.assertEqual(counts(self.check()), 'batch passes 1, page verdicts 2, passes with a page pass 1')
 
     def test_missing(self):
         self.rows.pop(1)

@@ -36,7 +36,7 @@ For another batch, keep a copy of the original ordered input **before** running 
 python3 compare.py --plan plan.txt --first first.csv --second second.csv
 ```
 
-The reader matches row number, URL and label exactly. It accepts extra columns and reordered export rows. Changed labels, masked URLs that differ from the plan, and duplicate or missing rows stop comparison. Keep private exports local. Only row numbers, statuses and totals appear in the report. A page verdict here means a recorded PASS or FAIL. The reader does not validate the underlying evidence or decide eligibility.
+The reader matches row number, URL and label exactly. It accepts extra columns and reordered export rows. Changed labels, masked URLs that differ from the plan, and duplicate or missing rows stop comparison. Keep private exports local. Only row numbers, statuses and totals appear in the report. A page verdict here means a recorded PASS or FAIL. When a page is PENDING or INCOMPLETE, its result column can still show a file pass. The [runner’s counting rule](https://github.com/cognizant-ai-labs/agentic-web/blob/295c757a81b70408c2fc8dce4f69ebde1fa45461/conformance/batch_run.mjs#L2167-L2187) excludes both from the batch pass total. The reader follows that rule. It does not validate the underlying evidence or decide eligibility.
 
 ## Recreate the four rows
 

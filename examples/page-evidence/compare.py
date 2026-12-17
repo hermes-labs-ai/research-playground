@@ -5,7 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FIELDS = ('row', 'label', 'url', 'result', 'page_result')
-PAGE = {'PASS', 'FAIL', 'DOWN', 'INCOMPLETE', 'ERROR', 'NOT RUN', 'PENDING'}
+WAITING = {'PENDING', 'INCOMPLETE'}
+PAGE = {'PASS', 'FAIL', 'DOWN', 'ERROR', 'NOT RUN'} | WAITING
 RESULT = (PAGE - {'NOT RUN'}) | {'NO URL', 'REVIEW'}
 
 
@@ -41,7 +42,7 @@ def read_export(path, sites):
             result, page = record['result'], record['page_result']
             if result not in RESULT or page not in PAGE:
                 raise ValueError(f'unknown status for row {key}')
-            if result == 'PASS' and page not in {'PASS', 'NOT RUN'}:
+            if result == 'PASS' and page not in ({'PASS', 'NOT RUN'} | WAITING):
                 raise ValueError(f'inconsistent pass for row {key}')
             rows[key] = result, page
     if sites.keys() != rows.keys():
@@ -50,10 +51,11 @@ def read_export(path, sites):
 
 
 def counts(rows):
-    passed = sum(r == 'PASS' for r, p in rows.values())
+    # Before the page check settles, the result column still describes files.
+    passed = sum(r == 'PASS' and p not in WAITING for r, p in rows.values())
     decided = sum(p in {'PASS', 'FAIL'} for r, p in rows.values())
     both = sum(r == p == 'PASS' for r, p in rows.values())
-    return f'{passed} batch passes, {decided} page verdicts, {both} passes with a page pass'
+    return f'batch passes {passed}, page verdicts {decided}, passes with a page pass {both}'
 
 
 def compare(plan, first, second):

@@ -1,0 +1,83 @@
+{
+  "after": {
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "quote_shipping",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "parcels",
+            "weight_kg",
+            "postal_code"
+          ],
+          "properties": {
+            "parcels": {
+              "type": "integer"
+            },
+            "weight_kg": {
+              "type": "number"
+            },
+            "postal_code": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "tool_calls": [
+      {
+        "function": {
+          "index": 0,
+          "name": "quote_shipping",
+          "arguments": {
+            "parcels": 3,
+            "weight_kg": 2.5,
+            "postal_code": "02139"
+          }
+        }
+      }
+    ]
+  },
+  "before": {
+    "tool": {
+      "type": "function",
+      "function": {
+        "name": "quote_shipping",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "parcels",
+            "weight_kg",
+            "postal_code"
+          ],
+          "properties": {
+            "parcels": {
+              "type": "int"
+            },
+            "weight_kg": {
+              "type": "float"
+            },
+            "postal_code": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "tool_calls": [
+      {
+        "function": {
+          "index": 0,
+          "name": "quote_shipping",
+          "arguments": {
+            "parcels": "3",
+            "weight_kg": "2.5",
+            "postal_code": "02139"
+          }
+        }
+      }
+    ]
+  },
+  "raw": "<tool_call>\n<function=quote_shipping>\n<parameter=parcels>3</parameter>\n<parameter=weight_kg>2.5</parameter>\n<parameter=postal_code>02139</parameter>\n</function>\n</tool_call>"
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "v1",
+  "action_metadata": {},
+  "results": [
+    {
+      "script_path": "experiment.py",
+      "script_name": "experiment.py",
+      "runtime": "python",
+      "duration_ms": 0,
+      "status": "regression",
+      "langfuse_experiment_url": null,
+      "error": {
+        "name": "RegressionError",
+        "message": "Below threshold",
+        "is_regression": true
+      },
+      "experiment_result": {
+        "item_results": [
+          {
+            "item": {
+              "id": "A"
+            },
+            "evaluations": [
+              {
+                "name": "exact_match",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "item": {
+              "id": "B"
+            },
+            "evaluations": [
+              {
+                "name": "exact_match",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "item": {
+              "id": "C"
+            },
+            "evaluations": [
+              {
+                "name": "exact_match",
+                "value": 0
+              }
+            ]
+          }
+        ],
+        "run_evaluations": [
+          {
+            "name": "avg_accuracy",
+            "value": 0.6666666666666666
+          }
+        ]
+      }
+    }
+  ]
+}

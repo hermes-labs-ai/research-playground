@@ -36,6 +36,8 @@ For more practice, [explore the evaluation datasets and replays](https://hugging
 
 ## Teaching materials
 
+**Can different inputs print the same result?** [Check all six notebooks offline](replay) with `python3 replay/check.py` from the repository root. Then compare two timing edits. One changes the input without changing a single printed number.
+
 **Applied exercise · [Who wrote the achievement?](examples/attribution)** Replay the Xbox / GTA VI failure class with synthetic reports. Change who supplied the words and inspect which penalties survive. [Run in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/canary.ipynb#scrollTo=attribution).
 
 | Lab | What you’ll check | Open in Colab |

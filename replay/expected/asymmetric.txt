@@ -1,0 +1,8 @@
+Flash-Lite: 40/40 schema-valid responses, 20/20 complete paired units
+  Excluded units: []
+Pro Preview: 37/40 schema-valid responses, 18/20 complete paired units
+  Excluded units: [('Mineral Compound 44-B', 4), ('Mineral Compound 44-B', 5)]
+Flash-Lite: +16.500 pp, reported 95% interval [-4.500, +37.500] pp
+  Preregistered four-stimulus result: inconclusive
+Pro Preview: -9.667 pp, reported 95% interval [-51.929, +9.050] pp
+  Preregistered four-stimulus result: inconclusive

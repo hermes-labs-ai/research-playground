@@ -404,3 +404,23 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-17'
   keywords: [MCP, tool use, evaluation, evidence]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/replay
+  name: Can different inputs print the same result?
+  description: >-
+    Compare printed results from six Python notebooks with their reference
+    transcripts. Test whether a one-second change and a one-hour change
+    survive rounding in a timing table. Discuss what matching output can establish.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-17'
+  keywords: [computational reproducibility, research software engineering, Python, notebooks]

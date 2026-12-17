@@ -2,14 +2,14 @@ import json
 import unittest
 from pathlib import Path
 
-from check import verdict
+from check import decode, equal, verdict
 
 ROOT = Path(__file__).resolve().parent
 
 
 class TestReceipt(unittest.TestCase):
     def setUp(self):
-        self.profile = json.loads((ROOT / "hermes.json").read_text())
+        self.profile = decode((ROOT / "hermes.json").read_text())
         self.rows = [json.loads(line) for line in (ROOT / "matched.jsonl").read_text().splitlines()]
         self.call = self.rows[1]["message"]["content"][0]
         self.reply = self.rows[2]["message"]["content"][0]
@@ -70,6 +70,24 @@ class TestReceipt(unittest.TestCase):
     def test_mixed_runs(self):
         self.rows[2]["session_id"] = "other"
         self.stop()
+
+    def test_unrelated_event_from_another_session(self):
+        for index in (0, 2):
+            self.rows.insert(index, dict(type="system", subtype="status", session_id="other"))
+            self.stop()
+            self.rows.pop(index)
+
+    def test_precise_number(self):
+        self.reply["content"] = self.reply["content"].replace("0.7,", "0.70000000000000001,")
+        self.stop()
+        self.assertFalse(equal(decode('[1]'), decode('[1.0]')))
+        self.assertTrue(equal(decode('[1.0]'), decode('[1.00]')))
+
+    def test_answer_whitespace(self):
+        self.rows[-1]["result"] += "\n"
+        self.stop()
+        self.profile["answer"] += "\n"
+        self.assertEqual(self.result(), "PASS")
 
     def test_tool_error(self):
         self.reply["is_error"] = True

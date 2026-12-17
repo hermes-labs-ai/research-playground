@@ -1,6 +1,7 @@
 """Verify one direct MCP call in Claude Code stream-json. No network or raw output."""
 import json
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 class Mismatch(ValueError):
@@ -18,11 +19,17 @@ def unique(pairs):
     return data
 
 def decode(text):
-    return json.loads(text, object_pairs_hook=unique, parse_constant=lambda _: require(False, "invalid number"))
+    return json.loads(text, parse_float=Decimal, object_pairs_hook=unique, parse_constant=lambda _: require(False, "invalid number"))
 
 def equal(a, b):
     # Keep booleans distinct from numbers, including inside nested objects.
-    return json.dumps(a, sort_keys=True, allow_nan=False) == json.dumps(b, sort_keys=True, allow_nan=False)
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(equal(v, b[k]) for k, v in a.items())
+    if isinstance(a, list):
+        return len(a) == len(b) and all(equal(x, y) for x, y in zip(a, b))
+    return a == b
 
 def extract(content):
     if isinstance(content, list):
@@ -49,12 +56,16 @@ def check(lines, profile):
         event = decode(line)
         require(not complete, "data after final answer")
         kind = event["type"]
+        if "session_id" in event:
+            current = event["session_id"]
+            require(isinstance(current, str) and current.strip(), "missing session")
+            require(session is None or current == session, "unexpected session")
+            session = current
         if kind == "system" and event.get("subtype") == "init":
             require(not connected, "multiple initializations")
             states = [s.get("status") for s in event["mcp_servers"] if s["name"] == server]
             require(states == ["connected"], "connection unconfirmed")
-            session = event.get("session_id")
-            require(isinstance(session, str) and session.strip(), "missing session")
+            require("session_id" in event, "missing session")
             connected = True
         if kind == "stream_event":
             raise Mismatch("use complete messages without partial events")
@@ -66,7 +77,7 @@ def check(lines, profile):
             require(called and returned and not pending, "no matched call and return")
             require(event.get("subtype") == "success" and event.get("is_error") is False,
                     "client reported failure")
-            require(event["result"].strip() == profile["answer"], "answer differs")
+            require(event["result"] == profile["answer"], "answer differs")
             complete = True
             continue
         blocks = event["message"]["content"]
@@ -103,14 +114,14 @@ def verdict(lines, profile):
         return check(lines, profile)
     except Mismatch as e:
         return "STOP · " + str(e)
-    except (ValueError, AttributeError, KeyError, TypeError, RecursionError, OSError):
+    except (InvalidOperation, ValueError, AttributeError, KeyError, TypeError, RecursionError, OSError):
         return "STOP · invalid input"
 
 if __name__ == "__main__":
     try:
         profile = decode(Path(sys.argv[1]).read_text(encoding="utf-8"))
         answer = verdict(sys.stdin, profile)
-    except (ValueError, RecursionError, OSError, IndexError):
+    except (InvalidOperation, ValueError, RecursionError, OSError, IndexError):
         answer = "STOP · provide a readable JSON profile"
     print(answer)
     sys.exit(0 if answer == "PASS" else 1)

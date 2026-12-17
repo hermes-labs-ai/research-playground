@@ -11,7 +11,7 @@ Only the second input records a runtime for b. The first leaves its duration unk
 
 [Try the same question on published workflow records](published.md). All 44,230 planned tasks in the two selected application folders have runtime rows. Four runs contain explicit zeros. Remove one row from each copy and compare the two exports.
 
-[Why does the same file give medians of 0 and 30 seconds?](medians.md) Compare all 318 unedited files and see when a filter changes the answer.
+[Why does the same file give medians of 0 and 30 seconds?](medians.md) Compare all 318 unedited files or [download the two-file offline worksheet](medians.md#run-the-two-file-lesson-offline).
 
 ## Check a conversion
 

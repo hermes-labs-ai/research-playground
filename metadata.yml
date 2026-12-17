@@ -384,3 +384,23 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-17'
   keywords: [evaluation, missing results, agentic web, test coverage]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/mcp-call
+  name: Did the assistant use the connected tool?
+  description: >-
+    Compare two synthetic client records with identical answers. Use an
+    offline reader to check the arguments, call ID, result and final answer.
+    Change the ID and decide which claims the remaining evidence supports.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-17'
+  keywords: [MCP, tool use, evaluation, evidence]

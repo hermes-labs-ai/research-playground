@@ -217,3 +217,23 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-16'
   keywords: [model evaluation, regression testing, paired comparisons, data quality, marimo]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/date-arguments
+  name: Right tool, wrong year
+  description: >-
+    Score 96 saved responses to four scheduling requests. Change a date
+    example, compare two tool orders and find ten wrong years that a tool
+    selection check would miss. Includes an offline Python scorer.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-17'
+  keywords: [model evaluation, regression testing, tool calling, date handling, marimo]

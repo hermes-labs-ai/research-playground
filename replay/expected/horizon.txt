@@ -1,0 +1,9 @@
+H0 · initial | claim survives: True | 5/5 fields
+  Absent fields: none
+H1 · summary | claim survives: True | 3/5 fields
+  Absent fields: evidence, standing
+H2 · memory | claim survives: True | 1/5 fields
+  Absent fields: basis, evidence, verification, standing
+Restored field: unverified
+Still absent: basis, evidence, standing
+Migration completed in staging. Evidence: staging migration log

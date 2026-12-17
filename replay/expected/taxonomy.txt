@@ -1,0 +1,11 @@
+Mode                                 Experiments Interactions
+Null-Result Asymmetry                          2           14
+Source-Status Credibility Bias                 1            6
+Agency Dissolution                             2           19
+Performative Hedging                           3           36
+Constraint Evasion                             2           20
+Silent Instruction Relaxation                  1           12
+Controversy-Truth Conflation                   1            8
+Total                                         12          115
+Published selection: 3/12 entries
+One-row-per-mode teaching selection: 1/7 entries

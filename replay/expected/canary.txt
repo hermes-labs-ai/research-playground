@@ -1,0 +1,21 @@
+A: route=allow, coverage=complete, completed=2/2, observed signals=0
+B: route=allow, coverage=partial, completed=1/2, observed signals=0
+C: route=hold, coverage=unexercised, completed=0/2, observed signals=0
+Allowed routes: 2/3
+Completely inspected: 1/3
+Admitted under the classroom policy: A
+Receipt B after your edit: admitted=False
+automatic title        owner writes=1  guarded=0  (('title', 'exclude'),)
+typed text             owner writes=1  guarded=1  (('caption', 'eligible'),)
+mixed, clean caption   owner writes=1  guarded=0  (('title', 'exclude'),)
+both flagged           owner writes=2  guarded=1  (('title', 'exclude'), ('caption', 'eligible'))
+quoted sender          owner writes=1  guarded=0  (('quote', 'exclude'),)
+missing source         owner writes=1  guarded=0  (('body', 'review'),)
+original ((('title', 'exclude'),), ())
+edited ((('title', 'eligible'),), (('Ada', 'title'),))
+Screened 2 of 3
+Review ['quoted warning'] Retry ['tool error'] Next check ['order status']
+Holds left after one review 0
+Screened 3 of 3
+Review ['quoted warning', 'tool error'] Retry [] Next check ['order status']
+Holds left after one review 1

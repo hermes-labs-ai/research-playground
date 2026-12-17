@@ -1,0 +1,27 @@
+Draft: mutual nondistinction.
+  get_book:      Fetch title from library.  Unique terms: []
+  retrieve_book: Read title in library.  Unique terms: []
+One boundary: left is dominated.
+  get_book:      Fetch title from library.  Unique terms: []
+  retrieve_book: Read title in library for ebooks.  Unique terms: ['ebooks']
+Both boundaries: terms on both sides.
+  get_book:      Fetch title from library for print.  Unique terms: ['print']
+  retrieve_book: Read title in library for ebooks.  Unique terms: ['ebooks']
+Decorative labels: terms on both sides.
+  get_book:      Fetch title from library. Indigo.  Unique terms: ['indigo']
+  retrieve_book: Read title in library. Lavender.  Unique terms: ['lavender']
+Key required? True. Null allowed? True.
+  {}                      rejected
+  {'branch': None}        accepted
+  {'branch': 'Central'}   accepted
+  {'branch': 7}           rejected
+Key required? False. Null allowed? True.
+  {}                      accepted
+  {'branch': None}        accepted
+  {'branch': 'Central'}   accepted
+  {'branch': 7}           rejected
+Key required? True. Null allowed? False.
+  {}                      rejected
+  {'branch': None}        rejected
+  {'branch': 'Central'}   accepted
+  {'branch': 7}           rejected

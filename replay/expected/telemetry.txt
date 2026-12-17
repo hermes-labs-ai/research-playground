@@ -1,0 +1,21 @@
+60-minute cap
+Gaps shortened   3,067 of 83,699 (3.66%)
+Total hours      55,132.77 → 8,996.36
+Time removed     83.68%
+Median seconds   86.31
+90th percentile  912.711 seconds
+clear                 passed
+missing_description   failed
+not_run               missing
+Pass rate among recorded results: 1/2
+Pass-rate bounds among planned cases: 1/3 to 2/3
+Binary evaluation · 3 planned, all equally weighted. 1 passed, 1 failed, 1 had no record, 0 had a record but no grade.
+What fraction was graded? What fraction of graded cases passed? How low or high could the full-plan pass rate be?
+[Check coverage and edit the synthetic example](https://hermes-labs-ai.github.io/eval-coverage-check-action/#counts=%7B%22pass%22%3A1%2C%22fail%22%3A1%2C%22missing_record%22%3A1%7D)
+coverage: 2/3
+pass rate among graded: 1/2
+minimum: 1/3
+maximum: 2/3
+Observed instrument-positive rate: 65.38%
+Hypothetical behavioral failure rate A: 8.46%
+Hypothetical behavioral failure rate B: 30.09%

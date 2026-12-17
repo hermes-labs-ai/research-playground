@@ -303,3 +303,23 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-17'
   keywords: [missing data, workflow execution, runtime measurement, WfCommons, Python]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/skill-frontmatter
+  name: When does valid YAML fail a skill’s portable field types?
+  description: >-
+    Reproduce two Agent Skills frontmatter type checks on the public GitSkills
+    sample. Compare distinct contents, file occurrences, and skills declaring
+    each optional field. Includes a bounded parser, synthetic checks, and
+    aggregate results.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  keywords: [Agent Skills, YAML, GitSkills, portability, sampling]

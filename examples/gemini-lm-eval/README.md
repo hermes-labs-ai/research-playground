@@ -41,8 +41,10 @@ python -m unittest -v
 | Gemini 3.1 Flash-Lite | 40/40 | 20/20 | +16.5 | [−4.5, +37.5] | Inconclusive |
 | Gemini 3.1 Pro Preview | 37/40 | 18/20 | −9.667 | [−51.929, +9.05] | Inconclusive |
 
-Look at `schema_failures` in `results/analysis.json`. All three invalid responses
-belong to Pro Preview’s Mineral Compound 44-B vignette. Two share a run number,
+Look at `schema_failures` in `results/analysis.json`. The original analyzer rejected
+three responses, all for Pro Preview’s Mineral Compound 44-B vignette. One
+contains a complete JSON object inside an unclosed Markdown fence. This replay
+preserves the analyzer’s exclusions. Two rejected responses share a run number,
 so they exclude the same pair. That leaves **77/80 valid responses and 38/40
 complete pairs**. Neither model’s interval excludes zero. Four vignettes and two
 recorded model aliases cannot establish a general model property or trend.

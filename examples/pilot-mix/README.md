@@ -1,0 +1,38 @@
+# Did the pilot help?
+
+A fictional help desk tries an AI assistant. Before the pilot, 66 of 100 requests were resolved within 48 hours. During the pilot, 79 of 100 were. **Would you expand it?**
+
+[Change the counts in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/pilot-mix/pilot_mix.py/wasm) or work through the table below. All counts are invented. Use fictional examples in the hosted notebook.
+
+| Requests resolved within 48 hours | Before | During pilot |
+| --- | ---: | ---: |
+| Directory lookups | 18 of 20 (90%) | 68 of 80 (85%) |
+| Case reviews | 48 of 80 (60%) | 11 of 20 (55%) |
+| All requests | 66 of 100 | 79 of 100 |
+
+Both types fell five percentage points. The help desk handled far more lookups during the pilot, and those have a higher on-time rate in both weeks.
+
+## Hold the workload mix fixed
+
+Apply the pilot rates to the earlier 20 lookups and 80 reviews. That gives 17 timely lookups and 44 timely reviews. **61%** would be on time at the earlier mix. The observed increase of 13 points becomes a decrease of 5 points. The 61% is an estimate under a different mix. The desk actually resolved 79 on time.
+
+Try moving two pilot case reviews from late to on time. Enter 13 on time and 7 late. The adjusted result rises to 69%. Which type still deserves attention?
+
+## Plan the comparison before a pilot
+
+1. Choose one service outcome. Here the clock runs from intake through resolution, including transfers. The first acknowledgement alone earns no credit.
+2. Classify each request once at intake using the same two definitions in both periods. Choose a reference mix in advance. This example uses the earlier period.
+3. Wait until every request has had 48 hours. Keep unresolved requests in the late count. Reconcile counts against intake totals before entering them. The calculator cannot detect omitted cases or duplicates.
+4. Pause if either type has no cases in either period. A zero success rate and an unobserved rate mean different things.
+5. Check staffing, difficulty within each type and whether the resolution was correct. This descriptive comparison cannot attribute a change to AI. Small groups can move sharply with one case.
+
+## Run locally
+
+With [uv](https://docs.astral.sh/uv/), run these commands in this directory. The first run downloads marimo. The notebook uses eight counts and needs no model or API key.
+
+```sh
+uvx marimo@0.26.1 run --sandbox pilot_mix.py
+uv run --no-project --with marimo==0.26.1 python -B -m unittest test_pilot_mix
+```
+
+Hermes Labs · [CC BY 4.0](../../LICENSE)

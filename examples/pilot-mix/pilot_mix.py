@@ -82,6 +82,9 @@ def _():
     same. Compare staffing, outages and difficulty within each type. This
     calculation adjusts for one difference in workload. It cannot establish
     what the assistant caused or whether the resolutions were correct.
+
+    [Keep an editable copy for a team review](https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/pilot-mix#use-it-with-a-team).
+    The spreadsheet starts with the original example. Your edits stay here.
     """)
     return
 

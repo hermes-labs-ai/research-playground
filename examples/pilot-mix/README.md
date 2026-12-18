@@ -26,6 +26,14 @@ Try moving two pilot case reviews from late to on time. Enter 13 on time and 7 l
 4. Pause if either type has no cases in either period. A zero success rate and an unobserved rate mean different things.
 5. Check staffing, difficulty within each type and whether the resolution was correct. This descriptive comparison cannot attribute a change to AI. Small groups can move sharply with one case.
 
+## Use it with a team
+
+[Download the one-page Excel worksheet](https://raw.githubusercontent.com/hermes-labs-ai/research-replay-labs/main/examples/pilot-mix/Pilot-comparison.xlsx) to keep an editable comparison. Open it in a spreadsheet app with automatic calculation enabled. Save a fresh copy and edit only the eight yellow counts in C7 to D10. The worksheet has no macros, external links or upload step. Keep private data out of shared copies.
+
+As a check, change C10 to 13 and D10 to 7. The pilot column should show 81% as observed and 69% at the earlier mix. If a group has no requests or a count is invalid, the comparison pauses. Only use counts if you can reconcile them to the original intake totals.
+
+**Considering a live rollout?** If the numbers disagree, identify the decision at stake, what starts and stops the clock, and which requests your dashboard leaves out. You can [ask Hermes Labs for a quote for a paid measurement review](https://hermes-labs.ai/#written-brief). Use a fictional example. The link opens a blank brief and sends no worksheet values.
+
 ## Run locally
 
 With [uv](https://docs.astral.sh/uv/), run these commands in this directory. The first run downloads marimo. The notebook uses eight counts and needs no model or API key.
@@ -34,5 +42,7 @@ With [uv](https://docs.astral.sh/uv/), run these commands in this directory. The
 uvx marimo@0.26.1 run --sandbox pilot_mix.py
 uv run --no-project --with marimo==0.26.1 python -B -m unittest test_pilot_mix
 ```
+
+To rebuild the worksheet from its source, run `uv run build_sheet.py`. This replaces the example workbook in this folder. Keep edited copies elsewhere. To check the formulas with LibreOffice Calc on your path, run `uv run check_sheet.py`.
 
 Hermes Labs · [CC BY 4.0](../../LICENSE)

@@ -424,3 +424,83 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-17'
   keywords: [computational reproducibility, research software engineering, Python, notebooks]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/score-coverage
+  name: Which case is missing from the average?
+  description: >-
+    Compare two passing Langfuse reports with the same average. Check each
+    planned case against its score, then replace a missing score with zero.
+    Can you tell whether the experiment met its 90% target?
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-17'
+  keywords: [Langfuse, model evaluation, missing scores, test coverage, Python]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/scheduled-jobs
+  name: Two jobs reported success. Which one has a missing record?
+  description: >-
+    Use a five-minute deadline and the cutoff of a destination export to
+    decide which records are overdue. Check your answer with an offline
+    Python exercise and explain when the export ends too early to tell.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-17'
+  keywords: [scheduled jobs, data completeness, reconciliation, Python]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/crm-queues
+  name: Five CRM tasks on each side. Who got missed?
+  description: >-
+    Compare two follow-up queues in a manual n8n workflow. Trace each task
+    to a request and its assigned team. Change one reply record to see
+    which mistake a comparison of the queues alone would miss.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-18'
+  keywords: [CRM, n8n, workflow migration, data quality]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/pilot-mix
+  name: Did the pilot help?
+  description: >-
+    A help desk resolved 66% of requests on time before an AI pilot and 79%
+    during it. Use a spreadsheet or browser notebook to compare the two
+    periods at the same mix of requests. Would you expand the pilot?
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-18'
+  keywords: [AI evaluation, Simpson’s paradox, standardization, service delivery, spreadsheets]

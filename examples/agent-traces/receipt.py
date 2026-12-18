@@ -134,7 +134,7 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md("""
-    [Run the 15-minute group exercise](https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/agent-traces)
+    [Run the 15-minute group exercise](https://github.com/hermes-labs-ai/research-playground/tree/main/examples/agent-traces)
     · [Compare two readers on nine exports](https://gist.github.com/roli-lpci/8f01c81aa89cb20cf28a305171af7ff6)
 
     Hermes Labs created this fictional exercise with AI assistance.

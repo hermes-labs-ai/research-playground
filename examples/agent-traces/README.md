@@ -61,7 +61,7 @@ Write one sentence for the support lead using only the original export. Write an
 
 ## Change the receipt
 
-[Try the interactive exercise in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/agent-traces/receipt.py/wasm). Start with the receipt for P3. Change one field so the service confirms the move for P4, then hide the final check. Which answer changes each time?
+[Try the interactive exercise in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-playground/blob/main/examples/agent-traces/receipt.py/wasm). Start with the receipt for P3. Change one field so the service confirms the move for P4, then hide the final check. Which answer changes each time?
 
 To run [the same experiment](receipt.py) locally, use `uvx marimo@0.26.1 run --sandbox receipt.py` from this folder with [uv](https://docs.astral.sh/uv/) installed. The first run downloads marimo. Run the tests with `uv run --no-project --with marimo==0.26.1 python -m unittest -v`.
 

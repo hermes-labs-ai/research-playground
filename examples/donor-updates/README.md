@@ -4,7 +4,7 @@ A charity wants to publish a fundraising update. An assistant gets the amount an
 
 **Ten minutes · One or two readers · No account, model or donor data needed**
 
-[Compare the saved answers in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/donor-updates/replay.py/wasm) or use the tables below.
+[Compare the saved answers in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-playground/blob/main/examples/donor-updates/replay.py/wasm) or use the tables below.
 
 ## 1. Make a decision
 

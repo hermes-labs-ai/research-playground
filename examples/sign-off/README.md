@@ -1,6 +1,6 @@
 # Would you sign off?
 
-[Download the five-case exercise](https://raw.githubusercontent.com/hermes-labs-ai/research-replay-labs/main/examples/sign-off/sign-off-scorm12.zip) · About five minutes · English · No account needed for practice
+[Download the five-case exercise](https://raw.githubusercontent.com/hermes-labs-ai/research-playground/main/examples/sign-off/sign-off-scorm12.zip) · About five minutes · English · No account needed for practice
 
 An assistant picks the right tool and supplies a date in the past. A queue service confirms the right ticket but names a different attempt. Which records would you accept?
 

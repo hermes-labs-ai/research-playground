@@ -144,7 +144,7 @@ def _():
     date. This small exercise measures four fictional tasks with repeated
     variants. A separate test would be needed for your own workflow.
 
-    [See the calls and run the check locally](https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/date-arguments)
+    [See the calls and run the check locally](https://github.com/hermes-labs-ai/research-playground/tree/main/examples/date-arguments)
     """)
 
 

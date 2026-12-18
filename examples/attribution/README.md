@@ -4,7 +4,7 @@
 
 Imagine two reports with the same screenshot. In one, the game supplied the words. In the other, the player typed them. Can your enforcement service tell which is which after the report has been through a queue?
 
-[Run the optional exercise in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-replay-labs/blob/main/notebooks/canary.ipynb#scrollTo=attribution) or run these commands from this directory with Python 3.10 or later. No packages, accounts or network access required locally.
+[Run the optional exercise in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/canary.ipynb#scrollTo=attribution) or run these commands from this directory with Python 3.10 or later. No packages, accounts or network access required locally.
 
 ```sh
 python3 attribution.py

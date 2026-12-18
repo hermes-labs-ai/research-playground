@@ -54,7 +54,7 @@ need to verify the original events?
 
 A match covers default printed output and the assertions reached by ordinary
 Python execution. The reference transcripts came from the six notebooks at
-[0840102](https://github.com/hermes-labs-ai/research-replay-labs/tree/0840102d35781d4e6fd456f8569a98673a054765/notebooks).
+[0840102](https://github.com/hermes-labs-ai/research-playground/tree/0840102d35781d4e6fd456f8569a98673a054765/notebooks).
 Record the checkout revision and the Python version printed by the runner
 when comparing results. The fingerprints detect changes to code cells, including
 embedded numbers. They exclude markdown, saved outputs and notebook metadata.

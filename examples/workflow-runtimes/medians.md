@@ -28,7 +28,7 @@ Every file retained at least one positive time. We used the middle sorted value 
 
 ## Run the two-file lesson offline
 
-[Download the timing RO-Crate](https://raw.githubusercontent.com/hermes-labs-ai/research-replay-labs/main/examples/workflow-runtimes/workflow-time.crate.zip)
+[Download the timing RO-Crate](https://raw.githubusercontent.com/hermes-labs-ai/research-playground/main/examples/workflow-runtimes/workflow-time.crate.zip)
 and unzip it. Open **worksheet.html** in a browser. No installation or account is needed.
 Which rows support the 30-second answer? Can you lose 60 rows without changing a median?
 

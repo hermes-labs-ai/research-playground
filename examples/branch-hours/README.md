@@ -2,7 +2,7 @@
 
 **What time did Camberwell close on 16 December 2026?** A search returns the right library’s 4 pm exception for December 15. What should a reader say with only that evidence?
 
-Download [the standalone exercise](https://raw.githubusercontent.com/hermes-labs-ai/research-replay-labs/main/examples/branch-hours/index.html) with **Save link as**, then open the saved HTML file in a browser. It works offline. Try the three search rules before opening the saved model responses. Alternatively, read the two records below.
+Download [the standalone exercise](https://raw.githubusercontent.com/hermes-labs-ai/research-playground/main/examples/branch-hours/index.html) with **Save link as**, then open the saved HTML file in a browser. It works offline. Try the three search rules before opening the saved model responses. Alternatively, read the two records below.
 
 | Camberwell record | Local closing time | Applies on December 16? |
 | --- | --- | --- |

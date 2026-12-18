@@ -2,7 +2,7 @@
 
 A fictional help desk tries an AI assistant. Before the pilot, 66 of 100 requests were resolved within 48 hours. During the pilot, 79 of 100 were. **Would you expand it?**
 
-[Change the counts in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/pilot-mix/pilot_mix.py/wasm) or work through the table below. All counts are invented. Use fictional examples in the hosted notebook.
+[Change the counts in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-playground/blob/main/examples/pilot-mix/pilot_mix.py/wasm) or work through the table below. All counts are invented. Use fictional examples in the hosted notebook.
 
 | Requests resolved within 48 hours | Before | During pilot |
 | --- | ---: | ---: |
@@ -28,7 +28,7 @@ Try moving two pilot case reviews from late to on time. Enter 13 on time and 7 l
 
 ## Use it with a team
 
-[Download the one-page Excel worksheet](https://raw.githubusercontent.com/hermes-labs-ai/research-replay-labs/main/examples/pilot-mix/Pilot-comparison.xlsx) to keep an editable comparison. Open it in a spreadsheet app with automatic calculation enabled. Save a fresh copy and edit only the eight yellow counts in C7 to D10. The worksheet has no macros, external links or upload step. Keep private data out of shared copies.
+[Download the one-page Excel worksheet](https://raw.githubusercontent.com/hermes-labs-ai/research-playground/main/examples/pilot-mix/Pilot-comparison.xlsx) to keep an editable comparison. Open it in a spreadsheet app with automatic calculation enabled. Save a fresh copy and edit only the eight yellow counts in C7 to D10. The worksheet has no macros, external links or upload step. Keep private data out of shared copies.
 
 As a check, change C10 to 13 and D10 to 7. The pilot column should show 81% as observed and 69% at the earlier mix. If a group has no requests or a count is invalid, the comparison pauses. Only use counts if you can reconcile them to the original intake totals.
 

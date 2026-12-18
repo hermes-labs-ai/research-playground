@@ -1,4 +1,4 @@
-module github.com/hermes-labs-ai/research-replay-labs/examples/numeric-arguments/parser
+module github.com/hermes-labs-ai/research-playground/examples/numeric-arguments/parser
 
 go 1.26.11
 

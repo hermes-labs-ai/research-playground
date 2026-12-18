@@ -2,7 +2,7 @@
 
 An assistant chose the right tool **96 times out of 96**. Ten calls would have used the wrong year. A check that stopped at the tool name would have passed all ten.
 
-[Change the date example in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/date-arguments/replay.py/wasm) · [Read the saved calls](calls.jsonl) · [Use the scorer](score.py)
+[Change the date example in your browser](https://molab.marimo.io/github/hermes-labs-ai/research-playground/blob/main/examples/date-arguments/replay.py/wasm) · [Read the saved calls](calls.jsonl) · [Use the scorer](score.py)
 
 ## Would you accept this pickup?
 
@@ -20,7 +20,7 @@ The last date is valid and nearly three years in the past. The request fixes the
 
 ## Try to explain the misses
 
-1. In the [replay](https://molab.marimo.io/github/hermes-labs-ai/research-replay-labs/blob/main/examples/date-arguments/replay.py/wasm), keep Qwen3.5 and the relative wording. Switch the requested tool from first to last. Does order rescue the pickup?
+1. In the [replay](https://molab.marimo.io/github/hermes-labs-ai/research-playground/blob/main/examples/date-arguments/replay.py/wasm), keep Qwen3.5 and the relative wording. Switch the requested tool from first to last. Does order rescue the pickup?
 2. Choose **Visit**. If the model simply copies the example year, what should the middle column say?
 3. Change the year in the request to **explicit**. Then try the other model.
 

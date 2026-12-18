@@ -1,7 +1,10 @@
+# Keep published resource IDs stable for catalog records and citations.
+# Use the canonical URL for readers and for the IDs of new resources.
 - '@context': https://schema.org/
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/asymmetric.ipynb
+  url: https://github.com/hermes-labs-ai/research-playground/blob/main/notebooks/asymmetric.ipynb
   name: When do 80 responses give you 38 paired observations?
   description: >-
     Use numerical summaries from the September 2026 Gemini follow-up to count
@@ -23,6 +26,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/taxonomy.ipynb
+  url: https://github.com/hermes-labs-ai/research-playground/blob/main/notebooks/taxonomy.ipynb
   name: What does a selected appendix tell you?
   description: >-
     Audit the 12 selected experiment summaries in A Taxonomy of Epistemic Failure
@@ -44,6 +48,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/horizon.ipynb
+  url: https://github.com/hermes-labs-ai/research-playground/blob/main/notebooks/horizon.ipynb
   name: The Generative Horizon · What survives a summary?
   description: >-
     Follow a claim from a report to a summary to memory. Run a Python comparison
@@ -65,6 +70,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/telemetry.ipynb
+  url: https://github.com/hermes-labs-ai/research-playground/blob/main/notebooks/telemetry.ipynb
   name: What does the telemetry actually measure?
   description: >-
     Vary the cap on 83,699 gaps before user messages in TraceLab. Compare the
@@ -88,6 +94,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/differentia.ipynb
+  url: https://github.com/hermes-labs-ai/research-playground/blob/main/notebooks/differentia.ipynb
   name: When two library tools sound alike
   description: >-
     Compare descriptions of fictional print-book and ebook tools. Revise the
@@ -110,6 +117,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/blob/main/notebooks/canary.ipynb
+  url: https://github.com/hermes-labs-ai/research-playground/blob/main/notebooks/canary.ipynb
   name: When does an allow route count as an inspected pass?
   description: >-
     Compare fictional inspection receipts and distinguish a route decision from
@@ -158,6 +166,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/review-queue
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/review-queue
   name: Who waits on Friday?
   description: >-
     Predict how many of 20 support tickets will still be waiting after 25
@@ -180,6 +189,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/agent-traces
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/agent-traces
   name: Did the agent move the ticket?
   description: >-
     Compare two synthetic agent traces and decide what each proves about a
@@ -201,6 +211,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/donor-updates
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/donor-updates
   name: Would you ship 44 out of 48?
   description: >-
     Compare 48 paired answers to fictional fundraising questions. Reverse the
@@ -222,6 +233,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/date-arguments
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/date-arguments
   name: Right tool, wrong year
   description: >-
     Score 96 saved responses to four scheduling requests. Change a date
@@ -266,6 +278,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/numeric-arguments
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/numeric-arguments
   name: Is the parcel count a number?
   description: >-
     Compare two tool definitions using the same shipping quote. Why do the
@@ -287,6 +300,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/workflow-runtimes
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/workflow-runtimes
   name: Did the second task actually take zero seconds?
   description: >-
     Two workflow exports show the same total runtime and the same zero
@@ -308,6 +322,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/skill-frontmatter
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/skill-frontmatter
   name: When does valid YAML fail a skill’s portable field types?
   description: >-
     Reproduce two Agent Skills frontmatter type checks on the public GitSkills
@@ -328,6 +343,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/sign-off
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/sign-off
   name: Would you sign off? Five checks on AI work
   description: >-
     Review five fictional records from AI workflows. Check a pickup date,
@@ -349,6 +365,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/branch-hours
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/branch-hours
   name: Right library, wrong day
   description: >-
     Change how a search treats dates and clock times. Compare the passages
@@ -369,6 +386,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/page-evidence
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/page-evidence
   name: Two passes, different sites
   description: >-
     Compare two batch exports from four simulated agent websites. Count
@@ -389,6 +407,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/mcp-call
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/mcp-call
   name: Did the assistant use the connected tool?
   description: >-
     Compare two synthetic client records with identical answers. Use an
@@ -409,6 +428,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/replay
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/replay
   name: Can different inputs print the same result?
   description: >-
     Compare printed results from six Python notebooks with their reference
@@ -429,6 +449,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/score-coverage
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/score-coverage
   name: Which case is missing from the average?
   description: >-
     Compare two passing Langfuse reports with the same average. Check each
@@ -449,6 +470,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/scheduled-jobs
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/scheduled-jobs
   name: Two jobs reported success. Which one has a missing record?
   description: >-
     Use a five-minute deadline and the cutoff of a destination export to
@@ -469,6 +491,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/crm-queues
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/crm-queues
   name: Five CRM tasks on each side. Who got missed?
   description: >-
     Compare two follow-up queues in a manual n8n workflow. Trace each task
@@ -489,6 +512,7 @@
   type: LearningResource
   creativeWorkStatus: Published
   id: https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/pilot-mix
+  url: https://github.com/hermes-labs-ai/research-playground/tree/main/examples/pilot-mix
   name: Did the pilot help?
   description: >-
     A help desk resolved 66% of requests on time before an AI pilot and 79%

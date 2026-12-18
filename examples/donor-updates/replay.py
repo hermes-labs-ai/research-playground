@@ -210,7 +210,7 @@ def _(gate):
     Four appeals × three states × two orders × two models. The follow-up
     changed the prompt and used structured amounts. These repeated examples
     cannot estimate performance in another system.
-    [Inspect the prompts and responses](https://github.com/hermes-labs-ai/research-replay-labs/tree/main/examples/donor-updates).
+    [Inspect the prompts and responses](https://github.com/hermes-labs-ai/research-playground/tree/main/examples/donor-updates).
     """)
 
 

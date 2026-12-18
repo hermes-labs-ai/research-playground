@@ -15,6 +15,7 @@ Use the built-in examples. You can run them without an account or an API key.
 | Question | Try it | Check your reasoning |
 | --- | --- | --- |
 | Can a pilot improve from 66% to 79% while both request types miss more often? | [Compare the same mix of requests](examples/pilot-mix) in a fictional help desk. | How much of the change survives when you hold the workload mix fixed? |
+| Can a release fail even when the comparison finds no regressions? | [Replay one missing verdict](https://github.com/hermes-labs-ai/hermes-jailbench/blob/main/docs/synthetic-release-decision.md) · [简体中文](https://github.com/hermes-labs-ai/hermes-jailbench/blob/main/docs/synthetic-release-decision.zh-CN.md). Start on paper with 45 cases. | One partner compares the failing report with a complete baseline. The other uses the incomplete baseline. Which verdict can only one partner compare? |
 | Can a passing experiment leave a score out? | [Check a Langfuse Action report](examples/score-coverage) offline using Python. | Replace a missing score with zero. Does the average change? |
 | Why did a search for December 16 return December 15? | [Change the search rule](examples/branch-hours) for one library question. | Does removing clock times fix the ranking, or leave a tie? |
 | Did a connected assistant use the tool? | [Compare two identical answers](examples/mcp-call) and run the offline check. | Can you match a return to the right call in the same session? |

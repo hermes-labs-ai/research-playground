@@ -504,3 +504,27 @@
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-18'
   keywords: [AI evaluation, Simpson’s paradox, standardization, service delivery, spreadsheets]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/hermes-jailbench/blob/main/docs/synthetic-release-decision.md
+  name: One missing verdict can change a release decision
+  description: >-
+    Two of 44 scored cases were flagged and one verdict is missing. Work
+    out both possible final rates and decide whether a 5% rule permits
+    release. Then compare three synthetic reports offline with Hermes
+    Jailbench and explain why a failing report can show zero regressions.
+    Includes instructions in English and Simplified Chinese for checking
+    a saved report against the planned cases.
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://www.apache.org/licenses/LICENSE-2.0
+  inLanguage: [en, zh]
+  learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-12-14'
+  dateModified: '2026-12-18'
+  keywords: [model evaluation, missing data, refusal evaluation, regression testing, release decisions]

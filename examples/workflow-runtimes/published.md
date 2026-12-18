@@ -15,14 +15,16 @@ Dropping all zero values would remove 1,555 recorded times from four Montage run
 
 We kept the original files intact. For each file containing a zero, we also made a local copy with the first zero-valued execution row removed in file order. The corresponding task stayed in the plan. The following counts are for **the edited copies only**.
 
-| Montage file suffix | Rows before export | [WfCommons 8456231](https://github.com/wfcommons/WfCommons/tree/8456231f1e33021b4c35f1d921ea631ec7dd094d) | [Proposed change bdff0d1](https://github.com/wfcommons/WfCommons/pull/173) |
+| Montage file suffix | Rows before export | [WfCommons 8456231](https://github.com/wfcommons/WfCommons/tree/8456231f1e33021b4c35f1d921ea631ec7dd094d) | [Patch bdff0d1](https://github.com/wfcommons/WfCommons/pull/173) |
 | --- | ---: | ---: | ---: |
 | 02d-001 | 618 | 619 | 618 |
 | 10d-001 | 4,845 | 4,846 | 4,845 |
 | 15d-001 | 7,116 | 7,117 | 7,116 |
 | 20d-001 | 9,804 | 9,805 | 9,804 |
 
-On the unchanged originals, both revisions preserved every runtime by task ID. On the edited copies, 8456231 added exactly the omitted ID with a zero runtime each time. The proposed patch preserved each omission. All 16 input and export pairs passed the WfCommons validator with the pinned 1.6 schema.
+On the unchanged originals, both revisions preserved every runtime by task ID. On the edited copies, 8456231 added exactly the omitted ID with a zero runtime each time. Patch bdff0d1 preserved each omission. All 16 input and export pairs passed the WfCommons validator with the pinned 1.6 schema.
+
+The WfCommons team merged bdff0d1 into the experimental branch `optional_task_runtime`. The [merge commit](https://github.com/wfcommons/WfCommons/commit/daef6098ff56d2f46482f191122e4525daa8c1b0) has the same source tree as the tested patch. [Check what the runtime summary reports](README.md#does-a-correct-export-guarantee-a-correct-count) on two small inputs.
 
 **Try it.** Find `mImgtbl_ID0000204` in the [619-task original](https://github.com/wfcommons/WfInstances/blob/2ad063fa93db9e6803c34b5644ca91d175d061a4/pegasus/montage/montage-chameleon-2mass-02d-001.json). Can the sum of runtimes tell you whether that row survived? Check the same ID in the first two reports below.
 

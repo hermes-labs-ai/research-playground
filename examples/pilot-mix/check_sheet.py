@@ -19,23 +19,45 @@ INPUTS = [f"{col}{row}" for row in range(7, 11) for col in "CD"]
 EXAMPLE = [18, 2, 48, 32, 68, 12, 11, 9]
 
 
+def require(condition, detail):
+    if not condition:
+        raise ValueError(f"Workbook verification failed: {detail}")
+
+
 def verify_source(folder):
     copy = folder / BOOK.name
     build(copy)
     with ZipFile(copy) as generated, ZipFile(BOOK) as shipped:
-        assert set(generated.namelist()) == set(shipped.namelist())
+        require(
+            set(generated.namelist()) == set(shipped.namelist()),
+            "Different archive members",
+        )
         for path in generated.namelist():
             data = shipped.read(path)
-            assert data == generated.read(path), path
-            assert "vba" not in path.lower() and "externallinks" not in path.lower()
-            assert b'TargetMode="External"' not in data
+            require(data == generated.read(path), path)
+            require(
+                "vba" not in path.lower() and "externallinks" not in path.lower(),
+                "Unexpected VBA or external-link component",
+            )
+            require(
+                b'TargetMode="External"' not in data,
+                "External relationship found",
+            )
     sheet = load_workbook(BOOK).active
-    assert sheet.protection.sheet
-    assert [
-        cell.coordinate for row in sheet for cell in row if not cell.protection.locked
-    ] == INPUTS
-    assert [sheet[k].value for k in INPUTS] == EXAMPLE
-    assert len(sheet.data_validations.dataValidation) == 1
+    require(sheet.protection.sheet, "Sheet protection missing")
+    require(
+        [cell.coordinate for row in sheet for cell in row if not cell.protection.locked]
+        == INPUTS,
+        "Only C7 to D10 may be editable",
+    )
+    require(
+        [sheet[k].value for k in INPUTS] == EXAMPLE,
+        "Unexpected starting counts",
+    )
+    require(
+        len(sheet.data_validations.dataValidation) == 1,
+        "Expected one count validation rule",
+    )
     check_result(BOOK, (0.66, 0.79, 0.61))
     copy.unlink()
 
@@ -43,16 +65,17 @@ def verify_source(folder):
 def check_result(path, expected):
     sheet = load_workbook(path, data_only=True).active
     if expected is None:
-        assert sheet["A11"].value.startswith("Paused"), path
-        assert all(c.value in (None, "") for row in sheet["B15:F16"] for c in row), path
+        require(sheet["A11"].value.startswith("Paused"), path)
+        require(
+            all((c.value in (None, "") for row in sheet["B15:F16"] for c in row)), path
+        )
         return
     before, observed, adjusted = expected
     for i, pilot in enumerate((observed, adjusted), 15):
         for col, number in zip("BCD", (before, pilot, (pilot - before) * 100)):
-            assert math.isclose(sheet[f"{col}{i}"].value, number, abs_tol=1e-10), (
-                path,
-                col,
-                i,
+            require(
+                math.isclose(sheet[f"{col}{i}"].value, number, abs_tol=1e-10),
+                (path, col, i),
             )
 
 

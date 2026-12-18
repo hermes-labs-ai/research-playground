@@ -9,7 +9,7 @@ A team comparing two workflow runs sees two runtime rows in each export. Both sh
 
 Only the second input records a runtime for b. The first leaves its duration unknown. Both inputs and both outputs passed the WfCommons validator. The two exported JSON objects were equal. Even knowing the total time and the number of planned tasks cannot recover which input was used.
 
-[Compare the experimental branch](#does-a-correct-export-guarantee-a-correct-count). The export now distinguishes the two inputs at that revision. Can you tell them apart from the runtime summary?
+[Compare three WfCommons revisions](compatibility.md). At the merge commit the export leaves out the missing task's execution row. The summary still counts it. Why can the same two recorded times give means of 0.301 and 0.452 seconds?
 
 [Try the same question on published workflow records](published.md). All 44,230 planned tasks in the two selected application folders have runtime rows. Four runs contain explicit zeros. Remove one row from each copy and compare the two exports.
 
@@ -93,3 +93,9 @@ reads that value for every matching task. For a coverage count, check the
 execution rows by ID. Here the first export covers **one of two** planned
 tasks and the second covers **both**. Filtering out zeros would discard the
 second run’s recorded value.
+
+At [07ba0f5](https://github.com/wfcommons/WfCommons/commit/07ba0f58825dd8c36886da0b14bf6f5dfaa434c4)
+on the same experimental branch, a missing runtime reloads as `None`. The summary
+returns `[]` for the missing report and `[0]` for the recorded zero.
+[Run the three-revision comparison](compatibility.md#reproduce) to check the
+counts and see which arithmetic needs to change.

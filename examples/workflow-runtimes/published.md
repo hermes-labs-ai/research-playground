@@ -30,6 +30,8 @@ The WfCommons team merged bdff0d1 into the experimental branch `optional_task_ru
 
 Only the controlled edits introduced missing rows. These results cannot estimate how often partial executions occur elsewhere. We compared task IDs and numeric runtimes, not complete file contents, workflow outcomes or the accuracy of the timers.
 
+[Does the omission change the mean?](compatibility.md) Follow these four copies through `InstanceAnalyzer`. Then remove a 0.620-second row from a fresh copy of the 619-task run and compare the returned samples across three WfCommons revisions.
+
 [Why does the same file give medians of 0 and 30 seconds?](medians.md) Compare all 318 unedited files and see when a filter changes the answer.
 
 ## Reproduce

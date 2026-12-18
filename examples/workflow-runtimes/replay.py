@@ -35,9 +35,13 @@ def sample(explicit_zero):
     }
 
 
-def replay(schema, dest):
+def verify_schema(schema):
     if hashlib.sha256(schema.read_bytes()).hexdigest() != SCHEMA_SHA256:
         raise ValueError("expected the pinned WfFormat 1.6 schema")
+
+
+def replay(schema, dest):
+    verify_schema(schema)
     validator = SchemaValidator(schema)
     dest.mkdir()
     outputs = []

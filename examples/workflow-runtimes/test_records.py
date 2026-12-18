@@ -1,7 +1,7 @@
 import unittest
 
 from check import compare
-from records import count, omit_one_zero
+from records import count, omit_one_zero, omit_row
 
 
 def sample(seconds):
@@ -20,6 +20,23 @@ def sample(seconds):
 
 
 class TestRecordedZero(unittest.TestCase):
+    def test_removing_a_positive_time_updates_only_the_copied_total(self):
+        original = sample([0.62, 0.516, 0.388])
+        execution = original["workflow"]["execution"]
+        metric = "sumTaskRuntimesInSeconds"
+        execution["metrics"] = {metric: 1.524, "other": 10}
+        edited = omit_row(original, "c")
+        self.assertEqual(execution["metrics"][metric], 1.524)
+        self.assertEqual(edited["workflow"]["execution"]["metrics"], {metric: 0.904, "other": 10})
+        self.assertEqual(
+            compare(original, edited)["changes"],
+            [{"id": "c", "before": 0.62, "after": None}],
+        )
+
+    def test_missing_row_cannot_be_omitted_twice(self):
+        with self.assertRaises(ValueError):
+            omit_row(sample([0, 1, 2]), "d")
+
     def test_only_first_zero_is_omitted(self):
         original = sample([0.25, 0, 0])
         key, edited = omit_one_zero(original)

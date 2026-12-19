@@ -49,3 +49,26 @@ python3 -m unittest -q
 ```
 
 A successful run exits with 0 even if it finds gaps. Invalid input exits with 2. To explore what happens when two requests receive the same acknowledgements, try the [ticket retry exercise](../agent-traces/retry).
+
+## Before switching schedulers
+
+A team plans to move a job that runs every ten minutes. The old scheduler lists four runs and its replacement lists four. The team expects eight. Would you switch over?
+
+Run the fictional [cutover plan](cutover.json) from this folder. It uses the same eight due times as the first exercise in a separate scenario.
+
+```sh
+python3 cutover.py
+```
+
+| Due UTC | Expected | Old | New | Finding |
+| --- | --- | --- | --- | --- |
+| 09:30 | S4 | A4 | B1 | Both schedulers plan a run. |
+| 09:40 | S5 | — | — | Neither plans a run. |
+
+**Try one change.** Copy the plan to `fixed.json`. In `new`, move B1 from `2026-12-10T09:30:00Z` to `2026-12-10T09:40:00Z`. Run `python3 cutover.py --json fixed.json`. The total stays at eight and both exceptions clear.
+
+For your own plan, supply one workflow and three complete lists for the same window. Build `expected` independently from the agreed schedule. Expand the old and new configurations into individual occurrences, accounting for time zones and switch times. Omit credentials and payloads. The report prints the identifiers you supply.
+
+- Match on exact UTC due time to the second. Each expected time must be unique. Each list needs its own unique slot IDs. IDs may differ across lists.
+- A time is `covered` when exactly one assignment matches, a `gap` when none match and an `overlap` when two or more match, even on one scheduler. An unplanned time is `extra`.
+- `cutover.py` exits with 0 for full coverage without extras, 1 for exceptions (including the example) and 2 for invalid input. It trusts the supplied lists and cannot check live configuration, which scheduler should own each time, or actual delivery. After the switch, use the execution and destination exports with `reconcile.py`.

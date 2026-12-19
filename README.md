@@ -61,3 +61,5 @@ The Asymmetric Burden of Proof and Epistemic Failure Modes labs use selected pub
 ## Attribution and reuse
 
 Hermes Labs publishes the original teaching material under [CC BY 4.0](LICENSE). The source papers are by Rolando Bosch, Hermes Labs. Each notebook names its paper’s version DOI and identifies any adapted material. Linked materials retain the licenses specified by their maintainers.
+
+[Hermes Labs on GitHub Sponsors](https://github.com/sponsors/hermes-labs-ai)

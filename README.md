@@ -8,6 +8,8 @@ For a class or reading group, [open the six Python notebooks](#teaching-material
 
 <a name="try-one-question-in-your-browser"></a>
 
+[Try three SQL experiments](queries) in your browser. Change a time limit, find four regressions or join two site reports.
+
 ## Experiments
 
 Use the built-in examples. You can run them without an account or an API key.
@@ -45,16 +47,32 @@ For more practice, [explore the evaluation datasets and replays](https://hugging
 
 **Applied exercise · [Who wrote the achievement?](examples/attribution)** Replay the Xbox / GTA VI failure class with synthetic reports. Change who supplied the words and inspect which penalties survive. [Run in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/canary.ipynb#scrollTo=attribution).
 
-| Lab | What you’ll check | Open in Colab |
+| Lab | What you’ll check | Run online |
 | --- | --- | --- |
-| [Asymmetric Burden of Proof](notebooks/asymmetric.ipynb) | Count complete matched-vignette pairs from the published Gemini follow-up and inspect how each stimulus affects the summary. | [Run notebook](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/asymmetric.ipynb) |
-| [Epistemic Failure Modes](notebooks/taxonomy.ipynb) | Compare counts of experiments and interactions in the paper’s selected appendix. | [Run notebook](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/taxonomy.ipynb) |
-| [The Generative Horizon](notebooks/horizon.ipynb) | Trace what a summary drops. In the [15-minute lesson and printable worksheet](https://hermes-labs.ai/research/the-generative-horizon/lesson), decide whether two identical statements justify the same action. No code required for the worksheet. | [Run notebook](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/horizon.ipynb) |
-| [Precise Records, Unstable Meanings](notebooks/telemetry.ipynb) | Why does capping 3.66% of the gaps cut their summed duration by 83.68%? Change the cap on TraceLab data, then [trade a missing-score puzzle](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/telemetry.ipynb#scrollTo=coverage-exchange) and audit detector counts. | [Run notebook](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/telemetry.ipynb) |
-| [Tool Differentia](notebooks/differentia.ipynb) | Choose the print tool, then [test an omitted pickup branch against a null value](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/differentia.ipynb#scrollTo=branch-key). | [Run notebook](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/differentia.ipynb) |
-| [Behavioral Canarying](notebooks/canary.ipynb) | Compare allowed routes and completed checks, then [size a ticket queue after a retry](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/canary.ipynb#scrollTo=ticket-review). | [Run notebook](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/canary.ipynb) |
+| [Asymmetric Burden of Proof](notebooks/asymmetric.ipynb) | Count complete matched-vignette pairs from the published Gemini follow-up and inspect how each stimulus affects the summary. | [JupyterLite](https://jupyter.org/try-jupyter/lab/index.html?fromURL=https://raw.githubusercontent.com/hermes-labs-ai/research-playground/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/asymmetric.ipynb) · [Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/asymmetric.ipynb) |
+| [Epistemic Failure Modes](notebooks/taxonomy.ipynb) | Compare counts of experiments and interactions in the paper’s selected appendix. | [JupyterLite](https://jupyter.org/try-jupyter/lab/index.html?fromURL=https://raw.githubusercontent.com/hermes-labs-ai/research-playground/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/taxonomy.ipynb) · [Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/taxonomy.ipynb) |
+| [The Generative Horizon](notebooks/horizon.ipynb) | Trace what a summary drops. In the [15-minute lesson and printable worksheet](https://hermes-labs.ai/research/the-generative-horizon/lesson), decide whether two identical statements justify the same action. No code required for the worksheet. | [JupyterLite](https://jupyter.org/try-jupyter/lab/index.html?fromURL=https://raw.githubusercontent.com/hermes-labs-ai/research-playground/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/horizon.ipynb) · [Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/horizon.ipynb) |
+| [Precise Records, Unstable Meanings](notebooks/telemetry.ipynb) | Why does capping 3.66% of the gaps cut their summed duration by 83.68%? Change the cap on TraceLab data, then [trade a missing-score puzzle](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/telemetry.ipynb#scrollTo=coverage-exchange) and audit detector counts. | [JupyterLite](https://jupyter.org/try-jupyter/lab/index.html?fromURL=https://raw.githubusercontent.com/hermes-labs-ai/research-playground/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/telemetry.ipynb) · [Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/telemetry.ipynb) |
+| [Tool Differentia](notebooks/differentia.ipynb) | Choose the print tool, then [test an omitted pickup branch against a null value](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/differentia.ipynb#scrollTo=branch-key). | [JupyterLite](https://jupyter.org/try-jupyter/lab/index.html?fromURL=https://raw.githubusercontent.com/hermes-labs-ai/research-playground/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/differentia.ipynb) · [Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/differentia.ipynb) |
+| [Behavioral Canarying](notebooks/canary.ipynb) | Compare allowed routes and completed checks, then [size a ticket queue after a retry](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/canary.ipynb#scrollTo=ticket-review). | [JupyterLite](https://jupyter.org/try-jupyter/lab/index.html?fromURL=https://raw.githubusercontent.com/hermes-labs-ai/research-playground/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/canary.ipynb) · [Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/main/notebooks/canary.ipynb) |
 
-Use **Runtime → Run all** in Colab. To work offline, clone or download this repository, open a notebook in Jupyter with Python 3.10 or later, and run the cells from top to bottom. The default activities use the Python standard library. Tool Differentia includes an optional comparison that uses LintLang 0.3.8.
+**JupyterLite runs in your browser without a login.** Open one notebook, choose **Python (Pyodide)** for that file and wait for **Idle**. Select **Run → Run All Cells**. Jupyter may reopen earlier tabs. Cancel any overwrite prompt to keep your edits.
+
+Use **Runtime → Run all** in Colab. To work offline, clone or download this repository, open a notebook in Jupyter with Python 3.10 or later, and run the cells from top to bottom. The default activities use the Python standard library.
+
+<details>
+<summary>Run the original LintLang check in JupyterLite</summary>
+
+Open **Tool Differentia** above. To compare the teaching example with the release used in the paper, insert a code cell just before the final code cell. This downloads LintLang 0.3.8 and its dependencies into the browser kernel.
+
+```python
+import micropip
+await micropip.install("lintlang==0.3.8")
+```
+
+Change `RUN_REFERENCE = False` to `RUN_REFERENCE = True` in the final cell and select **Run → Run All Cells**. Look for two H1.6 findings followed by two pairs with no finding. Both ‘print’ versus ‘ebooks’ and ‘Indigo’ versus ‘Lavender’ distinguish the words. Which pair helps you choose a tool?
+
+</details>
 
 The Asymmetric Burden of Proof and Epistemic Failure Modes labs use selected published summaries. Precise Records also uses five aggregate rows we derived from the public [TraceLab dataset](https://tracelab.cs.washington.edu/) (SyFI Lab, University of Washington, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). [Reproduce the timing table with DuckDB](queries/telemetry-gaps.sql). The Generative Horizon, Tool Differentia and Behavioral Canarying use teaching examples. Each notebook identifies its source paper, the evidence used in the exercise, and the limits of the result. Find the full papers and original reproducibility materials in the [Hermes Labs research index](https://hermes-labs.ai/research).
 

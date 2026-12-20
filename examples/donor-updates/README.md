@@ -36,7 +36,7 @@ The calculator added the right numbers for the wrong status. The initial answer 
 
 ## 2. Find the losses
 
-Open [the 48 paired results](paired.csv). Count the rows marked `REGRESSION`. What do their model, first row and status have in common? Does each one claim the target was met?
+Open [the 48 paired results](paired.csv) or [filter them with SQL in your browser](../../queries#a-better-score-with-four-new-errors). Count the rows marked `REGRESSION`. What do their model, first row and status have in common? Does each one claim the target was met?
 
 <details>
 <summary>Compare your count and decide what should stop publication</summary>

@@ -4,6 +4,8 @@ A team checks four agent websites before a demo. Two pass. The team adds a page 
 
 Open the [first export](files.csv) and pick two rows. Compare your choices with the [second export](pages.csv). Both come from Cognizant AI Lab’s agentic-web batch runner using its simulated sites and page checks. No live website, browser session or model was evaluated.
 
+[Join the exports in your browser](../../queries#two-passes-each-time) to see the two results side by side.
+
 ## Read both columns
 
 | Planned site | Files only, result / page | With page checks, result / page |

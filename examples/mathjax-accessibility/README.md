@@ -16,7 +16,7 @@ In the declarative-off fixture, Explorer remained enabled in the initialized doc
 
 ## Run the replay
 
-Use Node.js and an installed Chromium browser. From this directory, install the pinned packages and set `CHROME` to the browser executable. The tested executable was Google Chrome 159.0.8154.112 on macOS arm64.
+Use Node.js 20 or later and an installed Chromium browser. From this directory, install the pinned packages and set `CHROME` to the browser executable. The replay was tested with Node.js 24.21.0 and Google Chrome 159.0.8154.112 on macOS arm64.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund

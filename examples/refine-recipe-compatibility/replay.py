@@ -124,6 +124,9 @@ def main():
     reference, ox_csv, ox_project = (readback[name] for name in names[1:])
     assert all(len(table) == len(ROWS) for table in readback.values()), readback
     assert all(table[1][1] == "00123" and table[2][1] == "123" for table in readback.values())
+    for table in (reference, ox_csv, ox_project):
+        match_id = table[0].index("match_id")
+        assert [table[1][match_id], table[2][match_id]] == ["00123", "123"], table
     assert reference[3][4] == "sample", reference
     assert ox_project[3][4] == ox_csv[3][4] == "\u00a0sample\u00a0", readback
     assert reference[8][4] == "A\u00a0B", reference

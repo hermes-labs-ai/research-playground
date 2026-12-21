@@ -5,17 +5,40 @@ import json
 import sys
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
-from referencing import Registry, Resource
-from referencing.exceptions import CannotDetermineSpecification, Unresolvable
+try:
+    from jsonschema import Draft202012Validator
+    from jsonschema.exceptions import SchemaError
+    from referencing import Registry, Resource
+    from referencing.exceptions import CannotDetermineSpecification, Unresolvable
+except ImportError as error:
+    print(f"Could not load validator dependencies: {error}", file=sys.stderr)
+    sys.exit(2)
 
 
 CATALOG_ID = "https://resources.data.gov/dcat-us/3.0.0/definitions/catalog"
 
 
+def reject_non_json_number(value):
+    raise ValueError(f"{value} is not a JSON number")
+
+
 def read_json(path):
     with path.open(encoding="utf-8-sig") as source:
-        return json.load(source)
+        return json.load(source, parse_constant=reject_non_json_number)
+
+
+def load_definitions(directory):
+    resources = {}
+    for path in sorted(directory.glob("*.json")):
+        schema = read_json(path)
+        schema_id = schema.get("$id") if isinstance(schema, dict) else None
+        if not isinstance(schema_id, str) or not schema_id.strip():
+            raise ValueError(f"{path.name} needs a nonempty string $id")
+        if schema_id in resources:
+            raise ValueError(f"{path.name} repeats the schema ID {schema_id}")
+        Draft202012Validator.check_schema(schema)
+        resources[schema_id] = Resource.from_contents(schema)
+    return Registry().with_resources(resources.items())
 
 
 def main():
@@ -29,12 +52,7 @@ def main():
         parser.error("install jsonschema[format] to check DCAT-US formats")
 
     try:
-        registry = Registry().with_resources(
-            (schema["$id"], Resource.from_contents(schema))
-            for schema in (
-                read_json(path) for path in sorted(args.definitions.glob("*.json"))
-            )
-        )
+        registry = load_definitions(args.definitions)
         validator = Draft202012Validator(
             {"$ref": CATALOG_ID}, registry=registry, format_checker=format_checker
         )
@@ -42,7 +60,7 @@ def main():
             validator.iter_errors(read_json(args.catalog)),
             key=lambda error: (error.json_path, error.message),
         )
-    except (OSError, ValueError, KeyError, CannotDetermineSpecification, Unresolvable) as error:
+    except (OSError, ValueError, SchemaError, CannotDetermineSpecification, Unresolvable) as error:
         print(f"Could not validate using local definitions: {error}", file=sys.stderr)
         return 2
 

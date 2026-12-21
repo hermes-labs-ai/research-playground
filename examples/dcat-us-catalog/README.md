@@ -19,7 +19,7 @@ defs="$scratch/dcat-us/jsonschema/definitions"
 "$scratch/venv/bin/python" examples/dcat-us-catalog/replay.py "$defs" "$scratch"
 ```
 
-The setup fetches the pinned schemas and Python dependencies. The replay and subsequent validation run offline. Expect five PASS lines, including the deliberately incomplete-schema and invalid-catalog cases.
+The setup fetches the pinned schemas and Python dependencies. The replay and subsequent validation run offline. Expect eight PASS lines, including the deliberately incomplete-schema and invalid-catalog cases.
 
 To validate your own catalog, use the same checkout and environment:
 
@@ -37,6 +37,6 @@ To validate your own catalog, use the same checkout and environment:
 
 The same catalog passes with the complete registry and fails to resolve Dataset when the registry contains only `Catalog.json`. Removing a nested dataset title or making its distribution URL invalid produces an error at that part of the catalog. Truncated JSON fails before schema validation.
 
-All five synthetic cases and all eight [GSA Catalog fixtures](https://github.com/GSA/dcat-us/tree/4996591483b52f4ccc0cb72c42e4ec3fe59a4b06/jsonschema/examples/Catalog) returned the expected results with network access disabled during validation. The script checks the JSON representation against the pinned definitions and format checks. Publication requirements and whether a URL resolves are separate checks.
+All eight synthetic cases and all eight [GSA Catalog fixtures](https://github.com/GSA/dcat-us/tree/4996591483b52f4ccc0cb72c42e4ec3fe59a4b06/jsonschema/examples/Catalog) returned the expected results with network access disabled during validation. The script checks the JSON representation against the pinned definitions and format checks. Publication requirements and whether a URL resolves are separate checks.
 
 Read the [DCAT-US 3.0 reference](https://resources.data.gov/resources/dcat-us3/) and the [original command-line validation question](https://github.com/GSA/dcat-us/issues/182).

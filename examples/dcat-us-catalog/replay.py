@@ -79,6 +79,19 @@ def main():
         catalog_file.write_text('{"dataset":', encoding="utf-8")
         check("invalid JSON", args.definitions, catalog_file, 2, "Expecting value")
 
+        catalog_file.write_text('{"dataset":[],"x-test":NaN}', encoding="utf-8")
+        check("non-JSON number", args.definitions, catalog_file, 2, "NaN is not a JSON number")
+
+        catalog_file.write_text(json.dumps(CATALOG), encoding="utf-8")
+        invalid_defs = fixtures / "invalid definitions"
+        invalid_defs.mkdir()
+        (invalid_defs / "Catalog.json").write_text("[]", encoding="utf-8")
+        check("definition is not a schema object", invalid_defs, catalog_file, 2, "string $id")
+
+        shutil.copyfile(args.definitions / "Catalog.json", invalid_defs / "Catalog.json")
+        shutil.copyfile(args.definitions / "Catalog.json", invalid_defs / "Duplicate.json")
+        check("repeated schema ID", invalid_defs, catalog_file, 2, "repeats the schema ID")
+
 
 if __name__ == "__main__":
     main()

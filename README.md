@@ -16,6 +16,7 @@ Use the built-in examples. You can run them without an account or an API key.
 
 | Question | Try it | Check your reasoning |
 | --- | --- | --- |
+| Can three retrieval runs score 0.50 for different reasons? | [Compare five fictional search runs](examples/retrieval-coverage) offline in Python. | Check which topics have usable results and which topics count toward the average. |
 | Can a pilot improve from 66% to 79% while both request types miss more often? | [Compare the same mix of requests](examples/pilot-mix) in a fictional help desk. | How much of the change survives when you hold the workload mix fixed? |
 | Can a release fail even when the comparison finds no regressions? | [Replay one missing verdict](https://github.com/hermes-labs-ai/hermes-jailbench/blob/main/docs/synthetic-release-decision.md) · [简体中文](https://github.com/hermes-labs-ai/hermes-jailbench/blob/main/docs/synthetic-release-decision.zh-CN.md). Start on paper with 45 cases. | One partner compares the failing report with a complete baseline. The other uses the incomplete baseline. Which verdict can only one partner compare? |
 | Can a passing experiment leave a score out? | [Check a Langfuse Action report](examples/score-coverage) offline using Python. | Replace a missing score with zero. Does the average change? |

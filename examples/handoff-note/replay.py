@@ -45,7 +45,7 @@ def replay(title, note):
 
 print("Task: get an event page ready to announce.")
 print("The start time is fixed and checked. The sign-up link is untested.")
-print("The next agent sees only the note.")
+print("The next agent gets the two-item task list and the note, nothing else.")
 
 replay("NOTE 1", NOTE_1)
 replay("NOTE 2", NOTE_2)

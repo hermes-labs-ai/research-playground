@@ -8,6 +8,8 @@ For a class or reading group, [open the six Python notebooks](#teaching-material
 
 <a name="try-one-question-in-your-browser"></a>
 
+On Hugging Face, [check coverage for three cases][coverage], [find a schema error][schema] or [compare two tool descriptions][tools].
+
 [Try three SQL experiments](queries) in your browser. Change a time limit, find four regressions or join two site reports.
 
 ## Experiments
@@ -34,7 +36,7 @@ Use the built-in examples. You can run them without an account or an API key.
 | Can every tool choice be correct and ten dates still be wrong? | [Replay 96 calls in marimo](https://molab.marimo.io/github/hermes-labs-ai/research-playground/blob/main/examples/date-arguments/replay.py/wasm). | [Check the year](examples/date-arguments) before accepting a booking. Try a different example in the date field. |
 | Did the agent pick the wrong tool, or did the tool fail? | [Score two tool calls two ways](examples/tool-outcome) offline with Python. No AI model runs. | Change only the selected tool, then only the call outcome. Which score moves each time? |
 | Would you ship a jump from 15 to 44 correct answers out of 48? | [Compare two row orders in marimo](https://molab.marimo.io/github/hermes-labs-ai/research-playground/blob/main/examples/donor-updates/replay.py/wasm). | [Find the cases that got worse](examples/donor-updates) and decide when to withhold a donor update. |
-| Can three wrong answers pass a coverage check? | [Run the three cases](https://huggingface.co/spaces/hermes-labs-ai/eval-coverage-check), then choose **Score all three as wrong**. | Coverage is complete even at 0% accuracy. Which two cases lacked scores before the change? [Teach the ten-minute comparison](https://github.com/hermes-labs-ai/eval-coverage-check/tree/main/examples/classroom) with a slide and answer key ([MIT](https://github.com/hermes-labs-ai/eval-coverage-check/blob/main/LICENSE)). |
+| Can three wrong answers pass a coverage check? | [Run the three cases][coverage], then choose **Score all three as wrong**. | Coverage is complete even at 0% accuracy. Which two cases lacked scores before the change? [Teach the ten-minute comparison](https://github.com/hermes-labs-ai/eval-coverage-check/tree/main/examples/classroom) with a slide and answer key ([MIT](https://github.com/hermes-labs-ai/eval-coverage-check/blob/main/LICENSE)). |
 | Two sites passed each time. Was it the same pair? | [Compare the file and page checks](examples/page-evidence) on four simulated agent websites. | How many pages actually received a verdict? |
 | Did the second task take zero seconds? | [Compare two workflow exports](examples/workflow-runtimes/README.md) and run the local check. | Both totals match. Which original actually records two runtimes? |
 | Which follow-up did both CRM queues get wrong? | [Compare five requests in n8n](examples/crm-queues) with no external calls. | Change one reply flag without changing either queue. Which error disappears? |
@@ -44,11 +46,15 @@ Use the built-in examples. You can run them without an account or an API key.
 | What gets skipped when a handoff note says “Done”? | [Replay one handoff with two notes](examples/handoff-note) offline with Python. No AI model runs. | Which line in the second note sends the untested link back for a check? |
 | Can 25 review slots leave 15 of 20 tickets waiting? | [Change the shift in marimo](https://molab.marimo.io/github/hermes-labs-ai/research-playground/blob/main/examples/review-queue/review_queue.py/wasm). Move Friday’s share from 100% to 80%. | The backlog falls to 11. Explain where the other four reviews fit, then [try your own week](examples/review-queue). |
 | How much can one vignette move an estimate? | [Replay the Gemini results](https://huggingface.co/spaces/hermes-labs-ai/gemini-null-result-replay). Omit Compound QX-7. | Flash-Lite’s mean gap rises from 16.5 to 20 percentage points. This is an exploratory comparison. [Count the complete pairs](notebooks/asymmetric.ipynb) before interpreting the result. [Replay the paired analysis in lm-eval](examples/gemini-lm-eval). |
-| Would you know which tool to call? | [Run the LintLang scan](https://huggingface.co/spaces/hermes-labs-ai/lintlang-playground), load the example fix and scan again. | Identify the new selection criteria. [Try the library example](notebooks/differentia.ipynb) and explain why a clean scan alone cannot establish which tool a model will choose. |
-| Can a strict schema accept arbitrary keys? | [Select Dictionary](https://huggingface.co/spaces/hermes-labs-ai/strict-schema-check) and find the flagged field. | How would a list of key-value pairs change the data? Compare the [tool definitions and examples](https://huggingface.co/collections/hermes-labs-ai/hermes-labs-guide-to-ai-tool-definitions-6b1f2cfa643bcbb82658421e). |
+| Would you know which tool to call? | [Run the LintLang scan][tools], load the example fix and scan again. | Identify the new selection criteria. [Try the library example](notebooks/differentia.ipynb) and explain why a clean scan alone cannot establish which tool a model will choose. |
+| Can a strict schema accept arbitrary keys? | [Select Dictionary][schema] and find the flagged field. | How would a list of key-value pairs change the data? Compare the [tool definitions and examples](https://huggingface.co/collections/hermes-labs-ai/hermes-labs-guide-to-ai-tool-definitions-6b1f2cfa643bcbb82658421e). |
 | Can valid YAML fail an Agent Skills check? | [Replay two frontmatter checks on the GitSkills sample](examples/skill-frontmatter). | Which denominator answers your question? Compare all parse-valid contents with those that declare each optional field. |
 
 For more practice, [explore the evaluation datasets and replays](https://huggingface.co/collections/hermes-labs-ai/what-did-the-ai-evaluation-miss-6b1edd031c25be268675c641).
+
+[coverage]: https://huggingface.co/spaces/hermes-labs-ai/eval-coverage-check
+[schema]: https://huggingface.co/spaces/hermes-labs-ai/strict-schema-check
+[tools]: https://huggingface.co/spaces/hermes-labs-ai/lintlang-playground
 
 <a name="explore-the-notebooks"></a>
 

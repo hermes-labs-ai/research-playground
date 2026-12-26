@@ -1,0 +1,22 @@
+{
+  "result": {
+    "server": "sample-weather",
+    "tools": [
+      {
+        "name": "forecast",
+        "description": "Look up the forecast.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ]
+        }
+      }
+    ]
+  }
+}

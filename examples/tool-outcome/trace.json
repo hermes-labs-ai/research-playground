@@ -1,0 +1,17 @@
+{
+  "task": "Get the latest ACME share price and say whether the market is open.",
+  "calls": [
+    {
+      "call": 1,
+      "needed": "get_quote",
+      "selected": "get_quote",
+      "outcome": "error: timeout"
+    },
+    {
+      "call": 2,
+      "needed": "get_market_status",
+      "selected": "get_market_status",
+      "outcome": "ok"
+    }
+  ]
+}

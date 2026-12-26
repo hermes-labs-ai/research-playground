@@ -1,0 +1,37 @@
+{
+  "jobDirectory": "/fixture/job",
+  "inventory": {
+    "result": {
+      "data": [
+        {
+          "cwd": "/fixture/job",
+          "errors": [],
+          "warnings": [],
+          "hooks": [
+            {
+              "pluginId": "little-canary@hermes-labs",
+              "eventName": "userPromptSubmit",
+              "source": "plugin",
+              "handlerType": "command",
+              "enabled": true,
+              "trustStatus": "untrusted",
+              "async": false,
+              "matcher": null,
+              "sourcePath": "/fixture/plugins/cache/hermes-labs/little-canary/0.6.0/hooks/hooks.json",
+              "command": "python3 \"/fixture/plugins/cache/hermes-labs/little-canary/0.6.0/scripts/little_canary_user_prompt_submit.py\""
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dispatch": {
+    "complete": true,
+    "control": "block",
+    "checkerCalls": 0,
+    "receiverCalls": 1,
+    "decision": null,
+    "hookWarning": false,
+    "trustWarning": false
+  }
+}

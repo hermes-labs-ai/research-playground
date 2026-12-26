@@ -150,6 +150,9 @@
     discussion prompts and an answer key. In an optional browser activity,
     students edit synthetic counts and trade links to reconstruct each
     other's results. No account or programming experience is needed.
+    In a follow-up, one group collects 40 responses and another collects
+    36. How can both score 18 of 20 pairs? Compare invalid responses with
+    missing ones.
   creator:
     - type: Organization
       name: Hermes Labs
@@ -159,8 +162,8 @@
   learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-14'
-  dateModified: '2026-12-15'
-  keywords: [model evaluation, paired comparisons, accuracy, missing data, evaluation coverage]
+  dateModified: '2026-12-25'
+  keywords: [model evaluation, paired comparisons, accuracy, missing data, evaluation coverage, invalid responses, missing responses]
 
 - '@context': https://schema.org/
   type: LearningResource

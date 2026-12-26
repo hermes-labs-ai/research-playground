@@ -562,3 +562,27 @@
   datePublished: '2026-12-14'
   dateModified: '2026-12-18'
   keywords: [model evaluation, missing data, refusal evaluation, regression testing, release decisions]
+
+- '@context': https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/hermes-labs-ai/precise-records-unstable-meanings/blob/v1.0.0/supplementary/telemetry-to-claim-public-v1.0.0/operator-kit/CLAIM-WORKSHEET.md
+  name: Do 10,000 task events mean 10,000 completed tasks?
+  description: >-
+    Copy the candidate-claim worksheet from Rolando Bosch’s Precise Records,
+    Unstable Meanings (Hermes Labs, 2026), https://doi.org/10.5281/zenodo.21652317.
+    Check which rows a task runner wrote and which came from a health poller.
+    Decide what to count, write a claim the records support and identify
+    what evidence would change your decision. Compare your answer with four
+    worked examples at
+    https://github.com/hermes-labs-ai/precise-records-unstable-meanings/blob/v1.0.0/supplementary/telemetry-to-claim-public-v1.0.0/operator-kit/WORKED-EXAMPLES.md
+  creator:
+    - type: Organization
+      name: Hermes Labs
+      id: https://hermes-labs.ai/
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage: [en]
+  learningResourceType: ['https://w3id.org/kim/hcrt/worksheet']
+  educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
+  datePublished: '2026-07-30'
+  keywords: [agent telemetry, measurement validity, provenance, task completion]

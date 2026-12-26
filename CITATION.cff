@@ -1,0 +1,74 @@
+cff-version: 1.2.0
+message: "Please cite the Hermes Labs Research Playground and the source paper for each notebook you use."
+title: Hermes Labs Research Playground
+type: software
+authors:
+  - name: Hermes Labs
+repository-code: https://github.com/hermes-labs-ai/research-playground
+license: CC-BY-4.0
+references:
+  - type: article
+    title: "The Asymmetric Burden of Proof: LLMs Show a Null-Result Asymmetry in a Matched-Vignette Benchmark"
+    authors:
+      - family-names: Bosch
+        given-names: Rolando
+        affiliation: Hermes Labs
+    year: 2026
+    doi: 10.5281/zenodo.18867694
+    url: https://doi.org/10.5281/zenodo.18867694
+    notes: "Companion notebook: notebooks/asymmetric.ipynb"
+  - type: article
+    status: preprint
+    title: A Taxonomy of Epistemic Failure Modes in Large Language Models
+    authors:
+      - family-names: Bosch
+        given-names: Rolando
+        affiliation: Hermes Labs
+    year: 2026
+    doi: 10.5281/zenodo.19042469
+    url: https://doi.org/10.5281/zenodo.19042469
+    notes: "Companion notebook: notebooks/taxonomy.ipynb"
+  - type: article
+    status: preprint
+    title: "The Generative Horizon: Applied Hermeneutics, Linguistic Attractors, and the Limits of Model Self-Report"
+    authors:
+      - family-names: Bosch
+        given-names: Rolando
+        affiliation: Hermes Labs
+    year: 2026
+    doi: 10.5281/zenodo.21659634
+    url: https://doi.org/10.5281/zenodo.21659634
+    notes: "Companion notebook: notebooks/horizon.ipynb"
+  - type: article
+    status: preprint
+    title: "Precise Records, Unstable Meanings: Measurement Validity and Unsupported Claims Derived from AI Agent Telemetry"
+    authors:
+      - family-names: Bosch
+        given-names: Rolando
+        affiliation: Hermes Labs
+    year: 2026
+    doi: 10.5281/zenodo.21652317
+    url: https://doi.org/10.5281/zenodo.21652317
+    notes: "Companion notebook: notebooks/telemetry.ipynb"
+  - type: article
+    title: "Tool Differentia: Relational Static Analysis for AI Agent Tool Descriptions"
+    authors:
+      - family-names: Bosch
+        given-names: Rolando
+        affiliation: Hermes Labs
+    year: 2026
+    version: "1.0.1"
+    doi: 10.5281/zenodo.21820025
+    url: https://doi.org/10.5281/zenodo.21820025
+    notes: "Companion notebook: notebooks/differentia.ipynb"
+  - type: article
+    title: "Behavioral Canarying for Prompt Injection: Powerless Model Probes with Explicit Coverage Semantics"
+    authors:
+      - family-names: Bosch
+        given-names: Rolando
+        affiliation: Hermes Labs
+    year: 2026
+    version: "1.0.1"
+    doi: 10.5281/zenodo.21820059
+    url: https://doi.org/10.5281/zenodo.21820059
+    notes: "Companion notebook: notebooks/canary.ipynb"

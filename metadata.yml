@@ -196,6 +196,8 @@
     support ticket. Match a final decision and service receipts to the right
     request. This 15-minute exercise for two readers includes a facilitator
     guide and answers. No software installation or account is required.
+    In the optional retry exercise, follow the link to three refund ledgers.
+    All three runs report success. Which paid the approved amount just once?
   creator:
     - type: Organization
       name: Hermes Labs
@@ -205,7 +207,8 @@
   learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-16'
-  keywords: [agent observability, agent traces, evidence, tool use, agent evaluation]
+  dateModified: '2026-12-25'
+  keywords: [agent observability, agent traces, evidence, tool use, agent evaluation, retries, duplicate refunds]
 
 - '@context': https://schema.org/
   type: LearningResource
@@ -350,6 +353,9 @@
     shipping fields, a withheld tool result, a ticket receipt and a missing
     payment status. Each decision includes feedback. Run the exercise
     offline or import the SCORM 1.2 package into a learning platform.
+    In the debrief, follow the ticket lookup link to see how a tool result
+    can disappear. Then compare two synthetic Codex profiles to tell
+    whether an enabled prompt hook ran.
   creator:
     - type: Organization
       name: Hermes Labs
@@ -359,7 +365,8 @@
   learningResourceType: ['https://w3id.org/kim/hcrt/drill_and_practice']
   educationalLevel: ['https://w3id.org/kim/educationalLevel/level_A']
   datePublished: '2026-12-17'
-  keywords: [AI evaluation, SCORM, tool calling, evidence, quality assurance]
+  dateModified: '2026-12-25'
+  keywords: [AI evaluation, SCORM, tool calling, evidence, quality assurance, prompt hooks, Codex]
 
 - '@context': https://schema.org/
   type: LearningResource

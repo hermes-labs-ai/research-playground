@@ -88,3 +88,10 @@ Hermes Labs created this synthetic exercise with AI assistance.
 way. The retry writes the ticket in one run. In the other, the first
 attempt had already written it. Use a standard-library reader to find
 the single field that distinguishes the two runs.
+
+## What if the worker crashes after the write?
+
+A worker commits a refund of 18,000 cents and dies before it can reply.
+Predict what a second attempt will save with and without a unique key,
+then [compare the refund ledgers](refund) or replay both cases offline
+with Python and SQLite.

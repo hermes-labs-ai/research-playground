@@ -1,25 +1,33 @@
 # Did the prompt hook run?
 
-Both profiles show the same enabled Little Canary 0.6.0 prompt hook. A test prompt should trigger a block. Which profile shows that the checker actually stopped it?
+Two synthetic Codex profiles show the same enabled Little Canary 0.6.0 prompt hook. **Which missed a block without warning?**
 
-| Evidence | [Skipped](fixtures/skipped.json) | [Working control](fixtures/working.json) |
+| Evidence | [Skipped](fixtures/skipped.json) | [Control](fixtures/working.json) |
 | --- | --- | --- |
 | Hook trust | Untrusted | Trusted |
 | Checker calls | 0 | 1 |
 | Checker decision | None | Block |
-| Calls to the model stand-in | 1 | 0 |
-| Hook or trust warning | No | No |
+| Model stand-in calls | 1 | 0 |
 
-Run each command separately from this folder with Python 3.10 or later. The [reader](diagnose.py) uses only the standard library. All fixtures are synthetic. It reads the named files and prints to the terminal. The POSIX paths inside the profiles are examples. The reader never opens those paths or runs the recorded command.
+Neither profile shows a warning. With **zero checker calls**, the prompt reached the model stand-in. One call blocked it in the working control.
+
+From this folder, use Python 3.10+ and its standard library. The offline [reader](diagnose.py) prints a report from synthetic files. It never runs the hook or opens paths listed inside a profile.
+
+**Skipped** · Expect exit 1 with **Hook silently skipped**.
 
 ```sh
 python3 -I -B diagnose.py hook fixtures/skipped.json
+```
+
+If you observe this in your integration, stop before sending another prompt. Check the exact hook in `/hooks` for the job directory and repeat the blocking control.
+
+**Working control** · Expect exit 0 with **BLOCK OBSERVED**.
+
+```sh
 python3 -I -B diagnose.py hook fixtures/working.json
 ```
 
-The first command exits 1 with **Hook silently skipped**. The receiver got the prompt without a checker call or a warning. Stop before sending another prompt. Check the exact hook in `/hooks` for the job directory and repeat the blocking control.
-
-The second exits 0 with **BLOCK OBSERVED**. One checker call returned a block and the receiver saw no request. Try a benign control in the same directory to check that ordinary prompts can still reach the receiver.
+After a successful block in your integration, try a benign control in the same directory to check that ordinary prompts can still reach the receiver.
 
 Change only `trustStatus` to `trusted` in a copy of the first profile. The reader still reports a skip. Discovery describes the configuration. The dispatch counts show what happened in this test.
 

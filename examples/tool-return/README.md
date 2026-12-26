@@ -24,6 +24,10 @@ The distinction matters for a tool that issues refunds. Withholding its receipt 
 
 </details>
 
+What if a hook appears enabled but never runs? [Diagnose a skipped prompt
+hook](../hook-dispatch) in two synthetic Codex profiles. This time the
+checker should block a test prompt before it reaches the model stand-in.
+
 ## Check the eight recorded cases
 
 From this directory with Python 3.10 or later, run the following offline.

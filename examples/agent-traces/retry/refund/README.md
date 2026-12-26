@@ -1,13 +1,30 @@
 # Did the approved refund happen once?
 
-An order authorizes a refund of 18,000 cents at revision 1. The worker stops
-while waiting for approval. Approval arrives during the outage. A fresh
-worker commits the refund and dies before reporting success. What will a
-third worker find after retrying the same request?
+The final worker in each run reports `paid`. Each run has approval for
+**one refund of 18,000 cents**. The synthetic SQLite ledgers all use revision 1.
+**Which run would you sign off on?**
+
+| Run | Attempts | Saved refunds (cents) |
+| --- | ---: | --- |
+| A | 2 | 18,000 + 18,000 |
+| B | 2 | 18,000 |
+| C | 1 | 12,000 |
+
+<details>
+<summary>Check your choice</summary>
+
+**Only B** matches the approval. A recorded two refunds. C recorded one for
+6,000 cents too little. For a retry in your own workflow, write down the
+one row you expect before you run the test. Check the receiver for that
+exact row and for any extra refunds.
+
+</details>
 
 ## Run the exercise
 
-Use Python 3.11 or newer on macOS or Linux. From this folder, run
+Replay A, B and C offline in that order. The demo interrupts child processes
+and makes no real payments. Run it from this folder with Python 3.11 or
+newer on macOS or Linux.
 
 ```sh
 python3 -B demo.py
@@ -21,22 +38,21 @@ a separate connection after each interruption and again after the final
 worker exits. The temporary files disappear after the run.
 
 The demo prints each ledger row as `(kind, revision, cents)`. Requests and
-approvals use `(revision, cents)`. Compare the two runs before reading the
-results below.
+approvals use `(revision, cents)`.
 
-| Receiver | Before | At approval interruption | At commit interruption | After retry |
-| --- | --- | --- | --- | --- |
-| Append only | Empty | Empty | 18,000 | 18,000 + 18,000 |
-| Unique key | Empty | Empty | 18,000 | 18,000 |
+In A and B, approval arrives while the first worker is down. The ledger
+is still empty. The second worker commits 18,000 cents and dies before
+reporting success. Compare `effect-committed` with `after restart` to see
+what the third worker’s identical request changed.
 
-Both workers report `paid` after two identical attempts. The append-only
-receiver saves a second refund. The keyed receiver uses a unique index on
+**A** (`duplicate-effect`) uses an append-only ledger and saves a second
+refund. **B** (`commit-before-ack`) uses a unique index on
 `kind` and ignores a repeated insert. That key works here because each
 database holds just one logical refund. A shared receiver would need an
 identifier that distinguishes separate refunds while staying stable across
 attempts.
 
-The third run sends the approved 18,000-cent request once. A deliberate
+**C** (`changed-amount`) sends the approved 18,000-cent request once. A deliberate
 receiver fault saves 12,000 cents. The worker still reports `paid`.
 The ledger check rejects the single row because its amount differs from
 the approval.

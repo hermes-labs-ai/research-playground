@@ -1,0 +1,37 @@
+{
+  "result": {
+    "server": "sample-weather",
+    "tools": [
+      {
+        "name": "forecast",
+        "description": "Look up tomorrow’s forecast for a city.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ]
+        }
+      },
+      {
+        "name": "sunrise",
+        "description": "Look up sunrise for a city.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ]
+        }
+      }
+    ]
+  }
+}

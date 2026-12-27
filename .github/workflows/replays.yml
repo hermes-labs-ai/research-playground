@@ -34,6 +34,7 @@ jobs:
             examples/empty-evaluation-set \
             examples/forced-tool-choice \
             examples/hook-dispatch \
+            examples/last-text-block \
             examples/mcp-call \
             examples/numeric-arguments \
             examples/numeric-match \

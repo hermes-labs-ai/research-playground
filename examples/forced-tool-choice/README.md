@@ -2,7 +2,7 @@
 
 In the [reported case](https://github.com/langchain-ai/langchain/issues/35539), the code asked `create_agent` for structured output, and the request went out with `tool_choice="any"`, which forces a tool call. With extended thinking on, Anthropic does not accept that. This replay asks for `tool_choice="any"` itself, with `bind_tools`, and records the request that two published releases of `langchain-anthropic` send, one from before the fix and one from after.
 
-**The replay never contacts Anthropic.** It shows what LangChain sent, not the rejection. The rejection is documented in the traceback in [issue #35539](https://github.com/langchain-ai/langchain/issues/35539) ("Thinking may not be enabled when tool_choice forces tool use.") and in Anthropic's [extended thinking reference](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference), which allows only `auto` and `none` for `tool_choice`.
+**The replay never contacts Anthropic.** It shows what LangChain sent, not the rejection. The rejection is documented by the error message quoted in [issue #35539](https://github.com/langchain-ai/langchain/issues/35539) ("Thinking may not be enabled when tool_choice forces tool use.") and in Anthropic's [extended thinking reference](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference), which allows only `auto` and `none` for `tool_choice`.
 
 ## Run it
 
@@ -49,7 +49,7 @@ The exit code is 0 for this result, 1 for any other result and 2 if the comparis
 
 No model runs. The requests go to a server on your computer that records each one and gives a fixed reply. It does not check Anthropic's rules.
 
-The fix has a cost. Without the forced choice, Claude may answer without calling the tool, which is why LangChain warns.
+The fix has a cost. Without the forced choice, Claude may answer without calling the tool, which is why LangChain warns. For structured output, the LangChain maintainer who merged the fix [recommends Anthropic's native structured output through `ProviderStrategy`](https://github.com/langchain-ai/langchain/issues/35539#issuecomment-4001622874) instead. This replay does not test that.
 
 The replay covers `thinking.type: "enabled"` only. Anthropic now calls that setting deprecated, and newer Claude models reject it. The request names Claude Haiku 4.5, which the reference lists as supporting it. Adaptive thinking is not tested. The replay calls `bind_tools` directly. It does not run `create_agent` or a response schema, which is how the report reached the same code.
 

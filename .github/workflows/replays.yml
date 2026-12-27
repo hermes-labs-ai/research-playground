@@ -46,6 +46,7 @@ jobs:
             examples/system-prompt-truncation \
             examples/tool-outcome \
             examples/tool-return \
+            examples/unfinished-stream \
             examples/workflow-runtimes \
             queries \
             replay

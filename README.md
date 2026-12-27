@@ -53,6 +53,30 @@ Use the built-in examples. You can run them without an account or an API key.
 
 For more practice, [explore the evaluation datasets and replays](https://huggingface.co/collections/hermes-labs-ai/what-did-the-ai-evaluation-miss-6b1edd031c25be268675c641).
 
+<a name="run-it-yourself"></a>
+
+## Check three upstream fixes yourself
+
+Hermes Labs wrote these three fixes, and maintainers of each project merged them. Each has a replay
+that installs the published releases from before and after the fix and compares what they do. You need
+Python and an internet connection. No account, API key or AI model is used.
+
+| What broke | Who merged the fix | Run | What it does not prove |
+| --- | --- | --- | --- |
+| **Semantic Kernel for Python.** Trimming a long chat removed the system message, so the next request went out without its instructions. | A user reported it in [issue #12612](https://github.com/microsoft/semantic-kernel/issues/12612). Hermes Labs wrote the fix and a Microsoft maintainer merged it in [PR #13610](https://github.com/microsoft/semantic-kernel/pull/13610) on 2026-03-19. First released in 1.41.1. | [`examples/system-prompt-truncation`](examples/system-prompt-truncation)<br>`python3 replay.py`<br>Python 3.10 to 3.13, about one minute. | It trims one synthetic history with the truncation reducer. It shows what a model would be sent, not what a model does. It does not run the summarization reducer. |
+| **LangChain with Claude.** With extended thinking on, Anthropic does not accept a forced tool choice. `langchain-anthropic` 1.3.4 sent both together and gave no warning. | A user reported it and named the cause in [issue #35539](https://github.com/langchain-ai/langchain/issues/35539). Hermes Labs wrote the fix and a LangChain maintainer merged it in [PR #35544](https://github.com/langchain-ai/langchain/pull/35544) on 2026-03-05. First released in 1.3.5. | [`examples/forced-tool-choice`](examples/forced-tool-choice)<br>`python3 replay.py`<br>Python 3.10 to 3.14, about half a minute. | It records the request on your computer. It does not show Anthropic's rejection, which is known from the issue and from Anthropic's documentation. With the fix, a tool call is no longer guaranteed. |
+| **DSPy.** An empty evaluation set stopped with `ZeroDivisionError: division by zero`, raised from a logging line that did not name the cause. | A comment on the closed [PR #1193](https://github.com/stanfordnlp/dspy/pull/1193) asked for a clearer error. Hermes Labs wrote the fix and a DSPy maintainer merged it in [PR #9978](https://github.com/stanfordnlp/dspy/pull/9978) on 2026-08-26. First stable release with it: 3.4.0. | [`examples/empty-evaluation-set`](examples/empty-evaluation-set)<br>`python3 replay.py`<br>Python 3.10 to 3.14, about one minute. | This is a small fix. Both releases stop on an empty set. Only the error message changes, and no wrong score was reported before it. |
+
+Clone this repository and run each command inside the folder named in the table. The folder's README
+gives the full steps, the expected output and the file hashes to compare with the upstream release tags.
+
+Exit code 0 means the published difference was reproduced. 1 means it was not. 2 means the comparison
+could not run.
+
+We chose these three because they can be rerun exactly. They are not a sample of all our work. A merge
+means the maintainers accepted that change. It is not an endorsement of Hermes Labs. We wrote the
+replays and have run them only on macOS.
+
 [coverage]: https://huggingface.co/spaces/hermes-labs-ai/eval-coverage-check
 [schema]: https://huggingface.co/spaces/hermes-labs-ai/strict-schema-check
 [tools]: https://huggingface.co/spaces/hermes-labs-ai/lintlang-playground

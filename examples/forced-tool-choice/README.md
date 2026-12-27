@@ -1,10 +1,12 @@
-# Why did Claude reject a request that your code never wrote?
+# Why did Claude reject a structured output request with extended thinking on?
 
-Your code calls LangChain, and LangChain writes the request. With extended thinking on, Anthropic does not accept a forced tool choice. Record the request built from the same code by two published releases of `langchain-anthropic`, one from before the fix and one from after.
+In the [reported case](https://github.com/langchain-ai/langchain/issues/35539), the code asked `create_agent` for structured output, and the request went out with `tool_choice="any"`, which forces a tool call. With extended thinking on, Anthropic does not accept that. This replay asks for `tool_choice="any"` itself, with `bind_tools`, and records the request that two published releases of `langchain-anthropic` send, one from before the fix and one from after.
+
+**The replay never contacts Anthropic.** It shows what LangChain sent, not the rejection. The rejection is documented in the traceback in [issue #35539](https://github.com/langchain-ai/langchain/issues/35539) ("Thinking may not be enabled when tool_choice forces tool use.") and in Anthropic's [extended thinking reference](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference), which allows only `auto` and `none` for `tool_choice`.
 
 ## Run it
 
-Use git and Python 3.10, 3.11, 3.12, 3.13 or 3.14. No account or API key is needed.
+Use git and Python 3.10 to 3.14. No account or API key is needed. The replay was run with Python 3.10.20, 3.11.15, 3.12.13, 3.13.15 and 3.14.7 on macOS (arm64).
 
 ```sh
 git clone https://github.com/hermes-labs-ai/research-playground
@@ -45,11 +47,11 @@ The exit code is 0 for this result, 1 for any other result and 2 if the comparis
 
 ## What this shows
 
-This shows the request LangChain sent, not the rejection. It calls no model and no Anthropic service. The local server records each request and gives a fixed reply. It does not check Anthropic's rules. The rejection is known from the traceback in [issue #35539](https://github.com/langchain-ai/langchain/issues/35539) and from Anthropic's [extended thinking reference](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference), which allows only `auto` and `none`.
+No model runs. The requests go to a server on your computer that records each one and gives a fixed reply. It does not check Anthropic's rules.
 
 The fix has a cost. Without the forced choice, Claude may answer without calling the tool, which is why LangChain warns.
 
-The replay covers `thinking.type: "enabled"` only. Anthropic now calls that setting deprecated, and newer Claude models reject it. The request names Claude Haiku 4.5, which the reference lists as supporting it. Adaptive thinking is not tested. The replay calls `bind_tools` directly. The issue reached the same code through `create_agent` with a response schema, which this does not run.
+The replay covers `thinking.type: "enabled"` only. Anthropic now calls that setting deprecated, and newer Claude models reject it. The request names Claude Haiku 4.5, which the reference lists as supporting it. Adaptive thinking is not tested. The replay calls `bind_tools` directly. It does not run `create_agent` or a response schema, which is how the report reached the same code.
 
 ## Where the fix came from
 

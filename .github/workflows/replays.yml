@@ -1,0 +1,92 @@
+name: Replays
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Offline checks
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.15"
+      # These folders need only the standard library. The other test folders
+      # need marimo, DuckDB, Inspect AI, lm-eval or downloaded files.
+      - name: Run the standard-library tests
+        shell: bash
+        run: |
+          for folder in \
+            .github/scripts \
+            examples/agent-traces/retry/refund \
+            examples/agent-traces/retry/writer \
+            examples/attribution \
+            examples/branch-hours \
+            examples/empty-evaluation-set \
+            examples/forced-tool-choice \
+            examples/hook-dispatch \
+            examples/mcp-call \
+            examples/numeric-arguments \
+            examples/page-evidence \
+            examples/retired-judge-model \
+            examples/scheduled-jobs \
+            examples/score-coverage \
+            examples/sign-off \
+            examples/system-prompt-truncation \
+            examples/tool-outcome \
+            examples/tool-return \
+            examples/workflow-runtimes \
+            queries \
+            replay
+          do
+            echo "== $folder"
+            (cd "$folder" && python -B -m unittest discover)
+          done
+
+  replays:
+    name: Replays (${{ matrix.os }})
+    if: github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The Semantic Kernel replay does not run on Python 3.14.
+      - id: python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.15"
+      # Each check runs even if an earlier one failed. Any failure fails the job.
+      - name: Semantic Kernel replay
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        working-directory: examples/system-prompt-truncation
+        run: python replay.py
+      - name: LangChain replay
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        working-directory: examples/forced-tool-choice
+        run: python replay.py
+      - name: DSPy replay
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        working-directory: examples/empty-evaluation-set
+        run: python replay.py
+      - name: Ragas replay
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        working-directory: examples/retired-judge-model
+        run: python replay.py
+      - name: Source link check
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        run: python .github/scripts/check_urls.py

@@ -29,6 +29,8 @@ Other installed packages: identical (93)
 REPRODUCED: system message lost in 1.41.0, kept in 1.41.1.
 ```
 
+The replay was run on macOS (arm64) with Python 3.10.20, 3.11.15, 3.12.13 and 3.13.15, with the same roles, digests and verdict each time. The count of other packages was 96 on 3.10, 94 on 3.11 and 93 on 3.12 and 3.13. On Python 3.14.7 it exits 2 before installing anything.
+
 ## Read the result
 
 - **Roles.** The history starts with one system message and four question and answer pairs. Both releases trim those nine messages to three. Only the second still starts with `system`.

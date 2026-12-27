@@ -55,12 +55,13 @@ For more practice, [explore the evaluation datasets and replays](https://hugging
 
 ### When the check passes and the answer is wrong
 
-Each replay runs a published release on your computer. No account, API key or AI model is used. The upstream projects made the fixes. Hermes Labs wrote the replays.
+Each replay runs a published release on your computer. No account, API key or AI model is used. Where a release fixed the problem, the upstream project made the fix. Hermes Labs wrote the replays.
 
 | Question | Try it | Check your reasoning |
 | --- | --- | --- |
 | Can an evaluation mark 1234599 correct when the answer is 1234567? | [Score six answers in two Inspect AI releases](examples/numeric-match) with one command. | Which wrong answers change to incorrect in 0.3.298, and which decimal still passes? |
 | Can a valid object hold the draft instead of the final answer? | [Parse five fixed replies in two LangChain releases](examples/last-text-block) with one command. | Which reply changes from approved to not approved, and which should be discarded? |
+| Did the reply finish, or did the stream stop early? | [Cut off one LangChain stream](examples/unfinished-stream) with one command. | What changes when you require a finish signal, and which servers would then always fail? |
 
 <a name="run-it-yourself"></a>
 

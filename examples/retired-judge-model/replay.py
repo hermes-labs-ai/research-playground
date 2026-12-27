@@ -73,10 +73,12 @@ from ragas.metrics import Faithfulness as OlderFaithfulness
 from ragas.metrics.collections import Faithfulness
 
 class CountErrors(logging.Handler):
-    count = 0
+    counts = {}
     def emit(self, record):
-        CountErrors.count += record.name == "ragas.executor" and record.levelno >= logging.ERROR
-logging.getLogger("ragas").addHandler(CountErrors())
+        package = record.name.split(".")[0]
+        if record.levelno >= logging.ERROR and package in ("ragas", "instructor"):
+            self.counts[package] = self.counts.get(package, 0) + 1
+logging.getLogger().addHandler(CountErrors())
 
 row = {"user_input": "Where is Paris?", "response": "Paris is in France.",
        "retrieved_contexts": ["Paris is in France."]}
@@ -102,7 +104,7 @@ def decorated():
 
 def observe(call, **options):
     requested.clear()
-    CountErrors.count = 0
+    CountErrors.counts.clear()
     seen = {"scores": None, "error": None, "message": None}
     printed = io.StringIO()
     with contextlib.redirect_stdout(printed):
@@ -110,7 +112,7 @@ def observe(call, **options):
             seen["scores"] = call(**options)
         except Exception as error:
             seen.update(error=type(error).__name__, message=" ".join(str(error).split()))
-    return {**seen, "models": sorted(set(requested)), "error_logs": CountErrors.count,
+    return {**seen, "models": sorted(set(requested)), "error_logs": dict(CountErrors.counts),
             "warnings_printed": printed.getvalue().count("Warning: Task failed")}
 
 try:
@@ -155,9 +157,9 @@ def differences(result):
     checks = {
         "a control did not score every row": scored(served["evaluate"], DEFAULT_JUDGE)
             and scored(served["direct"], DEFAULT_JUDGE, 1) and scored(served["experiment"], DEFAULT_JUDGE),
-        "evaluate() did not return nan for every row with one error log each": lost["error"] is None
+        "evaluate() did not return nan for every row with one Ragas error log each": lost["error"] is None
             and len(lost["scores"]) == ROWS and all(isinstance(score, float) and math.isnan(score) for score in lost["scores"])
-            and lost["error_logs"] == ROWS and lost["models"] == [DEFAULT_JUDGE],
+            and lost["error_logs"].get("ragas") == ROWS and lost["models"] == [DEFAULT_JUDGE],
         "evaluate(raise_exceptions=True) did not raise the 404": refused(retired["evaluate_raise"]),
         "the metric called directly did not raise the 404": refused(retired["direct"]),
         "@experiment did not drop every row with one printed warning each": dropped["error"] is None
@@ -178,10 +180,16 @@ def run(command, problem, env=None):
     return done.stdout
 
 
-def clean_environment(home):
+def with_temporary_files_in(folder):
+    """Keep what pip and Ragas write to the temporary folder inside the work folder."""
+    folder.mkdir(parents=True, exist_ok=True)
+    return {**os.environ, "TMPDIR": str(folder), "TEMP": str(folder), "TMP": str(folder)}
+
+
+def clean_environment(env, home):
     """Leave out settings that could reach a real service, and keep Ragas out of the home directory."""
     private = ("OPENAI_", "AZURE_", "HELICONE_", "LANGCHAIN_", "LANGSMITH_", "RAGAS_", "HF_")
-    env = {name: value for name, value in os.environ.items() if not name.upper().startswith(private)}
+    env = {name: value for name, value in env.items() if not name.upper().startswith(private)}
     home.mkdir()
     env.update(HOME=str(home), USERPROFILE=str(home), XDG_DATA_HOME=str(home), XDG_CACHE_HOME=str(home),
                RAGAS_DO_NOT_TRACK="true", NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
@@ -194,12 +202,13 @@ def observe(requirement, retired, workdir):
     if env.exists():
         raise CannotRun(f"{env} already exists. Choose an empty --workdir")
     print(f"Installing {requirement} ...", flush=True)
-    run([sys.executable, "-m", "venv", env], "Could not create a virtual environment")
+    settings = with_temporary_files_in(workdir / "temporary-files")
+    run([sys.executable, "-m", "venv", env], "Could not create a virtual environment", env=settings)
     python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     run([python, "-I", "-m", "pip", "install", "--quiet", "--disable-pip-version-check", requirement],
-        f"Could not install {requirement} (is PyPI reachable?)")
+        f"Could not install {requirement} (is PyPI reachable?)", env=settings)
     output = run([python, "-I", "-c", PROBE, retired, DEFAULT_JUDGE, NAMED_JUDGE, ROWS],
-                 f"The probe did not run on {requirement}", env=clean_environment(env / "home"))
+                 f"The probe did not run on {requirement}", env=clean_environment(settings, env / "home"))
     return json.loads(output.splitlines()[-1])
 
 
@@ -207,10 +216,11 @@ def describe(seen):
     if seen["error"]:
         return f"raised {seen['error']}: {seen['message']}"
     text = f"returned {seen['scores']}"
-    if seen["error_logs"]:
-        text += f", {seen['error_logs']} error log lines"
     if seen["warnings_printed"]:
         text += f", {seen['warnings_printed']} printed warnings"
+    if seen["error_logs"]:
+        text += ", error log lines: " + ", ".join(
+            f"{count} from {package}" for package, count in sorted(seen["error_logs"].items(), reverse=True))
     return text
 
 

@@ -4,7 +4,7 @@
 
 Can two runs get the same score and fail on different cases? [Try the experiment in Research Playground](https://hermes-labs.ai/research/playground). Change which answers are correct in a synthetic evaluation and compare the runs case by case.
 
-For a class or reading group, [open the six Python notebooks](#teaching-materials). Each pairs a paper with an exercise you can adapt. For a five-minute exercise on checking AI work, [try **Would you sign off?** offline or import it into a SCORM 1.2 course](examples/sign-off).
+For a class or reading group, [open the six Python notebooks](#teaching-materials). Each pairs a paper with an exercise you can adapt. For a five-minute exercise on checking AI work, [try **Would you sign off?** offline or import it into a SCORM 1.2 course](examples/sign-off). To check merged upstream work, [rerun three fixes](#run-it-yourself).
 
 <a name="try-one-question-in-your-browser"></a>
 
@@ -59,13 +59,13 @@ For more practice, [explore the evaluation datasets and replays](https://hugging
 
 Hermes Labs wrote these three fixes, and maintainers of each project merged them. Each has a replay
 that installs the published releases from before and after the fix and compares what they do. You need
-Python and an internet connection. No account, API key or AI model is used.
+git, Python and an internet connection. No account, API key or AI model is used.
 
-| What broke | Who merged the fix | Run | What it does not prove |
+| What broke | Report, merge and release | Run | What it does not prove |
 | --- | --- | --- | --- |
 | **Semantic Kernel for Python.** Trimming a long chat removed the system message, so the next request went out without its instructions. | A user reported it in [issue #12612](https://github.com/microsoft/semantic-kernel/issues/12612). Hermes Labs wrote the fix and a Microsoft maintainer merged it in [PR #13610](https://github.com/microsoft/semantic-kernel/pull/13610) on 2026-03-19. First released in 1.41.1. | [`examples/system-prompt-truncation`](examples/system-prompt-truncation)<br>`python3 replay.py`<br>Python 3.10 to 3.13, about one minute. | It trims one synthetic history with the truncation reducer. It shows what a model would be sent, not what a model does. It does not run the summarization reducer. |
-| **LangChain with Claude.** With extended thinking on, Anthropic does not accept a forced tool choice. `langchain-anthropic` 1.3.4 sent both together and gave no warning. | A user reported it and named the cause in [issue #35539](https://github.com/langchain-ai/langchain/issues/35539). Hermes Labs wrote the fix and a LangChain maintainer merged it in [PR #35544](https://github.com/langchain-ai/langchain/pull/35544) on 2026-03-05. First released in 1.3.5. | [`examples/forced-tool-choice`](examples/forced-tool-choice)<br>`python3 replay.py`<br>Python 3.10 to 3.14, about half a minute. | It records the request on your computer. It does not show Anthropic's rejection, which is known from the issue and from Anthropic's documentation. With the fix, a tool call is no longer guaranteed. |
-| **DSPy.** An empty evaluation set stopped with `ZeroDivisionError: division by zero`, raised from a logging line that did not name the cause. | A comment on the closed [PR #1193](https://github.com/stanfordnlp/dspy/pull/1193) asked for a clearer error. Hermes Labs wrote the fix and a DSPy maintainer merged it in [PR #9978](https://github.com/stanfordnlp/dspy/pull/9978) on 2026-08-26. First stable release with it: 3.4.0. | [`examples/empty-evaluation-set`](examples/empty-evaluation-set)<br>`python3 replay.py`<br>Python 3.10 to 3.14, about one minute. | This is a small fix. Both releases stop on an empty set. Only the error message changes, and no wrong score was reported before it. |
+| **LangChain with Claude.** With extended thinking on, Anthropic rejects a forced tool choice. In `langchain-anthropic` 1.3.4, `bind_tools` sent both together and gave no warning. | A user reported it and named the cause in [issue #35539](https://github.com/langchain-ai/langchain/issues/35539). Hermes Labs wrote the fix and a LangChain maintainer merged it in [PR #35544](https://github.com/langchain-ai/langchain/pull/35544) on 2026-03-05. First released in 1.3.5. | [`examples/forced-tool-choice`](examples/forced-tool-choice)<br>`python3 replay.py`<br>Python 3.10 to 3.14, about half a minute. | It records the request on your computer. It does not show Anthropic's rejection, which is known from the issue and from Anthropic's documentation. With the fix, a tool call is no longer guaranteed. |
+| **DSPy.** An empty evaluation set stopped with `ZeroDivisionError: division by zero`, raised from a logging line that did not name the cause. | A comment on the closed [PR #1193](https://github.com/stanfordnlp/dspy/pull/1193) suggested a clearer error. Hermes Labs wrote the fix and a DSPy maintainer merged it in [PR #9978](https://github.com/stanfordnlp/dspy/pull/9978) on 2026-08-26. First stable release with it: 3.4.0. | [`examples/empty-evaluation-set`](examples/empty-evaluation-set)<br>`python3 replay.py`<br>Python 3.10 to 3.14, about one minute. | This is a small fix. Both releases stop on an empty set. The error changes from `ZeroDivisionError` to a `ValueError` that names the empty set, and no wrong score was reported before it. |
 
 Clone this repository and run each command inside the folder named in the table. The folder's README
 gives the full steps, the expected output and the file hashes to compare with the upstream release tags.
@@ -73,7 +73,7 @@ gives the full steps, the expected output and the file hashes to compare with th
 Exit code 0 means the published difference was reproduced. 1 means it was not. 2 means the comparison
 could not run.
 
-We chose these three because they can be rerun exactly. They are not a sample of all our work. A merge
+We chose these three because each can be checked by installing two published releases. They are not a sample of all our work. A merge
 means the maintainers accepted that change. It is not an endorsement of Hermes Labs. We wrote the
 replays and have run them only on macOS.
 

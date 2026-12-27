@@ -4,7 +4,7 @@ A filter that matches nothing leaves an evaluation set empty. The evaluation the
 
 ## Run it
 
-Use git and Python 3.10, 3.11, 3.12, 3.13 or 3.14. No account or API key is needed.
+Use git and Python 3.10, 3.11, 3.12, 3.13 or 3.14. No account or API key is needed. On 27 December 2026 the replay reproduced the result on each of those five versions, on macOS (arm64). Other systems were not tried.
 
 ```sh
 git clone https://github.com/hermes-labs-ai/research-playground

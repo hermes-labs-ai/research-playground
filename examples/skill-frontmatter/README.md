@@ -1,30 +1,38 @@
 # When does valid YAML fail a skill’s portable field types?
 
-In the published GitSkills sample, **1,160 of 11,460 parse-valid distinct contents (10.12%)** with an exact `SKILL.md` copy departed from the specified type of `metadata`, `allowed-tools`, or both. Among contents with an exact-name copy in a dataset-defined standard location, **682 of 8,222 (8.29%)** did so. The specification defines `metadata` as a string-to-string map and `allowed-tools` as an experimental space-separated string. The measurement covers the two field types. [Agent Skills specification](https://agentskills.io/specification#metadata-field)
+In a 13,000-content sample of GitSkills v1.1, **1,161 of 11,460 parse-valid distinct contents (10.13%)** with an exact `SKILL.md` copy departed from the specified type of `metadata`, `allowed-tools`, or both. Among contents with an exact-name copy in a dataset-defined standard location, **682 of 8,221 (8.30%)** did so. The specification defines `metadata` as a string-to-string map and `allowed-tools` as an experimental space-separated string. The measurement covers the two field types. [Agent Skills specification](https://agentskills.io/specification#metadata-field)
 
-| Measure | Exact `SKILL.md` anywhere | Exact `SKILL.md` in a standard location |
-| --- | ---: | ---: |
-| Matching file occurrences | 29,408 | 17,132 |
-| Eligible distinct contents | 12,785 | 9,101 |
-| Parse-valid distinct contents | 11,460 | 8,222 |
-| `metadata` type mismatch | 830 (7.24%) | 456 (5.55%) |
-| `allowed-tools` type mismatch | 352 (3.07%) | 244 (2.97%) |
-| Both fields mismatch | 22 (0.19%) | 18 (0.22%) |
-| Either field mismatches | 1,160 (10.12%) | 682 (8.29%) |
+> **Before you rebuild:** the full run downloads about 6 GB, took 14 minutes and used about 2 GB of memory at its peak on an Apple silicon Mac. It needs Python 3.11 or later, PyYAML 6.0.3 and DuckDB 2.0.1. The synthetic checks need no dataset download and finish in seconds.
 
-Each percentage in the table uses the corresponding parse-valid denominator. Among contents declaring the relevant field, `metadata` mismatches account for 830/1,779 (46.66%) and 456/1,135 (40.18%). For `allowed-tools`, the figures are 352/1,225 (28.73%) and 244/912 (26.75%). In the broader cohort, 751 metadata mismatches contained a mapping or sequence as a metadata value, and 349 of the 352 `allowed-tools` mismatches were sequences. All 244 `allowed-tools` mismatches in standard locations were sequences.
+This example first measured the dataset authors' separately published sample. That sample is no longer available at its published address, so the original counts can no longer be reproduced. The table shows them beside the counts rebuilt from v1.1 of the full dataset.
 
-Requiring both `name` and `description` to be declared as strings yielded 1,153/11,249 (10.25%) and 677/8,079 (8.38%). This stricter denominator checks those two field types only.
+| Measure | v1.1, exact `SKILL.md` anywhere | v1.1, standard location | Original sample, anywhere | Original sample, standard location |
+| --- | ---: | ---: | ---: | ---: |
+| Matching file occurrences | 29,406 | 17,131 | 29,408 | 17,132 |
+| Eligible distinct contents | 12,785 | 9,100 | 12,785 | 9,101 |
+| Parse-valid distinct contents | 11,460 | 8,221 | 11,460 | 8,222 |
+| `metadata` type mismatch | 831 (7.25%) | 456 (5.55%) | 830 (7.24%) | 456 (5.55%) |
+| `allowed-tools` type mismatch | 352 (3.07%) | 244 (2.97%) | 352 (3.07%) | 244 (2.97%) |
+| Both fields mismatch | 22 (0.19%) | 18 (0.22%) | 22 (0.19%) | 18 (0.22%) |
+| Either field mismatches | 1,161 (10.13%) | 682 (8.30%) | 1,160 (10.12%) | 682 (8.29%) |
+
+The v1.1 sample has 29,784 file occurrences and the original had 29,786, a net difference of two. [v1.1 counts](result-v1.1.json) · [Original counts](result.json)
+
+The rest of this page uses the v1.1 counts. Each percentage in the table uses the corresponding parse-valid denominator. Among contents declaring the relevant field, `metadata` mismatches account for 831/1,780 (46.69%) and 456/1,135 (40.18%). For `allowed-tools`, the figures are 352/1,225 (28.73%) and 244/912 (26.75%). In the broader cohort, 752 metadata mismatches contained a mapping or sequence as a metadata value, and 349 of the 352 `allowed-tools` mismatches were sequences. All 244 `allowed-tools` mismatches in standard locations were sequences.
+
+Requiring both `name` and `description` to be declared as strings yielded 1,154/11,249 (10.26%) and 677/8,078 (8.38%). This stricter denominator checks those two field types only.
 
 ## Sample and measurement
 
-The MSR 2027 Mining Challenge uses GitSkills, collected through GitHub code search in July 2026. The published sample takes the 13,000 distinct contents with the lowest content hashes and retains all 29,786 file occurrences for those contents. This is a deterministic content-level sample of the collected snapshot. GitHub indexing, discovery coverage and retrieval exclusions limit its reach. The rates describe distinct sampled contents. Installation outcomes require separate client tests. [Mining Challenge](https://2027.msrconf.org/track/msr-2027-mining-challenge) · [Pinned sample description and schema](https://github.com/giuseppedestefanis/gitskills-sample/tree/fff3df93beeee51a5444450891751f143e38da3e#sample-vs-full-dataset)
+The MSR 2027 Mining Challenge uses GitSkills, collected through GitHub code search in July 2026. The sample takes the 13,000 distinct contents with the lowest content hashes and retains all 29,784 file occurrences for those contents. `rebuild.py` derives the cutoff from the hashes in the pinned v1.1 files. This is a deterministic content-level sample of the collected snapshot. GitHub indexing, discovery coverage and retrieval exclusions limit its reach. The rates describe distinct sampled contents. Installation outcomes require separate client tests. [Mining Challenge](https://2027.msrconf.org/track/msr-2027-mining-challenge) · [Pinned v1.1 files](https://huggingface.co/datasets/mvaccargiu/gitskills/tree/8eea51573fbc6064ac48164417a262017ce68d0c)
+
+The dataset stores the full text of each distinct content once, on a representative copy. Version 1.1 removed the rows of one repository, which left three contents in the full dataset with copies but no representative text. None of the three is among these 13,000 contents. If a selected content had no representative, the run would stop with an error instead of leaving that content out of the counts. [Version history](https://huggingface.co/datasets/mvaccargiu/gitskills/blob/8eea51573fbc6064ac48164417a262017ce68d0c/README.md#version-history)
 
 The broader cohort required an exact uppercase basename on at least one copy of a content hash. The subset required that same copy to be in either the dataset's `canonical` class (the Claude skills layout) or its broader `skills-dir` class. The query used all copies to decide cohort membership, then measured the verified text representative once per hash. The two cohorts overlap because the standard-location cohort is a subset.
 
-The SQLite database was opened read-only and immutable. A byte-bounded preparse yielded only frontmatter between exact delimiter lines. It accepted LF and CRLF and an optional UTF-8 BOM. The parser composed a YAML 1.2.2 Core AST without constructing objects. Parse validity required an unambiguous mapping with string top-level keys. It excludes malformed or missing frontmatter, complex or duplicate keys, aliases or anchors, ambiguous merge keys and tags, and input beyond the byte or YAML structure limits. Presence and type were measured independently for each optional field. The script exported counts and type categories. [YAML 1.2.2 Core schema](https://yaml.org/spec/1.2.2/#103-core-schema)
+The selected rows were copied into a temporary SQLite database. A byte-bounded preparse yielded only frontmatter between exact delimiter lines. It accepted LF and CRLF and an optional UTF-8 BOM. The parser composed a YAML 1.2.2 Core AST without constructing objects. Parse validity required an unambiguous mapping with string top-level keys. It excludes malformed or missing frontmatter, complex or duplicate keys, aliases or anchors, ambiguous merge keys and tags, and input beyond the byte or YAML structure limits. Presence and type were measured independently for each optional field. The script exported counts and type categories. [YAML 1.2.2 Core schema](https://yaml.org/spec/1.2.2/#103-core-schema)
 
-The broader cohort excluded 1,325 contents under these rules. Of those, 997 lacked an exact opening line, 10 lacked an exact closing line within complete available input, 314 had YAML syntax errors, and four fell into separately reported edge cases. The standard-location cohort excluded 879. The parser capped the prefix at 16,384 bytes, nesting at 32 collections, and the AST at 2,048 nodes. [Aggregate exclusions and shape counts](result.json)
+The broader cohort excluded 1,325 contents under these rules. Of those, 997 lacked an exact opening line, 10 lacked an exact closing line within complete available input, 314 had YAML syntax errors, and four fell into separately reported edge cases. The standard-location cohort excluded 879. The parser capped the prefix at 16,384 bytes, nesting at 32 collections, and the AST at 2,048 nodes. [Aggregate exclusions and shape counts](result-v1.1.json)
 
 ## What the client evidence establishes
 
@@ -34,28 +42,25 @@ The broader cohort excluded 1,325 contents under these rules. Of those, 997 lack
 
 ## Reproduce
 
-The script verifies the archive's size, Git blob SHA-1 and SHA-256 from one bounded byte snapshot, checks its single database member and declared uncompressed size before extraction, and deletes the temporary database on exit. It runs 23 harmless synthetic cases with explicit expected type, exclusion and aggregate results. An independently written SQLite query verified both cohort sizes and the output counters reconciled with their denominators. [Measurement script](measure.py) · [Aggregate JSON](result.json)
-
-Run from this directory using Python 3.9 or later and PyYAML 6.0.3. With [uv](https://docs.astral.sh/uv/) installed, the first command below checks the synthetic cases. The archive and temporary database need at least 400 MB of scratch space.
+Run from this directory with [uv](https://docs.astral.sh/uv/) installed. The first two commands work offline once the packages are installed. They check 23 synthetic classifications and the sample selection rule.
 
 ```sh
 uv run --no-project --with PyYAML==6.0.3 python measure.py
-scratch=$(mktemp -d)
-curl --fail --silent --show-error --max-time 120 --max-filesize 86721947 \
-  'https://raw.githubusercontent.com/giuseppedestefanis/gitskills-sample/fff3df93beeee51a5444450891751f143e38da3e/agent_skills_sample.zip' \
-  --output "$scratch/agent_skills_sample.zip"
-uv run --no-project --with PyYAML==6.0.3 python measure.py "$scratch/agent_skills_sample.zip"
+uv run --no-project --with PyYAML==6.0.3 --with duckdb==2.0.1 python -m unittest test_rebuild
 ```
 
-| Pinned input | Verified value |
-| --- | --- |
-| Upstream main commit | `fff3df93beeee51a5444450891751f143e38da3e` |
-| Git blob SHA-1 | `b2c5b19033285d2361a20df94d36e3eb922b6a1a` |
-| ZIP SHA-256 | `28a83ce750abde8fb904bc23191cb877a3645a1600eb326069fb2c18e7246fe8` |
-| ZIP and database size | 86,721,947 bytes and 290,955,264 bytes |
+The third command rebuilds the sample and measures it. DuckDB fetches its `httpfs` extension on first use, then reads the needed columns of 31 Parquet files at the pinned revision. The files are processed one at a time, and the temporary database is deleted on exit.
+
+```sh
+uv run --no-project --with PyYAML==6.0.3 --with duckdb==2.0.1 python rebuild.py
+```
+
+It prints the aggregate JSON and exits with an error if the revision, the sample size or any count differs from `result-v1.1.json`. [Rebuild script](rebuild.py) · [Measurement script](measure.py) · [Selection test](test_rebuild.py)
+
+The original run used an 86,721,947-byte archive. `result.json` keeps its digests, and `measure.py` still accepts that archive if you already have a copy.
 
 ## Compare the two denominators
 
-Choose the standard-location column. Why does dividing 682 by the number of file occurrences answer a different question? Use `result.json` to count the distinct contents that declare each optional field, then compare the share of mismatches among declarations. Decide what evidence you would need to show that a particular client refuses an installation.
+Choose the standard-location column. Why does dividing 682 by the number of file occurrences answer a different question? Use `result-v1.1.json` to count the distinct contents that declare each optional field, then compare the share of mismatches among declarations. Decide what evidence you would need to show that a particular client refuses an installation.
 
-The GitSkills snapshot and sample are credited to Giuseppe Destefanis, Daniel Graziotin, Matteo Vaccargiu and Marco Ortu. The dataset card licenses the metadata, derived fields and compilation under CC BY 4.0. Individual skill files retain the rights of their authors. This replay shares aggregate counts and its own analysis code. [Dataset citation](https://arxiv.org/abs/2608.10906) · [Dataset license and ethics](https://huggingface.co/datasets/mvaccargiu/gitskills#license-and-ethics)
+The GitSkills dataset is credited to Giuseppe Destefanis, Daniel Graziotin, Matteo Vaccargiu and Marco Ortu. The dataset card licenses the metadata, derived fields and compilation under CC BY 4.0. Individual skill files retain the rights of their authors. This replay shares aggregate counts and its own analysis code. [Dataset citation](https://arxiv.org/abs/2608.10906) · [Dataset license and ethics](https://huggingface.co/datasets/mvaccargiu/gitskills#license-and-ethics)

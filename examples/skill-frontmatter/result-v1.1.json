@@ -1,0 +1,109 @@
+{
+  "provenance": {
+    "dataset": "mvaccargiu/gitskills",
+    "dataset_revision": "8eea51573fbc6064ac48164417a262017ce68d0c",
+    "dataset_version": "1.1",
+    "highest_selected_hash": "01b3fc356d0a585ac4dd6cf653d04fc2d429f1cf",
+    "max_prefix_bytes": 16384,
+    "max_yaml_collection_depth": 32,
+    "max_yaml_nodes": 2048,
+    "pyyaml": "6.0.3",
+    "synthetic_cases_passed": 23,
+    "yaml_resolution": "YAML 1.2.2 Core"
+  },
+  "sample_population": {
+    "distinct_contents": 13000,
+    "exact_filename_occurrences": 29406,
+    "exact_filename_standard_location_occurrences": 17131,
+    "file_occurrences": 29784
+  },
+  "scopes": {
+    "exact_filename": {
+      "all_parse_valid": {
+        "allowed_tools_present": 1225,
+        "allowed_tools_type_mismatch": 352,
+        "both_type_mismatches": 22,
+        "either_type_mismatch": 1161,
+        "metadata_present": 1780,
+        "metadata_type_mismatch": 831,
+        "parse_valid": 11460
+      },
+      "allowed_tools_shape_counts": {
+        "absent": 10235,
+        "null": 3,
+        "seq": 349,
+        "str": 873
+      },
+      "eligible_distinct_contents": 12785,
+      "exclusions": {
+        "complex_mapping_key": 1,
+        "frontmatter_exceeds_limit_or_unclosed": 1,
+        "invalid_yaml": 314,
+        "no_exact_closing": 10,
+        "no_exact_opening": 997,
+        "root_not_mapping": 1,
+        "unsupported_tag_or_invalid_tag_value": 1
+      },
+      "metadata_shape_counts": {
+        "absent": 9680,
+        "map_with_container_values": 752,
+        "map_with_nonstring_scalar_key_or_value": 72,
+        "null": 4,
+        "seq": 1,
+        "str": 2,
+        "string_map": 949
+      },
+      "parse_valid_with_string_name_and_description": {
+        "allowed_tools_present": 1198,
+        "allowed_tools_type_mismatch": 346,
+        "both_type_mismatches": 22,
+        "either_type_mismatch": 1154,
+        "metadata_present": 1773,
+        "metadata_type_mismatch": 830,
+        "parse_valid": 11249
+      }
+    },
+    "exact_filename_standard_location": {
+      "all_parse_valid": {
+        "allowed_tools_present": 912,
+        "allowed_tools_type_mismatch": 244,
+        "both_type_mismatches": 18,
+        "either_type_mismatch": 682,
+        "metadata_present": 1135,
+        "metadata_type_mismatch": 456,
+        "parse_valid": 8221
+      },
+      "allowed_tools_shape_counts": {
+        "absent": 7309,
+        "seq": 244,
+        "str": 668
+      },
+      "eligible_distinct_contents": 9100,
+      "exclusions": {
+        "complex_mapping_key": 1,
+        "invalid_yaml": 204,
+        "no_exact_closing": 8,
+        "no_exact_opening": 665,
+        "unsupported_tag_or_invalid_tag_value": 1
+      },
+      "metadata_shape_counts": {
+        "absent": 7086,
+        "map_with_container_values": 420,
+        "map_with_nonstring_scalar_key_or_value": 30,
+        "null": 4,
+        "seq": 1,
+        "str": 1,
+        "string_map": 679
+      },
+      "parse_valid_with_string_name_and_description": {
+        "allowed_tools_present": 890,
+        "allowed_tools_type_mismatch": 239,
+        "both_type_mismatches": 18,
+        "either_type_mismatch": 677,
+        "metadata_present": 1129,
+        "metadata_type_mismatch": 456,
+        "parse_valid": 8078
+      }
+    }
+  }
+}

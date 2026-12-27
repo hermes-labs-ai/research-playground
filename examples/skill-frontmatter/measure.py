@@ -216,14 +216,14 @@ MEASURE_SQL = f"""
 """
 
 
-def measure(connection):
+def measure(connection, population=(13_000, 29_786)):
     connection.create_function("frontmatter_code", 2, classify, deterministic=True)
     distinct, occurrences, exact, standard, missing = connection.execute(f"""
         SELECT COUNT(*), SUM(occurrences), SUM(exact_occurrences),
                SUM(standard_occurrences), SUM(CASE WHEN representatives = 1 THEN 0 ELSE 1 END)
         FROM ({GROUPS_SQL})
     """).fetchone()
-    if missing or (distinct, occurrences) != (13_000, 29_786):
+    if missing or (distinct, occurrences) != population:
         raise SystemExit("Sample population or representative invariant failed.")
     scopes = {"exact_filename": Counter(), "exact_filename_standard_location": Counter()}
     for exact_occurrences, standard_occurrences, result in connection.execute(MEASURE_SQL, (MAX_PREFIX,)):

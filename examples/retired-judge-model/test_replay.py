@@ -6,9 +6,9 @@ import unittest
 from replay import DEFAULT_JUDGE, NAMED_JUDGE, differences
 
 
-def seen(scores=None, message=None, model=DEFAULT_JUDGE, error_logs=0, warnings_printed=0):
+def seen(scores=None, message=None, model=DEFAULT_JUDGE, error_logs=None, warnings_printed=0):
     return {"scores": scores, "error": "InstructorRetryException" if message else None, "message": message,
-            "models": [model], "error_logs": error_logs, "warnings_printed": warnings_printed}
+            "models": [model], "error_logs": error_logs or {}, "warnings_printed": warnings_printed}
 
 
 NAN = float("nan")
@@ -16,7 +16,7 @@ NOT_FOUND = "Error code: 404 - model not found"
 EXPECTED = {
     "served": {"evaluate": seen([1.0, 1.0]), "direct": seen([1.0]), "experiment": seen([1.0, 1.0])},
     "retired": {
-        "evaluate": seen([NAN, NAN], error_logs=2),
+        "evaluate": seen([NAN, NAN], error_logs={"ragas": 2, "instructor": 4}),
         "evaluate_raise": seen(message=NOT_FOUND),
         "direct": seen(message=NOT_FOUND),
         "experiment": seen([], warnings_printed=2),
@@ -50,10 +50,12 @@ class VerdictTest(unittest.TestCase):
 
     def test_evaluate_with_a_real_score_fails(self):
         for scores in ([1.0, 1.0], [NAN, 1.0], [0.0, 0.0], []):
-            self.assert_differs("retired", "evaluate", seen(scores, error_logs=2), "evaluate() did not return nan")
+            self.assert_differs("retired", "evaluate", seen(scores, error_logs={"ragas": 2}), "evaluate() did not return nan")
 
     def test_evaluate_without_error_logs_fails(self):
-        self.assert_differs("retired", "evaluate", seen([NAN, NAN]), "evaluate() did not return nan")
+        for logs in ({}, {"instructor": 4}, {"ragas": 1}):
+            self.assert_differs("retired", "evaluate", seen([NAN, NAN], error_logs=logs),
+                                "evaluate() did not return nan")
 
     def test_raise_exceptions_that_returns_fails(self):
         self.assert_differs("retired", "evaluate_raise", seen([NAN, NAN]), "raise_exceptions=True")

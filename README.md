@@ -53,6 +53,14 @@ Use the built-in examples. You can run them without an account or an API key.
 
 For more practice, [explore the evaluation datasets and replays](https://huggingface.co/collections/hermes-labs-ai/what-did-the-ai-evaluation-miss-6b1edd031c25be268675c641).
 
+### When the check passes and the answer is wrong
+
+Each replay runs a published release on your computer. No account, API key or AI model is used. The upstream projects made the fixes. Hermes Labs wrote the replays.
+
+| Question | Try it | Check your reasoning |
+| --- | --- | --- |
+| Can an evaluation mark 1234599 correct when the answer is 1234567? | [Score six answers in two Inspect AI releases](examples/numeric-match) with one command. | Which wrong answers change to incorrect in 0.3.298, and which decimal still passes? |
+
 <a name="run-it-yourself"></a>
 
 ## Check three upstream fixes yourself

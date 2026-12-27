@@ -36,6 +36,7 @@ jobs:
             examples/hook-dispatch \
             examples/mcp-call \
             examples/numeric-arguments \
+            examples/numeric-match \
             examples/page-evidence \
             examples/retired-judge-model \
             examples/scheduled-jobs \

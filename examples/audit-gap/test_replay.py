@@ -35,6 +35,18 @@ class Replay(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("REPRODUCED", output)
 
+    def test_says_how_pypi_returned_the_github_id(self):
+        _, output = run()
+        for row in (r"GHSA record returned for the first of several packages +601 of 605",
+                    r"GHSA record returned for a later package +1 of 1073",
+                    r"GHSA ID only as an alias of a PyPA record +1030"):
+            self.assertRegex(output, row)
+
+    def test_counts_the_tensorflow_releases_the_readme_names(self):
+        _, output = run()
+        self.assertRegex(output, r"newest affected release is 2\.5\.0 +114")
+        self.assertRegex(output, r"newest affected release is 2\.7\.0 +110")
+
     def test_spacing_does_not_matter(self):
         code, output = self.changed(lambda data: None)
         self.assertEqual(code, 0, output)

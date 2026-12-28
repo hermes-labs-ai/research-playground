@@ -115,6 +115,11 @@ class Differences(Check):
         self.invoke(0, report(package(vuln("PYSEC-1"))), chain)
         self.invoke(1, report(package()), chain, "Only in the second report: 1")
 
+    def test_shared_id_joins_two_cves(self):
+        # The README states this limit: a report that lists only one of the two still matches.
+        joined = report(package(vuln("CVE-1", "GHSA-1"), vuln("CVE-2", "GHSA-1")))
+        self.invoke(0, report(package(vuln("CVE-1"))), joined)
+
     def test_same_id_in_another_package_does_not_count(self):
         self.invoke(1, report(package(vuln("CVE-1")), package(name="other")),
                     report(package(), package(vuln("CVE-1"), name="other")))

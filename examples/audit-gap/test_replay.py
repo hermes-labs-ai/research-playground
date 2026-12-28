@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def run(*args):
-    proc = subprocess.run([sys.executable, HERE / "replay.py", *args], capture_output=True, text=True, timeout=60)
+    proc = subprocess.run([sys.executable, "-B", HERE / "replay.py", *args], capture_output=True, text=True, timeout=60)
     return proc.returncode, proc.stdout + proc.stderr
 
 

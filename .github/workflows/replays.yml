@@ -30,6 +30,7 @@ jobs:
             examples/agent-traces/retry/refund \
             examples/agent-traces/retry/writer \
             examples/attribution \
+            examples/audit-gap \
             examples/branch-hours \
             examples/empty-evaluation-set \
             examples/forced-tool-choice \

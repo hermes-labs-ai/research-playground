@@ -53,6 +53,21 @@ Expect `field 1: expected integer`. Change only the argument from `"3"` to `3` a
 - Field numbers follow the order in `properties`, starting at one. The report omits names and values. Use `-` as the path to read standard input.
 - Exit 0 means the supported checks found no issue, 1 requests review and 2 means the checker could not read the record or support its shape. The built-in demonstration exits 0 after showing both outcomes.
 - This exercise checks a single function with flat `integer`, `number`, `string` or `boolean` fields. It flags `int` and `float` and compares values against their suggested equivalents. A supplied call must be unique, name the tool, include required fields and use declared keys. Arguments can be an object or a JSON string encoding one.
+- This exercise reads flat fields only, so for lists, nested objects or nullable fields run `python3 -m pip install jsonschema==4.26.0` and validate the saved arguments with this script, next to `quote.json`. It exits 1 if any value fails and, unlike `check.py`, prints argument values, so keep private examples on your machine.
+  ```python
+  import json
+  from jsonschema import Draft202012Validator
+
+  record = json.load(open("quote.json", encoding="utf-8"))
+  schema = record["tool"]["function"]["parameters"]
+  arguments = record["tool_calls"][0]["function"]["arguments"]
+  if isinstance(arguments, str):
+      arguments = json.loads(arguments)
+  errors = list(Draft202012Validator(schema).iter_errors(arguments))
+  for error in errors:
+      print(error.json_path, error.message)
+  raise SystemExit(bool(errors))
+  ```
 - The checker skips other schema constraints, including ranges, patterns and enumerations. A negative quantity can pass. Check business rules separately. No prompt, tool or model runs.
 
 ## Recreate the parser result

@@ -37,7 +37,7 @@ class Check(unittest.TestCase):
         return self.run_check(code, *paths, messages=messages)
 
     def run_check(self, code, *paths, messages=()):
-        proc = subprocess.run([sys.executable, HERE / "check.py", *paths],
+        proc = subprocess.run([sys.executable, "-B", HERE / "check.py", *paths],
                               capture_output=True, text=True, timeout=30)
         output = proc.stdout + proc.stderr
         self.assertEqual(proc.returncode, code, output)
@@ -45,8 +45,8 @@ class Check(unittest.TestCase):
         self.assertEqual(SAME in output, code == 0, output)
         if code == 2:
             self.assertRegex(output, "Cannot compare|usage:")
-        for word in ("safe", "clean", "secure"):
-            self.assertNotIn(word, output.lower())
+        # A package name such as lxml-html-clean may contain one of these words.
+        self.assertNotRegex(output.lower(), r"(?<![\w-])(safe|clean|secure)(?![\w-])")
         for text in messages:
             self.assertIn(text, output)
         return proc.stdout
@@ -54,7 +54,7 @@ class Check(unittest.TestCase):
 
 class SavedReports(Check):
     counts = ("Only in the first report: 0", "Only in the second report: 104",
-              "First lists nothing, second lists something: 39 packages")
+              "Packages where the first lists nothing and the second lists something: 39")
 
     def setUp(self):
         super().setUp()
@@ -165,6 +165,7 @@ class CannotCompare(Check):
                      report({**package(), "vulns": None}), report({**package(), "name": ""}),
                      report({**package(), "version": 1}), report(package("CVE-1")),
                      report(package({"id": "CVE-1"})), report(package(vuln(""))), report(package(vuln(1))),
+                     report(package(vuln("CVE-\ud800"))),
                      report(package({**vuln("CVE-1"), "aliases": "GHSA-1"})),
                      report(package({**vuln("CVE-1"), "aliases": None})),
                      report(package({**vuln("CVE-1"), "aliases": [None]})),

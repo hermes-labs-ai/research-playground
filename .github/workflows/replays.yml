@@ -42,6 +42,7 @@ jobs:
             examples/retired-judge-model \
             examples/scheduled-jobs \
             examples/score-coverage \
+            examples/score-direction \
             examples/sign-off \
             examples/system-prompt-truncation \
             examples/tool-limits \

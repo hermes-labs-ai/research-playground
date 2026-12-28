@@ -1,0 +1,72 @@
+[
+ {
+  "query": "refund a cancelled order within thirty days",
+  "exact_match": "refund",
+  "results": [
+   {
+    "id": "refund",
+    "score": -5.032185022343012
+   },
+   {
+    "id": "invoice",
+    "score": -0.3235605132540875
+   },
+   {
+    "id": "parcel",
+    "score": -2.0201567749160135e-06
+   },
+   {
+    "id": "password",
+    "score": -9.616204690831558e-07
+   }
+  ]
+ },
+ {
+  "query": "track a delayed parcel with the order number",
+  "exact_match": "parcel",
+  "results": [
+   {
+    "id": "parcel",
+    "score": -4.7786044803436445
+   },
+   {
+    "id": "address",
+    "score": -0.3398647186880575
+   },
+   {
+    "id": "refund",
+    "score": -2.1273584905660375e-06
+   },
+   {
+    "id": "invoice",
+    "score": -1.9232409381663117e-06
+   },
+   {
+    "id": "password",
+    "score": -1.9232409381663117e-06
+   }
+  ]
+ },
+ {
+  "query": "download an invoice for a cancelled or completed order",
+  "exact_match": "invoice",
+  "results": [
+   {
+    "id": "invoice",
+    "score": -6.662248899471371
+   },
+   {
+    "id": "refund",
+    "score": -0.3579006620664317
+   },
+   {
+    "id": "parcel",
+    "score": -2.0201567749160135e-06
+   },
+   {
+    "id": "password",
+    "score": -9.616204690831558e-07
+   }
+  ]
+ }
+]

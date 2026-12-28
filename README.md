@@ -64,6 +64,7 @@ Each replay runs a published release on your computer, except the pip-audit one,
 | Can a valid object hold the draft instead of the final answer? | [Parse five fixed replies in two LangChain releases](examples/last-text-block) with one command. | Which reply changes from approved to not approved, and which should be discarded? |
 | Did the reply finish, or did the stream stop early? | [Cut off one LangChain stream](examples/unfinished-stream) with one command. | What changes when you require a finish signal, and which servers would then always fail? |
 | What does Ragas report when its default judge model is shut down? | [Refuse the default judge in Ragas 0.4.4](examples/retired-judge-model) with one command. | Which scores are missing, and does `score < 0.8` notice? [Protect your own evaluation](examples/retired-judge-model#protect-your-own-evaluation). |
+| Does your similarity cutoff keep the nearest documents or the farthest? | [Check saved scores from any search library](examples/score-direction) offline, or rerun eight LlamaIndex store setups. | Which stores drop the nearest document at 0.7, and why is plain top-k unaffected? |
 | What can `No known vulnerabilities found` miss? | [Compare pip-audit's two services](examples/audit-gap) on your own pinned packages, or recount our saved answers offline. | For how many of 88 packages did only one service list anything? |
 
 <a name="run-it-yourself"></a>

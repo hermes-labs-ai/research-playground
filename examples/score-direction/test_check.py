@@ -115,7 +115,7 @@ class ExactMatch(Check):
 
     def test_distances_sorted_from_high_to_low(self):
         # The scores fall, but the exact match is last. This must not look like a clean result.
-        self.exact(2, [query(0.8, 0.4, 0, exact_match="c")], 0, 1)
+        self.exact(2, [query(0.8, 0.4, 0, exact_match="c")], 0, 1, "did not hold the highest score in every query")
 
     def test_neither(self):
         self.exact(2, [query(0.9, 0.8, 0.1, exact_match="b")], 0, 0, "neither: 1")
@@ -204,7 +204,7 @@ class Output(Check):
     def test_labels_cannot_forge_lines(self):
         output = self.invoke(1, [query(1, 2, ids=["a\nmixed: 9", "\u2028\x1b[2J"], query="q\nscores fall with rank: 7")])
         self.assertNotIn("\nmixed: 9", output)
-        self.assertNotIn("\nscores fall", output)
+        self.assertNotIn("\nscores fall with rank: 7", output)
         self.assertTrue(output.isascii())
         self.assertNotIn("\x1b", output)
 
@@ -217,6 +217,17 @@ class SavedFiles(Check):
     def test_sqlite_without_llamaindex(self):
         self.run_check(1, HERE / "samples" / "sqlite-fts5.json",
                        messages=["scores rise with rank: 3\n", "single lowest score: 3 of 3 queries"])
+
+    def test_sqlite_example_still_gives_the_saved_scores(self):
+        proc = subprocess.run([sys.executable, "-B", HERE / "sqlite_example.py"],
+                              capture_output=True, text=True, timeout=30, check=False)
+        if "no such module: fts5" in proc.stderr:
+            self.skipTest("this Python's SQLite has no full-text search")
+        saved = json.loads((HERE / "samples" / "sqlite-fts5.json").read_text("utf-8"))
+        for new, old in zip(json.loads(proc.stdout), saved, strict=True):
+            self.assertEqual([r["id"] for r in new["results"]], [r["id"] for r in old["results"]])
+            for a, b in zip(new["results"], old["results"], strict=True):
+                self.assertAlmostEqual(a["score"], b["score"])
 
 
 if __name__ == "__main__":

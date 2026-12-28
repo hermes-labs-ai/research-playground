@@ -44,6 +44,7 @@ jobs:
             examples/score-coverage \
             examples/sign-off \
             examples/system-prompt-truncation \
+            examples/tool-limits \
             examples/tool-outcome \
             examples/tool-return \
             examples/unfinished-stream \

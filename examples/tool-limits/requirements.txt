@@ -1,0 +1,125 @@
+# Every package is pinned. Generated on 2026-12-27 with
+# uv pip compile --universal --python-version 3.12 --exclude-newer 2026-12-27T00:00:00Z
+# from these direct pins:
+#   pydantic==2.14.4 smolagents==1.26.2 llama-index-core==0.14.26 dspy==3.5.1 agno==3.3.6
+#   openai-agents==0.30.0 anthropic==2.25.0 pydantic-ai-slim==2.84.0 mcp==2.4.1 ollama==0.6.5
+agno==3.3.6
+agnoctl==0.2.1
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+aiosqlite==0.22.1
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anthropic==2.25.0
+anyio==4.16.0
+attrs==26.1.0
+banks==2.5.1
+cachetools==8.0.5
+certifi==2026.11.20
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+charset-normalizer==3.5.3
+click==8.5.1
+cloudpickle==3.1.3
+colorama==0.4.6
+cryptography==51.0.1
+dataclasses-json==0.6.7
+defusedxml==0.7.1
+deprecated==3.0.1
+dirtyjson==1.0.8
+diskcache==5.6.4
+docstring-parser==0.18.0
+dspy==3.5.1
+filelock==4.7.0
+filetype==1.2.0
+frozenlist==1.8.0
+fsspec==2026.9.0
+genai-prices==0.4.1
+gepa==0.1.4 ; python_full_version < '3.15'
+greenlet==3.5.6
+griffe==2.5.0
+griffecli==2.5.0
+griffelib==2.5.0
+h11==0.16.0
+h2==4.4.1
+hf-xet==1.8.2 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+hpack==4.2.0
+httpcore==1.0.9
+httpcore2==2.18.2 ; sys_platform != 'emscripten'
+httpx==0.29.0
+httpx2==2.18.2
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+huggingface-hub==2.8.0
+hyperframe==6.2.1
+idna==3.22
+jinja2==3.1.6
+jiter==0.21.0
+joblib==1.6.0
+json-repair==0.64.11
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+llama-index-core==0.14.26
+llama-index-instrumentation==0.6.0
+llama-index-workflows==2.26.1
+logfire-api==6.3.0
+markdown-it-py==4.4.0
+markupsafe==3.0.4
+marshmallow==3.26.2
+mcp==2.4.1
+mcp-types==2.4.1
+mdurl==0.1.2
+multidict==7.3.0
+mypy-extensions==1.2.0
+nest-asyncio==1.6.0
+networkx==3.7
+nltk==3.10.4
+numpy==2.5.5
+ollama==0.6.5
+openai==3.76.1
+openai-agents==0.30.0
+opentelemetry-api==1.46.2
+packaging==26.4
+pillow==13.0.0
+platformdirs==4.16.0
+prompt-toolkit==3.0.53
+propcache==0.5.4
+pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+pydantic==2.14.4
+pydantic-ai-slim==2.84.0
+pydantic-core==2.50.5
+pydantic-graph==2.84.0
+pydantic-settings==2.16.4
+pygments==2.21.1
+pyjwt==2.15.1
+python-dotenv==1.2.5
+python-multipart==0.0.37
+pywin32==312 ; sys_platform == 'win32'
+pyyaml==6.0.5
+questionary==2.1.1
+referencing==0.37.0
+regex==2026.12.28
+requests==2.34.2
+rich==15.0.0
+rpds-py==2026.12.2
+setuptools==84.2.1
+shellingham==1.5.4
+smolagents==1.26.2
+sniffio==1.3.1
+sqlalchemy==2.1.10
+sse-starlette==4.0.3
+starlette==1.11.2
+tenacity==9.2.1
+tiktoken==0.14.0
+tinytag==2.3.4
+tqdm==4.70.2
+truststore==0.10.5 ; sys_platform != 'emscripten'
+typer==0.30.1
+typing-extensions==4.16.0
+typing-inspect==0.9.0
+typing-inspection==0.4.5
+urllib3==2.8.1
+uvicorn==0.58.0 ; sys_platform != 'emscripten'
+wcwidth==0.9.6
+websockets==17.4
+wrapt==2.5.2
+yarl==1.25.1

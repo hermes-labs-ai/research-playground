@@ -32,7 +32,7 @@ We also ran pip-audit 2.10.1 both ways on one pinned release of each of 88 packa
 
 ### TensorFlow is a different case
 
-Another 230 are in `tensorflow-cpu` and `tensorflow-gpu`. PyPI does report 218 of them, but on another release and not on the newest one the advisory lists. That is mainly a disagreement about which versions are affected, most often 2.5.0 and 2.7.0. [pypa/advisory-database#460](https://github.com/pypa/advisory-database/issues/460) describes that problem in the PyPA records. We did not match our list to it one by one. The other 12 were not reported on any release we asked about.
+Another 230 are in `tensorflow-cpu` and `tensorflow-gpu`. PyPI does report 218 of them, but on another release and not on the newest one the advisory lists. That is mainly a disagreement about which versions are affected, and the newest affected release is most often 2.5.0 (114) or 2.7.0 (110). [pypa/advisory-database#460](https://github.com/pypa/advisory-database/issues/460) describes that problem in the PyPA records. We did not match our list to it one by one. The other 12 were not reported on any release we asked about.
 
 ## Why they go missing
 
@@ -42,7 +42,7 @@ In [pypi/warehouse#21142](https://github.com/pypi/warehouse/issues/21142), a PyP
 2. A CDN problem at PyPI. PyPI fixed this.
 3. When an advisory names several packages, OSV's [publisher](https://github.com/google/osv.dev/blob/3e5abe47f74a5f6e4ae48ad1d25c61ccd6db8cb0/gcp/functions/pypi/main.py#L51) sends PyPI only the first. This is still open.
 
-The third cause is visible in the data. For GitHub advisories that name several packages, PyPI returned the GitHub ID for 601 of 605 first packages and for 1 of 1,073 later ones. Many later packages are still covered, because a separate PyPA record names them.
+The third cause is visible in the data. For GitHub advisories that name several packages, PyPI returned the GitHub advisory as its own record for 601 of 605 first packages and for 1 of 1,073 later ones. Another 1,030 of the later ones are still covered, because PyPI returned a separate PyPA record that gives the GitHub ID as an alias.
 
 Of the 143 missing outside TensorFlow, 119 come only from records that name the package first, 20 only from records that name it later, and 4 from both. For the first group, loss in delivery (causes 1 and 2) is the likely reason. We have not proved it record by record.
 
@@ -58,11 +58,11 @@ Of the 143 missing outside TensorFlow, 119 come only from records that name the 
 - **Label the files correctly.** The JSON does not record which service produced it, so `check.py` cannot tell if you swapped them.
 - **In CI, let both audits finish.** pip-audit exits with 1 when it finds something, which can stop the job before the second audit. Start without old report files, so that a failed audit leaves no file and `check.py` exits with 2.
 - **A package that is not on PyPI gives exit code 2.** The `pypi` service skips it. Leave it out of the file and check it another way.
-- **One vulnerability can have several IDs.** Records in one report that share an ID, directly or through a third record, count as one.
+- **One vulnerability can have several IDs.** Records in one report that share an ID, directly or through a third record, count as one. If a shared ID joins two CVEs, a report that lists only one of them still counts as a match.
 
 ## Recount it
 
-`replay.py` recounts every number above from saved data. It needs Python 3.10 or later and no network.
+`replay.py` recounts every count above from saved data, except the `mako` example. It needs Python 3.10 or later and no network.
 
 ```sh
 git clone https://github.com/hermes-labs-ai/research-playground
@@ -74,26 +74,29 @@ python3 replay.py
 captured 2026-12-28T19:40:22Z to 2026-12-28T19:49:17Z
 OSV export sha256 6a2225c66993fa0f4ccad54dc49ae7f441163c27e5c8729a6a397c91d96e5d7b
 
-Advisory and package records checked                          14862
-Projects                                                      1624
-Records missing on the newest affected release                465
-The same, with GHSA and PYSEC copies joined                   373
-Outside TensorFlow                                            143
-  not reported on any release we asked about                  142
-  packages those are in                                       85
-  reported on another release                                 1
-  every record names the package first                        119
-  every record names it later                                 20
-  some first, some later                                      4
-TensorFlow                                                    230
-  TensorFlow, reported on another release                     218
-  TensorFlow, not reported on any release we asked about      12
-GHSA ID returned for the first of several packages            601 of 605
-GHSA ID returned for a later package                          1 of 1073
-Packages in the saved pip-audit reports                       88
-  only in -s pypi                                             0
-  only in -s osv                                              104
-  packages where -s pypi lists nothing and -s osv something   39
+Advisory and package records checked                                14862
+Projects                                                            1624
+Records missing on the newest affected release                      465
+The same, with GHSA and PYSEC copies joined                         373
+Outside TensorFlow                                                  143
+  not reported on any release we asked about                        142
+  packages those are in                                             85
+  reported on another release                                       1
+  every record names the package first                              119
+  every record names it later                                       20
+  some first, some later                                            4
+TensorFlow                                                          230
+  TensorFlow, reported on another release                           218
+  TensorFlow, not reported on any release we asked about            12
+  TensorFlow, newest affected release is 2.5.0                      114
+  TensorFlow, newest affected release is 2.7.0                      110
+GHSA record returned for the first of several packages              601 of 605
+GHSA record returned for a later package                            1 of 1073
+  later packages with the GHSA ID only as an alias of a PyPA record 1030
+Packages in the saved pip-audit reports                             88
+  only in -s pypi                                                   0
+  only in -s osv                                                    104
+  packages where -s pypi lists nothing and -s osv something         39
 
 REPRODUCED: the snapshot and every count match the README.
 ```

@@ -27,8 +27,11 @@ EXPECTED = {
     "TensorFlow": 230,
     "  TensorFlow, reported on another release": 218,
     "  TensorFlow, not reported on any release we asked about": 12,
-    "GHSA ID returned for the first of several packages": "601 of 605",
-    "GHSA ID returned for a later package": "1 of 1073",
+    "  TensorFlow, newest affected release is 2.5.0": 114,
+    "  TensorFlow, newest affected release is 2.7.0": 110,
+    "GHSA record returned for the first of several packages": "601 of 605",
+    "GHSA record returned for a later package": "1 of 1073",
+    "  later packages with the GHSA ID only as an alias of a PyPA record": 1030,
     "Packages in the saved pip-audit reports": 88,
     "  only in -s pypi": 0,
     "  only in -s osv": 104,
@@ -53,7 +56,8 @@ def count_snapshot(snapshot):
                 reported[name].update(i for ids in vulns for i in ids)
 
     checked, projects, missing = 0, set(), defaultdict(list)
-    named = {"first": [0, 0], "later": [0, 0]}  # GHSA records with several packages: [own ID returned, all]
+    named = {"first": [0, 0], "later": [0, 0]}  # GHSA records with several packages: [returned as itself, all]
+    alias_only = 0  # later packages where PyPI gives the GHSA ID only as an alias of a PYSEC record
     for record in snapshot["records"]:
         wanted = {record["id"], *record["aliases"]}
         for order, package in enumerate(record["packages"]):
@@ -64,16 +68,19 @@ def count_snapshot(snapshot):
             checked += 1
             projects.add(name)
             if record["id"].startswith("GHSA-") and len(record["packages"]) > 1:
-                named[position][0] += any(ids[0] == record["id"] for vulns in answers for ids in vulns)
+                # PyPI's own ID for a record comes first, then its aliases.
+                owners = {ids[0] for vulns in answers for ids in vulns if record["id"] in ids}
+                named[position][0] += record["id"] in owners
                 named[position][1] += 1
+                alias_only += position == "later" and bool(owners) and all(i.startswith("PYSEC-") for i in owners)
             # A record counts only if a first-pass answer lacks it and the newest release still does.
             newest = second_pass.get(name, {}).get(package["newest"], [None, []])[1]
             if absent(wanted, newest) and any(absent(wanted, vulns) for vulns in answers):
-                missing[name].append((wanted, [position]))
+                missing[name].append((wanted, [(position, package["newest"])]))
 
     # Join the GHSA and PYSEC copies of one vulnerability, then ask if any release reports it.
-    pairs = [(name, positions, bool(ids & reported[name]))
-             for name, rows in missing.items() for ids, positions in merge(rows)]
+    pairs = [(name, {position for position, _ in seen}, bool(ids & reported[name]), {newest for _, newest in seen})
+             for name, rows in missing.items() for ids, seen in merge(rows)]
     tensorflow = [p for p in pairs if p[0].startswith("tensorflow")]
     others = [p for p in pairs if not p[0].startswith("tensorflow")]
     return {
@@ -91,8 +98,11 @@ def count_snapshot(snapshot):
         "TensorFlow": len(tensorflow),
         "  TensorFlow, reported on another release": sum(p[2] for p in tensorflow),
         "  TensorFlow, not reported on any release we asked about": sum(not p[2] for p in tensorflow),
-        "GHSA ID returned for the first of several packages": "{} of {}".format(*named["first"]),
-        "GHSA ID returned for a later package": "{} of {}".format(*named["later"]),
+        "  TensorFlow, newest affected release is 2.5.0": sum("2.5.0" in p[3] for p in tensorflow),
+        "  TensorFlow, newest affected release is 2.7.0": sum("2.7.0" in p[3] for p in tensorflow),
+        "GHSA record returned for the first of several packages": "{} of {}".format(*named["first"]),
+        "GHSA record returned for a later package": "{} of {}".format(*named["later"]),
+        "  later packages with the GHSA ID only as an alias of a PyPA record": alias_only,
     }
 
 
@@ -121,7 +131,7 @@ def main():
         print(f"Could not run: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     for name, value in counts.items():
-        print(f"{name:<61} {value}")
+        print(f"{name:<67} {value}")
     if counts == EXPECTED and digest(snapshot) == SHA256:
         print("\nREPRODUCED: the snapshot and every count match the README.")
         return 0

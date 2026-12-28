@@ -58,6 +58,7 @@ Of the 143 missing outside TensorFlow, 119 come only from records that name the 
 - **Label the files correctly.** The JSON does not record which service produced it, so `check.py` cannot tell if you swapped them.
 - **In CI, let both audits finish.** pip-audit exits with 1 when it finds something, which can stop the job before the second audit. Start without old report files, so that a failed audit leaves no file and `check.py` exits with 2.
 - **A package that is not on PyPI gives exit code 2.** The `pypi` service skips it. Leave it out of the file and check it another way.
+- **Fix versions are printed, not compared.** If both reports list the same vulnerability with different fix versions, that is not a difference here.
 - **One vulnerability can have several IDs.** Records in one report that share an ID, directly or through a third record, count as one. If a shared ID joins two CVEs, a report that lists only one of them still counts as a match.
 
 ## Recount it

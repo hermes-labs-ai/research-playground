@@ -94,10 +94,17 @@ class NotAligned(Check):
         for options, code in (((), 1), ((FIX,), 0)):
             self.both(code, "a,b\n1,2,\n3,4\n", "Only 1 of 2 rows is wider", options=options)
 
+    def test_a_split_value_can_leave_an_empty_extra_field(self):
+        # In the second file every row ends in a comma, and one row has a stray comma as well.
+        for data in ("id,text,note\nt1,hello, world,\nt2,bye,\n", "id,text,note\nt1,hello, world,,\nt2,bye,,\n"):
+            self.both(1, data, "Only 1 of 2 rows is wider", "What to do: check that row first",
+                      "If a comma split a value, repair the file")
+            self.both(0, data, "Only 1 of 2 rows is wider", options=[FIX])
+
     def test_two_extra_fields(self):
         self.both(1, "a,b,c\nx,y,z,,\nu,v,w,,\n", "a: 2 of 2 rows differ. 2 hold the value 2 columns to the right",
                   "What to do: load with index_col=False")
-        self.both(1, "a,b,c\nx,y,z,,late\nu,v,w,,\n", "What to do: repair the file")
+        self.both(1, "a,b,c\nx,y,z,,late\nu,v,w,\n", "What to do: repair the file")
 
     def test_equal_neighbours(self):
         self.both(1, "a,b,c\nx,x,x,\ny,y,y,\n", "Columns not aligned: 1 of 3", "c: 2 of 2 rows differ")
@@ -115,6 +122,27 @@ class NotAligned(Check):
             self.assertNotIn(cell, output)
 
 
+class UnnamedRowLabels(Check):
+    """The header may leave out the name of a row-label column. pandas then loads the file as intended."""
+
+    def test_no_fault_is_asserted(self):
+        for data in ("a,b,c\n4,apple,bat,5.7\n8,orange,cow,10\n",  # the example in the pandas user guide
+                     '"x","y"\n"r1",1,2\n"r2",3,4\n',  # R: write.table(sep=",")
+                     '"x","y"\n"1",5,\n"2",3,4\n'):  # numbered rows and an empty last cell
+            for options in ((), (FIX,)):
+                self.both(1, data, "Every row has 1 more field than the header", "What to do: check the first field",
+                          "If it is a row label", "the default load is right", "Otherwise repair the file", "would cut",
+                          options=options)
+                for loader in ("datasets", "pandas"):
+                    output = self.run_check(1, self.write(data), "--loader", loader, *options)
+                    self.assertNotIn("Columns not aligned:", output)
+                    self.assertNotIn("What to do: repair", output)
+
+    def test_two_row_labels(self):
+        self.both(1, "x,y\na,r1,1,2\nb,r2,3,4\n", "Every row has 2 more fields than the header",
+                  "What to do: check the first 2 fields", "If they are row labels")
+
+
 class Undecided(Check):
     def test_semicolon_file(self):
         self.undecided(CLEAN.replace(",", ";"), "fewer than two")
@@ -130,6 +158,12 @@ class Undecided(Check):
     def test_pipe_file(self):
         self.undecided(CLEAN.replace(",", "|"), "fewer than two")
         self.undecided("id|city, state|label\n1|a, b|x\n", "pipe")
+
+    def test_caret_and_control_a_files(self):
+        for mark, name in (("^", "caret"), ("\x01", "Control-A")):
+            self.undecided(CLEAN.replace(",", mark), "fewer than two")
+            for row in ("1^a, b^x\n", "1^a, b^x, y\n"):
+                self.undecided(("id^city, state^label\n" + row).replace("^", mark), name)
 
     def test_short_row(self):
         self.undecided("a,b,c\n1,2\n3,4,5\n", "shorter than the header")

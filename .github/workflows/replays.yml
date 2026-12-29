@@ -44,6 +44,7 @@ jobs:
             examples/scheduled-jobs \
             examples/score-coverage \
             examples/score-direction \
+            examples/shifted-columns \
             examples/sign-off \
             examples/system-prompt-truncation \
             examples/tool-limits \

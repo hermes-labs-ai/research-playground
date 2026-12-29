@@ -1,0 +1,31 @@
+# Every package is pinned. Generated on 2026-12-29 with
+# uv pip compile --universal --python-version 3.12 --exclude-newer 2026-12-29T00:00:00Z
+# from these direct pins:
+#   datasets==5.2.0 pandas==3.1.2 csv-quality-gate==0.4.0
+anyio==4.16.0 ; sys_platform != 'emscripten'
+click==8.5.1
+colorama==0.4.6 ; sys_platform == 'win32'
+csv-quality-gate==0.4.0
+datasets==5.2.0
+dill==0.4.1
+filelock==4.7.0
+fsspec==2026.9.0
+h11==0.16.0 ; sys_platform != 'emscripten'
+hf-xet==1.8.2 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+httpcore2==2.18.4 ; sys_platform != 'emscripten'
+httpx2==2.18.4
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+huggingface-hub==2.8.0
+idna==3.22
+multiprocess==0.70.19
+numpy==2.6.0
+packaging==26.4
+pandas==3.1.2
+pyarrow==27.0.0
+python-dateutil==4.0.0
+pyyaml==6.0.5
+tqdm==4.70.2
+truststore==0.10.5 ; sys_platform != 'emscripten'
+typing-extensions==4.16.0
+tzdata==2026.6
+xxhash==4.1.0

@@ -4,12 +4,18 @@ The US Federal Election Commission (FEC) publishes a [file of 2024 presidential 
 
 `load_dataset` reads CSV files with pandas. When the first data row has more fields than the header, pandas treats the leading fields as row labels, so every name moves to a later field. This is [documented pandas behavior](https://pandas.pydata.org/docs/user_guide/io.html#index-columns-and-trailing-delimiters), not a pandas bug, and it is [not our discovery](#already-reported).
 
+Some files are meant to load this way. R's [`write.table`](https://stat.ethz.ch/R-manual/R-devel/library/utils/html/write.table.html) writes row names without a column name by default, and pandas then puts every column under its right name.
+
 **What to do depends on the extra fields:**
 
-| Extra fields | Do this |
-| --- | --- |
-| All empty, as in the FEC file | Load with `index_col=False`. Every FEC column is then aligned. |
-| Any holds text | Repair the file. `index_col=False` would cut that text off. |
+| Extra fields | Rows wider than the header | Do this |
+| --- | --- | --- |
+| All empty | Every row, by the same number of fields, as in the FEC file | Load with `index_col=False`. Every FEC column is then aligned. |
+| All empty | Only some, or by different numbers | Check the wider rows first. If they only end in extra commas, load with `index_col=False`. If a comma split a value, repair the file. |
+| Some hold text | Every row, by the same number of fields | Check the first field. If it is a row label, the default load is right and the header only lacks a name for it. Otherwise repair the file. |
+| Some hold text | Only some, or by different numbers | Repair the file. |
+
+If any extra field holds text, `index_col=False` would cut that text off.
 
 ```python
 load_dataset("csv", data_files="P00000001-WY.csv", index_col=False)
@@ -40,11 +46,13 @@ Add `--index-col-false` to test that repair before you use it, or `--loader pand
 | Exit code | Meaning |
 | --- | --- |
 | 0 | Every named column is aligned with the file. |
-| 1 | A column is not aligned, or a row has text beyond the last header. |
+| 1 | A column is not aligned, or a row has text beyond the last header. This includes files with unnamed row labels, which can be right as they are. The report then says what to check. |
 | 2 | The check cannot decide or could not run. |
 
 - **Exit code 0 does not mean the values are untouched.** Changes of type are ignored, so `007` loaded as `7` and `NA` loaded as missing both count as aligned.
-- **Exit code 2 comes without repair advice.** It covers another delimiter, text that is not UTF-8, empty or repeated header names, a semicolon, tab or pipe in the header, rows shorter than the header, no data rows, a CSV parsing error, more than one file, a loader error and a missing library.
+- **Exit code 2 comes without repair advice.** It covers another delimiter, text that is not UTF-8, empty or repeated header names, rows shorter than the header, no data rows, a CSV parsing error, more than one file, a loader error and a missing library.
+- **Another delimiter can be missed if a header name contains a comma.** The check then recognizes only semicolon, tab, pipe, caret and Control-A, and it gives exit code 2 for any header that contains one of them.
+- **Row labels with an empty last column look like trailing commas.** If the first field of your file is a row label, keep the default load, even if the report suggests `index_col=False`.
 - **If only some rows are wider, look at those rows.** A stray comma moves the rest of its own row. If that row's last field was empty, the extra field is empty too, and `index_col=False` leaves that row wrong with exit code 0. The report says when only some rows are wider.
 - **Lost records are a different check.** [Reconcile invoices by ID](../invoice-reconciliation) shows how equal counts and totals can hide one.
 

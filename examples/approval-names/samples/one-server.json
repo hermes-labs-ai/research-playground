@@ -1,0 +1,4 @@
+{
+  "rules": {"delete_file": true},
+  "tools": ["delete_file", "read_file"]
+}

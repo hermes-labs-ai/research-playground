@@ -78,7 +78,7 @@ Exit code 0 means only that each active rule name matches a supplied tool. It do
 
 - **A rule can match the wrong tool.** Deep Agents has its own `read_file`. A rule with that name still matches after your server's tool becomes `files_read_file`.
 - **Tools loaded later need a new check.** Until they load, a rule for one is reported as unmatched.
-- **Subagents have their own tools.** The main agent's list does not include them. Check each subagent's rules against its own tools.
+- **Subagents have their own tools.** The main agent's list does not include them. Check each subagent's rules against its own tools. In Deep Agents a subagent can inherit the main agent's rules, so a correct rule for a tool only the subagent has is reported as unmatched here. Compare that rule with the subagent's tools instead.
 - **A rule can match and still not ask,** for example when its `when` function returns `False`.
 
 To see what changed between two saved tool lists from one server, use the [tool list comparison in hook-dispatch](../hook-dispatch#did-the-tool-catalog-change). It compares tools with tools. This check compares your rules with the tools, and it needs no earlier list.

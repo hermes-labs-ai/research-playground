@@ -168,7 +168,8 @@ def observe(setup, folder):
     print(f"Installing {requirements} ...", flush=True)
     run([sys.executable, "-m", "venv", folder], "Could not create a virtual environment")
     python = folder / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    run([python, "-I", "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "-r", HERE / requirements],
+    run([python, "-I", "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--no-deps",
+         "-r", HERE / requirements],
         f"Could not install {requirements} (is PyPI reachable?)")
     env = {**os.environ, "HF_HUB_OFFLINE": "1", "HF_HOME": str(folder / "huggingface"),
            "HF_DATASETS_DISABLE_PROGRESS_BARS": "1", "DEEPEVAL_TELEMETRY_OPT_OUT": "YES"}

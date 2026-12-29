@@ -14,7 +14,7 @@ from pathlib import Path
 # The cells pandas reads as missing by default.
 MISSING = {"", " ", "#N/A", "#N/A N/A", "#NA", "-1.#IND", "-1.#QNAN", "-NaN", "-nan", "1.#IND", "1.#QNAN", "<NA>",
            "N/A", "NA", "NULL", "NaN", "None", "n/a", "nan", "null"}
-OTHER_DELIMITERS = {";": "semicolon", "\t": "tab", "|": "pipe"}
+OTHER_DELIMITERS = {";": "semicolon", "\t": "tab", "|": "pipe", "^": "caret", "\x01": "Control-A"}
 FIX = "index_col=False"
 
 
@@ -108,6 +108,10 @@ def check(raw, loader, index_col_false):
 
     wide = [n for n, row in enumerate(rows, 1) if len(row) > len(header)]
     text = sum(any(cell.strip() for cell in row[len(header):]) for row in rows)
+    narrowest = min(map(len, rows))
+    uneven = sum(len(row) > narrowest for row in rows)
+    # Equally wide rows with text at the end can be a file whose header leaves out the name of its row labels.
+    labels = narrowest - len(header) if text and not uneven else 0
     print(f"Header fields: {len(header)}. Data rows: {len(rows)}. Rows wider than the header: {len(wide)}"
           + (f" (first: data row {wide[0]})." if wide else "."))
     try:
@@ -126,7 +130,8 @@ def check(raw, loader, index_col_false):
         print(f"Columns aligned: all {len(header)} match the file in every row. Changes of type, such as 007 to 7, "
               "are not reported.")
     else:
-        print(f"Columns not aligned: {len(found)} of {len(header)}")
+        condition = " if the first name belongs to the first field" if labels else ""
+        print(f"Columns not aligned{condition}: {len(found)} of {len(header)}")
     place = "the next column's value" if shift == 1 else f"the value {shift} columns to the right"
     for name, (differ, moved) in found.items():
         print(f"  {shown(name)}: {differ} of {len(rows)} rows differ. {moved} hold {place}.")
@@ -134,11 +139,21 @@ def check(raw, loader, index_col_false):
         print(f"Row labels made from the leading fields: {', '.join(extra)}")
     if text:
         print(f"{'1 row has' if text == 1 else f'{text} rows have'} text beyond the last header.")
-    if 0 < len(wide) < len(rows):
-        print(f"Only {len(wide)} of {len(rows)} rows {'is' if len(wide) == 1 else 'are'} wider. Look there for a stray "
-              "comma: it moves the rest of its row, even when the extra field is empty.")
-    if text:
+    if uneven:
+        print(f"Only {uneven} of {len(rows)} rows {'is' if uneven == 1 else 'are'} wider than the narrowest row. Look "
+              "there for a stray comma: it moves the rest of its row, even when the extra field is empty.")
+    if labels:
+        fields, first, they_are, them = (("field", "first field", "it is a row label", "it") if labels == 1 else
+                                         ("fields", f"first {labels} fields", "they are row labels", "them"))
+        print(f"Every row has {labels} more {fields} than the header.")
+        print(f"What to do: check the {first}. If {they_are}, as in files from R's write.table, the default load is "
+              f"right and the header only lacks a name for {them}. Otherwise repair the file. {FIX} would cut text off.")
+    elif text:
         print(f"What to do: repair the file. {FIX} would cut that text off.")
+    elif found and uneven and not index_col_false:
+        rows_, they = ("that row", "it only ends") if uneven == 1 else ("those rows", "they only end")
+        print(f"What to do: check {rows_} first. If {they} in extra commas, load with {FIX}. "
+              "If a comma split a value, repair the file.")
     elif found and wide and not index_col_false:
         print(f"What to do: load with {FIX}. Every extra field is empty.")
     elif found:

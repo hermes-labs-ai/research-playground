@@ -29,6 +29,7 @@ jobs:
             .github/scripts \
             examples/agent-traces/retry/refund \
             examples/agent-traces/retry/writer \
+            examples/approval-names \
             examples/attribution \
             examples/audit-gap \
             examples/branch-hours \

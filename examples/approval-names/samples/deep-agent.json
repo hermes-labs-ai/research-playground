@@ -1,0 +1,7 @@
+{
+  "rules": {"files_delete_file": true, "write_file": true},
+  "tools": [
+    "delete", "edit_file", "execute", "files_delete_file", "files_read_file", "glob", "grep", "ls",
+    "notes_list_notes", "read_file", "task", "write_file"
+  ]
+}
